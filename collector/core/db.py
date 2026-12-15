@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 import psycopg
+from psycopg import sql
 from psycopg.adapt import Loader
 
 from core.settings import COLLECTOR, env_file
@@ -163,8 +164,35 @@ def sql_files(name):
 
 def prepare(pg):
     pg.execute("SELECT pg_advisory_xact_lock(4242)")
-    for sql in sql_files("schema.sql") + sql_files("views.sql"):
-        pg.execute(sql)
+    for text in sql_files("schema.sql") + sql_files("views.sql"):
+        pg.execute(text)
+    pg.commit()
+
+
+WEB_READER = "congress_web"
+
+
+def grant_reader(pg, role, password):
+    exists = pg.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (role,)).fetchone()
+    name = sql.Identifier(role)
+    if not exists:
+        pg.execute(sql.SQL("CREATE ROLE {} LOGIN").format(name))
+    schema = sql.Identifier(pg.execute("SELECT current_schema()").fetchone()[0])
+    database = sql.Identifier(pg.execute("SELECT current_database()").fetchone()[0])
+    owner = sql.Identifier(pg.execute("SELECT current_user").fetchone()[0])
+    for statement in (
+        sql.SQL("ALTER ROLE {} WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD {}").format(
+            name, sql.Literal(password)
+        ),
+        sql.SQL("ALTER ROLE {} SET default_transaction_read_only = on").format(name),
+        sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(database, name),
+        sql.SQL("GRANT USAGE ON SCHEMA {} TO {}").format(schema, name),
+        sql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA {} TO {}").format(schema, name),
+        sql.SQL("ALTER DEFAULT PRIVILEGES FOR ROLE {} IN SCHEMA {} GRANT SELECT ON TABLES TO {}").format(
+            owner, schema, name
+        ),
+    ):
+        pg.execute(statement)
     pg.commit()
 
 

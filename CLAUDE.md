@@ -39,6 +39,7 @@ New data goes in the subject it describes. A new subject is a new folder with th
 
 - Python runs in `collector/.venv`, never the system Python. Tests: `.venv/bin/python -m unittest discover -s . -t .` from `collector/`.
 - The database is Postgres in Docker (`compose.yaml`, port 5435). Only the database runs in Docker.
+- The website reads through the read-only `congress_web` login (`run.py web-login` sets it up); only the collector writes.
 - Every person is keyed by their Bioguide ID.
 - Files (downloads, logs, PDFs, backups) live in `~/.we-the-people`, never in the repo.
 - The collector runs on the Mac, never in CI. CI only runs tests and format checks.

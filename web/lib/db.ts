@@ -5,6 +5,8 @@ import pg from "pg";
 pg.types.setTypeParser(pg.types.builtins.INT8, (value) => Number(value));
 pg.types.setTypeParser(pg.types.builtins.NUMERIC, (value) => Number(value));
 
+export const WEB_READER = "congress_web";
+
 export function rootEnv(path = join(process.cwd(), "..", ".env")): Record<string, string> {
   if (!existsSync(path)) return {};
   return Object.fromEntries(
@@ -18,10 +20,12 @@ export function rootEnv(path = join(process.cwd(), "..", ".env")): Record<string
 
 export function databaseUrl(env: Record<string, string | undefined> = process.env, root = rootEnv()) {
   if (env.WE_THE_PEOPLE_DB) return env.WE_THE_PEOPLE_DB;
-  const user = root.POSTGRES_USER ?? "congress";
+  const reader = Boolean(root.WEB_DB_PASSWORD);
+  const user = reader ? WEB_READER : (root.POSTGRES_USER ?? "congress");
+  const password = reader ? root.WEB_DB_PASSWORD : (root.POSTGRES_PASSWORD ?? "");
   const name = root.POSTGRES_DB ?? "congress";
   const port = root.POSTGRES_PORT ?? "5435";
-  return `postgresql://${user}:${encodeURIComponent(root.POSTGRES_PASSWORD ?? "")}@127.0.0.1:${port}/${name}`;
+  return `postgresql://${user}:${encodeURIComponent(password)}@127.0.0.1:${port}/${name}`;
 }
 
 const globalPool = globalThis as unknown as { weThePeoplePool?: pg.Pool };

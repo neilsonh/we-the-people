@@ -3,12 +3,15 @@ import re
 import sys
 import tempfile
 import unittest
+import uuid
 from datetime import date
 from pathlib import Path
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 os.environ.pop("CONGRESS_API_KEY", None)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import psycopg
 
 from bills import billstatus
 from core import db, fetch, jobs, settings
@@ -106,6 +109,30 @@ class HousekeepingTests(Case):
         os.environ["CONGRESS_API_KEY"] = "from-env"
         self.addCleanup(os.environ.pop, "CONGRESS_API_KEY", None)
         self.assertEqual(settings.api_key(env), "from-env")
+
+
+class ReaderTests(Case):
+    def test_reader_can_read_but_not_write(self):
+        conn = self.seeded()
+        role = f"reader_{uuid.uuid4().hex[:10]}"
+        db.grant_reader(conn.pg, role, "pw")
+        self.addCleanup(drop_role, conn, role)
+        conn.execute("CREATE TABLE made_later (x BIGINT)")
+        conn.commit()
+        conn.pg.execute(f"SET ROLE {role}")
+        self.assertGreater(conn.execute("SELECT COUNT(*) FROM members").fetchone()[0], 0)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM made_later").fetchone()[0], 0)
+        with self.assertRaises(psycopg.errors.InsufficientPrivilege):
+            conn.execute("DELETE FROM members")
+        conn.rollback()
+
+
+def drop_role(conn, role):
+    conn.rollback()
+    conn.pg.execute("RESET ROLE")
+    conn.pg.execute(f"DROP OWNED BY {role}")
+    conn.pg.execute(f"DROP ROLE {role}")
+    conn.commit()
 
 
 class LayoutTests(unittest.TestCase):

@@ -14,9 +14,9 @@ import members.jobs
 import votes.jobs
 import why.jobs
 from core import backup
-from core.db import connect, now
+from core.db import WEB_READER, connect, grant_reader, now
 from core.jobs import job
-from core.settings import DATA
+from core.settings import DATA, env_file
 from health import checks, report
 
 BILL_BUDGET = 4000
@@ -77,6 +77,7 @@ def main(argv=None):
     lb.add_argument("--minutes", type=int, default=30)
     sub.add_parser("campaigns", help="campaign money from FEC bulk files: totals, PACs, PAC gifts to candidates")
     sub.add_parser("districts", help="Census facts for every House district and state (ACS 5-year profile)")
+    sub.add_parser("web-login", help="create or update the read-only database login the website uses")
     sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
     sub.add_parser("status")
     args = ap.parse_args(argv)
@@ -97,6 +98,14 @@ def main(argv=None):
         return job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
     if args.cmd == "districts":
         return job(conn, "districts", lambda: districts.jobs.districts_job(conn))
+    if args.cmd == "web-login":
+        password = env_file().get("WEB_DB_PASSWORD")
+        if not password:
+            print("set WEB_DB_PASSWORD in the root .env first")
+            return 1
+        grant_reader(conn.pg, WEB_READER, password)
+        print(f"{WEB_READER} can read every table and view, and nothing else")
+        return 0
     if args.cmd == "backup":
         return job(conn, "backup", backup.run)
     if args.cmd == "why":
