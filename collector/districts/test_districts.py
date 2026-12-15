@@ -56,6 +56,8 @@ class DistrictTests(Case):
         conn = self.seeded()
         self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
         jobs.fetch = lambda conn, source, url, **k: answer(url)
+        os.environ["CENSUS_API_KEY"] = "test-key"
+        self.addCleanup(os.environ.pop, "CENSUS_API_KEY", None)
         result = jobs.districts_job(conn, today=date(2026, 12, 15))
         self.assertEqual(result, {"year": 2025, "variables": 3, "places": 4})
         facts = {
