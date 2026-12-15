@@ -16,3 +16,4 @@ CREATE TABLE IF NOT EXISTS state_person_links (
     kind TEXT NOT NULL, value TEXT NOT NULL,
     PRIMARY KEY (id, kind, value)
 );
+ALTER TABLE state_people ADD COLUMN IF NOT EXISTS title TEXT;

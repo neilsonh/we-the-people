@@ -56,6 +56,12 @@ CHECKS = (
         " FROM state_people WHERE in_office = 1",
     ),
     (
+        "states with no governor in office",
+        0.04,
+        "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) FILTER (WHERE title IN ('Governor', 'Mayor')) END, 52"
+        " FROM state_people WHERE in_office = 1 AND chamber = 'executive'",
+    ),
+    (
         "House members in office have no district outline",
         0.0,
         "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_district_shapes s WHERE s.bioguide_id = m.bioguide_id))::int),"

@@ -30,7 +30,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Campaign money for this election cycle and the last: each candidate's money raised, spent, cash on hand and debt, split by individuals, PACs, party and their own money; every PAC's totals; and every gift from a PAC or committee to a candidate. Linked to members by their FEC candidate IDs |
 | [Census Data API](https://www.census.gov/data/developers/data-sets/acs-5year.html) | The American Community Survey 5-year profile for every House district and state: population, age, race and ethnicity, income, poverty, jobs, education, veterans, housing and health insurance (1,084 figures each), matched to each member's district or, for senators, their state |
 | [Census TIGERweb](https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html) | The outline of every House district for the current Congress and, once drawn, the next one, stored as map shapes |
-| [Open States](https://open.pluralpolicy.com/data/) | Every sitting state legislator in all 50 states, DC and Puerto Rico: party, chamber, district, photo, email, district office and phone, website and social accounts |
+| [Open States](https://open.pluralpolicy.com/data/) | Every sitting state legislator in all 50 states, DC and Puerto Rico: party, chamber, district, photo, email, district office and phone, website, social accounts and their Ballotpedia, Wikipedia and Vote Smart pages; and, through the Open States API (free key), each state's governor and other statewide officials with their capitol office |
 
 ## License
 
