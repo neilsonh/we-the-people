@@ -27,6 +27,7 @@ def status(conn):
         "campaign_contributions",
         "census_profiles",
         "district_shapes",
+        "state_people",
     ):
         print(f"{table}: {q(f'SELECT COUNT(*) FROM {table}')[0][0]}")
     print("in office:", q("SELECT COUNT(*) FROM members WHERE in_office=1")[0][0])

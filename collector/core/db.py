@@ -22,6 +22,7 @@ TOPICS = (
     "lobbying",
     "campaigns",
     "districts",
+    "states",
     "members",
 )
 STAMP = "%Y-%m-%dT%H:%M:%SZ"

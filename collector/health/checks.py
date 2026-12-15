@@ -50,6 +50,12 @@ CHECKS = (
         " FROM members m WHERE m.in_office = 1 AND m.state NOT IN ('AS', 'GU', 'MP', 'VI')",
     ),
     (
+        "states with no legislators in office",
+        0.0,
+        "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) END, 52"
+        " FROM state_people WHERE in_office = 1",
+    ),
+    (
         "House members in office have no district outline",
         0.0,
         "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_district_shapes s WHERE s.bioguide_id = m.bioguide_id))::int),"

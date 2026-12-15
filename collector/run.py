@@ -11,6 +11,7 @@ import floor.jobs
 import hearings.jobs
 import lobbying.jobs
 import members.jobs
+import states.jobs
 import votes.jobs
 import why.jobs
 from core import backup
@@ -77,6 +78,7 @@ def main(argv=None):
     lb.add_argument("--minutes", type=int, default=30)
     sub.add_parser("campaigns", help="campaign money from FEC bulk files: totals, PACs, PAC gifts to candidates")
     sub.add_parser("districts", help="Census facts for every House district and state (ACS 5-year profile)")
+    sub.add_parser("states", help="every sitting state legislator in all 50 states, DC and Puerto Rico (Open States)")
     sub.add_parser("district-shapes", help="outlines of every House district for each Congress (Census TIGERweb)")
     sub.add_parser("web-login", help="create or update the read-only database login the website uses")
     sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
@@ -99,6 +101,8 @@ def main(argv=None):
         return job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
     if args.cmd == "districts":
         return job(conn, "districts", lambda: districts.jobs.districts_job(conn))
+    if args.cmd == "states":
+        return job(conn, "states", lambda: states.jobs.states_job(conn))
     if args.cmd == "district-shapes":
         return job(conn, "district-shapes", lambda: districts.jobs.shapes_job(conn))
     if args.cmd == "web-login":
@@ -182,6 +186,7 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
     status |= job(conn, "districts", lambda: districts.jobs.districts_job(conn))
     status |= job(conn, "district-shapes", lambda: districts.jobs.shapes_job(conn))
+    status |= job(conn, "states", lambda: states.jobs.states_job(conn))
     status |= job(conn, "why", lambda: why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
