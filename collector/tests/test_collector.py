@@ -76,6 +76,20 @@ BILL = """<?xml version="1.0"?><billStatus><bill><number>1</number><type>HR</typ
 <item><type>Enrolled Bill</type><date /><formats><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/uslm/BILLS-119hr1enr.xml</url></item><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/xml/BILLS-119hr1enr.xml</url></item></formats></item>
 <item><type>Introduced in House</type><date>2025-05-20T04:00:00Z</date><formats><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1ih/xml/BILLS-119hr1ih.xml</url></item></formats></item>
 </textVersions>
+<amendments><amendment><number>7030</number><congress>119</congress><type>SAMDT</type><updateDate>2026-11-19T21:03:08Z</updateDate>
+<sponsors><item><bioguideId>B1</bioguideId><fullName>Sen. B</fullName></item></sponsors>
+<cosponsors><item><bioguideId>C1</bioguideId><isOriginalCosponsor>True</isOriginalCosponsor><sponsorshipDate>2026-11-19</sponsorshipDate></item></cosponsors>
+<submittedDate>2026-11-19T05:00:00Z</submittedDate><chamber>Senate</chamber>
+<amendedBill><congress>119</congress><type>HR</type><number>1</number></amendedBill>
+<amendedAmendment><number>6883</number><congress>119</congress><type>SAMDT</type></amendedAmendment>
+<purpose>To strike section 2.</purpose>
+<actions><count>2</count><actions>
+<item><actionDate>2026-11-19</actionDate><type>IntroReferral</type><actionCode>Intro-S</actionCode><sourceSystem><name>Library of Congress</name></sourceSystem></item>
+<item><actionDate>2026-11-20</actionDate><sourceSystem><name>Senate</name></sourceSystem><text>Amendment SA 7030 not agreed to in Senate by Yea-Nay Vote. 40 - 58. Record Vote Number: 268.</text><type>Floor</type>
+<recordedVotes><recordedVote><rollNumber>268</rollNumber><chamber>Senate</chamber><congress>119</congress><sessionNumber>2</sessionNumber></recordedVote></recordedVotes></item>
+</actions></actions>
+<latestAction><actionDate>2026-11-20</actionDate><text>Amendment SA 7030 not agreed to in Senate.</text></latestAction>
+</amendment></amendments>
 </bill></billStatus>"""
 
 
@@ -248,6 +262,26 @@ class BillTests(Case):
             [(c["bioguide_id"], c["is_original"], c["withdrawn_date"]) for c in cosponsors],
             [("C1", 1, None), ("B1", 0, "2025-06-01")],
         )
+
+    def test_amendments_keep_sponsor_target_and_roll_call(self):
+        conn = self.seeded()
+        for _ in range(2):
+            bills.save(conn, bills.parse_bill(BILL), "m", "now")
+        row = conn.execute("SELECT * FROM bill_amendments").fetchone()
+        self.assertEqual(
+            (
+                row["id"],
+                row["bill_id"],
+                row["amends_amendment_id"],
+                row["sponsor_id"],
+                row["chamber"],
+                row["submitted_date"],
+            ),
+            ("samdt7030-119", "hr1-119", "samdt6883-119", "B1", "senate", "2026-11-19"),
+        )
+        actions = conn.execute("SELECT roll_call_id FROM bill_amendment_actions ORDER BY seq").fetchall()
+        self.assertEqual([a[0] for a in actions], [None, "s119-2-268"])
+        self.assertEqual(conn.execute("SELECT bioguide_id FROM bill_amendment_cosponsors").fetchall()[0][0], "C1")
 
     def test_saving_twice_replaces_children(self):
         conn = self.seeded()

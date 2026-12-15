@@ -9,6 +9,7 @@ import backup
 import bill_text
 import checks
 import floor
+import meetings
 import networth
 import networth_scans
 import nominations
@@ -27,6 +28,7 @@ from fetch import Blocked
 BILL_BUDGET = 4000
 WHY_BUDGET = 2000
 WHY_MINUTES = 45
+HEARING_MINUTES = 30
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
@@ -75,6 +77,8 @@ def main(argv=None):
     w = sub.add_parser("why", help="why each bill exists: findings, committee reports, sponsor statements")
     w.add_argument("--minutes", type=int, default=45)
     sub.add_parser("import-bills", help="reload bills from archived BILLSTATUS files without fetching")
+    hr = sub.add_parser("hearings", help="committee hearings and markups: witnesses, documents, related bills")
+    hr.add_argument("--minutes", type=int, default=30)
     sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
     sub.add_parser("status")
     args = ap.parse_args(argv)
@@ -89,6 +93,8 @@ def main(argv=None):
         return job(conn, "members", lambda: sync.sync_members(conn, with_history=True))
     if args.cmd == "floor":
         return job(conn, "floor", lambda: floor_job(conn))
+    if args.cmd == "hearings":
+        return job(conn, "hearings", lambda: hearings_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "backup":
         return job(conn, "backup", backup.run)
     if args.cmd == "why":
@@ -151,10 +157,18 @@ def daily(conn, minutes, bill_budget):
     )
     status |= job(conn, "networth-scans", lambda: networth_scans.sync(conn, time.time() + 1800, SCAN_BUDGET))
     status |= job(conn, "bills", lambda: bills_job(conn, deadline, bill_budget))
+    status |= job(conn, "hearings", lambda: hearings_job(conn, min(deadline, time.time() + HEARING_MINUTES * 60)))
     status |= job(conn, "why", lambda: why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
     return status
+
+
+def hearings_job(conn, deadline):
+    key = api_key()
+    if not key:
+        return {"skipped": "no CONGRESS_API_KEY"}
+    return meetings.sync(conn, key, votes.congress_for_year(date.today().year), deadline, time.time)
 
 
 def why_job(conn, deadline):

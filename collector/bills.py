@@ -93,7 +93,89 @@ def parse_links(bill):
             texts.append(
                 {"version": text_version(url), "version_name": t(v, "type"), "version_date": t(v, "date"), "url": url}
             )
-    return {"estimates": estimates, "reports": reports, "texts": texts}
+    return {"estimates": estimates, "reports": reports, "texts": texts, "amendments": parse_amendments(bill)}
+
+
+def amendment_id(el):
+    kind, number, congress = t(el, "type"), t(el, "number"), t(el, "congress")
+    return f"{kind.lower()}{int(number)}-{congress}" if kind and number and congress else None
+
+
+def bill_id_of(el):
+    if el is None:
+        return None
+    kind, number, congress = t(el, "type"), t(el, "number"), t(el, "congress")
+    return f"{kind.lower()}{int(number)}-{congress}" if kind and number and congress else None
+
+
+def roll_call_id(vote):
+    chamber, congress, session, number = (t(vote, k) for k in ("chamber", "congress", "sessionNumber", "rollNumber"))
+    if not (chamber and congress and session and number):
+        return None
+    return f"{chamber[0].lower()}{congress}-{session}-{int(number)}"
+
+
+def parse_amendments(bill):
+    out = []
+    for a in bill.findall("amendments/amendment"):
+        aid = amendment_id(a)
+        if not aid:
+            continue
+        sponsor = a.find("sponsors/item")
+        behalf = a.find("onBehalfOfSponsor")
+        latest = a.find("latestAction")
+        actions = []
+        for item in a.findall("actions/actions/item"):
+            if not t(item, "actionDate"):
+                continue
+            vote = item.find("recordedVotes/recordedVote")
+            actions.append(
+                {
+                    "action_date": t(item, "actionDate"),
+                    "action_code": t(item, "actionCode"),
+                    "action_type": t(item, "type"),
+                    "chamber": chamber_of(t(item, "sourceSystem/name")),
+                    "text": t(item, "text"),
+                    "roll_call_id": roll_call_id(vote) if vote is not None else None,
+                }
+            )
+        out.append(
+            {
+                "row": {
+                    "id": aid,
+                    "congress": int(t(a, "congress")),
+                    "amendment_type": t(a, "type").lower(),
+                    "number": int(t(a, "number")),
+                    "chamber": (t(a, "chamber") or "").lower() or None,
+                    "bill_id": bill_id_of(a.find("amendedBill")),
+                    "amends_amendment_id": amendment_id(a.find("amendedAmendment"))
+                    if a.find("amendedAmendment") is not None
+                    else None,
+                    "purpose": t(a, "purpose"),
+                    "description": t(a, "description"),
+                    "sponsor_id": t(sponsor, "bioguideId") if sponsor is not None else None,
+                    "sponsor_name": t(sponsor, "fullName") or t(sponsor, "name") if sponsor is not None else None,
+                    "on_behalf_of_id": t(behalf, "bioguideId") if behalf is not None else None,
+                    "submitted_date": (t(a, "submittedDate") or "")[:10] or None,
+                    "proposed_date": (t(a, "proposedDate") or "")[:10] or None,
+                    "latest_action_date": t(latest, "actionDate") if latest is not None else None,
+                    "latest_action": t(latest, "text") if latest is not None else None,
+                    "updated": t(a, "updateDate"),
+                },
+                "cosponsors": [
+                    {
+                        "bioguide_id": t(c, "bioguideId"),
+                        "is_original": int(t(c, "isOriginalCosponsor") == "True"),
+                        "sponsored_date": t(c, "sponsorshipDate"),
+                        "withdrawn_date": t(c, "sponsorshipWithdrawnDate"),
+                    }
+                    for c in a.findall("cosponsors/item")
+                    if t(c, "bioguideId")
+                ],
+                "actions": actions,
+            }
+        )
+    return out
 
 
 def chamber_of(source):
@@ -225,3 +307,35 @@ def save_links(conn, bill_id, links):
         " version_date=excluded.version_date, url=excluded.url",
         [(bill_id, v["version"], v["version_name"], v["version_date"], v["url"]) for v in links["texts"]],
     )
+    save_amendments(conn, links.get("amendments", []))
+
+
+def save_amendments(conn, amendments):
+    for a in amendments:
+        aid = a["row"]["id"]
+        upsert(conn, "bill_amendments", [a["row"]], ["id"])
+        conn.execute("DELETE FROM bill_amendment_cosponsors WHERE amendment_id=?", (aid,))
+        conn.execute("DELETE FROM bill_amendment_actions WHERE amendment_id=?", (aid,))
+        upsert(
+            conn,
+            "bill_amendment_cosponsors",
+            [{"amendment_id": aid, **c} for c in a["cosponsors"]],
+            ["amendment_id", "bioguide_id"],
+        )
+        conn.executemany(
+            "INSERT INTO bill_amendment_actions (amendment_id, seq, action_date, action_code, action_type, chamber, text,"
+            " roll_call_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            [
+                (
+                    aid,
+                    i,
+                    x["action_date"],
+                    x["action_code"],
+                    x["action_type"],
+                    x["chamber"],
+                    x["text"],
+                    x["roll_call_id"],
+                )
+                for i, x in enumerate(a["actions"])
+            ],
+        )

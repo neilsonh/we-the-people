@@ -45,3 +45,7 @@ RECORD_TEXT = GOVINFO_CONTENT + "/CREC-{day}/html/{granule}.htm"
 GOVINFO_API = "https://api.govinfo.gov"
 RECORD_GRANULES = GOVINFO_API + "/packages/CREC-{day}/granules?offsetMark=*&pageSize=1000"
 RECORD_GRANULE_SUMMARY = GOVINFO_API + "/packages/CREC-{day}/granules/{granule}/summary"
+COMMITTEE_MEETINGS = (
+    CONGRESS_API + "/committee-meeting/{congress}?sort=updateDate+asc&limit=250&offset={offset}&format=json"
+)
+COMMITTEE_MEETING = CONGRESS_API + "/committee-meeting/{congress}/{chamber}/{event_id}?format=json"
