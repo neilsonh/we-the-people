@@ -12,9 +12,11 @@ This collects public records on everyone serving in Congress right now: their vo
 | [unitedstates/images](https://github.com/unitedstates/images) | Member photos (public domain) |
 | [House Clerk roll calls](https://clerk.house.gov/Votes) | Every House roll-call vote and how each representative voted |
 | [House floor schedule](https://docs.house.gov/floor/) | What the House plans to take up this week and next, and how (fast-track suspension votes or under a rule), with links to each bill's text |
+| [Senate nominations](https://www.senate.gov/general/XML.htm) | Every nominee approved by committee and waiting for a Senate floor vote: who they are, the job, and their place on the Senate's calendar |
+| [Senate session calendar](https://www.senate.gov/legislative/schedule/floor_schedule.xml) | When the Senate meets, when it next meets, and whether that's a short session with no business |
 | [Senate roll calls](https://www.senate.gov/legislative/votes_new.htm) | Every Senate roll-call vote and how each senator voted |
 | [GovInfo bill status](https://www.govinfo.gov/bulkdata/BILLSTATUS) | Every bill: sponsor, cosponsors, topic, every action taken, official summary, and whether it passed or became law |
-| [Congress.gov API](https://api.congress.gov) | Which bills changed since the last check |
+| [Congress.gov API](https://api.congress.gov) | Which bills changed since the last check, and every presidential nomination with each step it reaches (in committee, on the floor, a motion to end debate filed, confirmed) |
 | [House financial disclosures](https://disclosures-clerk.house.gov/FinancialDisclosure) | Representatives' stock trade reports, and their annual reports of what they own and owe |
 | [senate-ptr](https://github.com/matr-co/senate-ptr) | Senators' stock trade reports |
 | [Senate financial disclosures](https://efdsearch.senate.gov/search/) | Senators' annual reports of what they own and owe, and their trade reports when senate-ptr falls behind |

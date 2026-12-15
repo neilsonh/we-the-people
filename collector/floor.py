@@ -7,6 +7,8 @@ import votes
 from fetch import archive, fetch
 
 SOURCE = "docs.house.gov"
+SENATE_SOURCE = "senate.gov"
+SENATE_DELAY = (8.0, 14.0)
 DESIGNATOR = re.compile(r"((?:H|S)\.\s*(?:J\.\s*|Con\.\s*)?(?:R\.|Res\.)|S\.)\s*(\d+)")
 
 
@@ -74,3 +76,38 @@ def sync_house(conn, today=None):
         result[week.isoformat()] = save(conn, items)
     conn.commit()
     return result
+
+
+def parse_senate_sessions(text):
+    rows = []
+    for day in ET.fromstring(text).iter("LegislativeDay"):
+        for session in day.iter("SessionDay"):
+            convene = session.findtext("ConveneDate") or ""
+            if not convene:
+                continue
+            rows.append(
+                {
+                    "day": convene[:10],
+                    "legislative_day": (day.get("LegislativeDayDate") or "")[:10] or None,
+                    "convene": convene,
+                    "adjourn": session.findtext("AdjournDate") or None,
+                    "adjourn_type": session.findtext("AdjournType") or None,
+                    "next_convene": session.findtext("NextConveneDate") or None,
+                    "next_pro_forma": {"Y": 1, "N": 0}.get((session.findtext("IsNextConveneProforma") or "").strip()),
+                }
+            )
+    return rows
+
+
+def sync_senate_sessions(conn):
+    text = fetch(conn, SENATE_SOURCE, ep.SENATE_SESSIONS, delay=SENATE_DELAY)
+    rows = parse_senate_sessions(text)
+    for r in rows:
+        cols = list(r)
+        conn.execute(
+            f"INSERT INTO senate_sessions ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
+            " ON CONFLICT(day) DO UPDATE SET " + ", ".join(f"{c}=excluded.{c}" for c in cols if c != "day"),
+            [r[c] for c in cols],
+        )
+    conn.commit()
+    return len(rows)

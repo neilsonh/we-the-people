@@ -9,6 +9,7 @@ import checks
 import floor
 import networth
 import networth_scans
+import nominations
 import prices
 import scans
 import senate_efd
@@ -77,7 +78,7 @@ def main(argv=None):
     if args.cmd == "members":
         return job(conn, "members", lambda: sync.sync_members(conn, with_history=True))
     if args.cmd == "floor":
-        return job(conn, "floor", lambda: floor.sync_house(conn))
+        return job(conn, "floor", lambda: floor_job(conn))
     if args.cmd == "bills":
         deadline = time.time() + args.minutes * 60
         return job(conn, "bills", lambda: bills_job(conn, deadline, args.budget))
@@ -120,7 +121,7 @@ def daily(conn, minutes, bill_budget):
         conn, "members", lambda: sync.sync_members(conn, with_history=first_run or date.today().weekday() == 6)
     )
     status |= job(conn, "votes", lambda: sync.sync_votes(conn, deadline))
-    status |= job(conn, "floor", lambda: floor.sync_house(conn))
+    status |= job(conn, "floor", lambda: floor_job(conn))
     status |= job(conn, "trades", lambda: trades_job(conn, time.time() + 1800, 300))
     status |= job(conn, "scans", lambda: scans_job(conn, time.time() + 1800, SCAN_BUDGET))
     status |= job(conn, "prices", lambda: prices.sync(conn, time.time() + 1800, PRICE_BUDGET))
@@ -136,6 +137,26 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "bills", lambda: bills_job(conn, deadline, bill_budget))
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
     return status
+
+
+def floor_job(conn):
+    parts = {
+        "house": lambda: floor.sync_house(conn),
+        "senate_sessions": lambda: floor.sync_senate_sessions(conn),
+        "nominations_on_calendar": lambda: nominations.sync_calendar(conn),
+    }
+    key = api_key()
+    if key:
+        parts["nominations"] = lambda: nominations.sync_status(conn, key, votes.congress_for_year(date.today().year))
+    result = {}
+    for name, part in parts.items():
+        try:
+            result[name] = part()
+        except (Blocked, IOError, ValueError, SyntaxError) as e:
+            result[name] = {"blocked" if isinstance(e, Blocked) else "failed": str(e)[:200]}
+    if all(isinstance(v, dict) and ("blocked" in v or "failed" in v) for v in result.values()):
+        raise Blocked(f"every floor source failed: {result}")
+    return result
 
 
 def report_years():

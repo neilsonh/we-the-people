@@ -41,7 +41,48 @@ WEEK = """<floorschedule congress-num="119" week-date="2026-12-14">
 </floorschedule>"""
 
 
+SESSIONS = """<CongressSessionDayConvenings Congress="119" FileType="SessionDays" SessionNumber="2">
+  <LegislativeDay LegislativeDayDate="2026-12-14T00:00:00-05:00">
+    <SessionDay>
+      <ConveneDate>2026-12-14T15:00:00-05:00</ConveneDate>
+      <AdjournDate>2026-12-14T20:11:00-05:00</AdjournDate>
+      <AdjournType>Adjourn</AdjournType>
+      <NextConveneDate>2026-12-15T10:00:00-05:00</NextConveneDate>
+      <IsNextConveneProforma>N</IsNextConveneProforma>
+    </SessionDay>
+  </LegislativeDay>
+  <LegislativeDay LegislativeDayDate="2026-12-09T00:00:00-05:00">
+    <SessionDay>
+      <ConveneDate>2026-12-09T10:00:00-05:00</ConveneDate>
+      <AdjournType>Recess</AdjournType>
+      <NextConveneDate>2026-12-10T10:00:00-05:00</NextConveneDate>
+    </SessionDay>
+    <SessionDay>
+      <ConveneDate>2026-12-10T10:00:00-05:00</ConveneDate>
+      <AdjournType>Adjourn</AdjournType>
+      <NextConveneDate>2026-12-14T15:00:00-05:00</NextConveneDate>
+      <IsNextConveneProforma>Y</IsNextConveneProforma>
+    </SessionDay>
+  </LegislativeDay>
+  <LegislativeDay LegislativeDayDate="2026-12-15T00:00:00-05:00"/>
+</CongressSessionDayConvenings>"""
+
+
 class FloorTests(unittest.TestCase):
+    def test_senate_session_days_say_when_it_meets_next(self):
+        rows = {r["day"]: r for r in floor.parse_senate_sessions(SESSIONS)}
+        self.assertEqual(sorted(rows), ["2026-12-09", "2026-12-10", "2026-12-14"])
+        monday = rows["2026-12-14"]
+        self.assertEqual(
+            (monday["next_convene"], monday["next_pro_forma"], monday["adjourn_type"]),
+            ("2026-12-15T10:00:00-05:00", 0, "Adjourn"),
+        )
+
+    def test_a_recess_keeps_one_legislative_day_across_several_sittings(self):
+        rows = {r["day"]: r for r in floor.parse_senate_sessions(SESSIONS)}
+        self.assertEqual([rows[d]["legislative_day"] for d in ("2026-12-09", "2026-12-10")], ["2026-12-09"] * 2)
+        self.assertEqual((rows["2026-12-09"]["adjourn_type"], rows["2026-12-10"]["next_pro_forma"]), ("Recess", 1))
+
     def test_house_week_items_are_tied_to_bills(self):
         items = {i["item_id"]: i for i in floor.parse_house_week(WEEK)}
         self.assertEqual(

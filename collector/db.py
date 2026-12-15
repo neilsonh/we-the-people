@@ -51,6 +51,23 @@ CREATE TABLE IF NOT EXISTS floor_schedule (
     added TEXT, removed TEXT, doc_url TEXT,
     PRIMARY KEY (chamber, item_id)
 );
+CREATE TABLE IF NOT EXISTS senate_sessions (
+    day TEXT PRIMARY KEY,
+    legislative_day TEXT,
+    convene TEXT, adjourn TEXT, adjourn_type TEXT, next_convene TEXT, next_pro_forma INTEGER
+);
+CREATE TABLE IF NOT EXISTS nominations (
+    citation TEXT PRIMARY KEY,
+    congress INTEGER, number INTEGER, part INTEGER,
+    organization TEXT, military INTEGER, received_date TEXT,
+    description TEXT, committee TEXT, calendar_number TEXT, on_calendar INTEGER NOT NULL DEFAULT 0,
+    latest_action_date TEXT, latest_action TEXT, updated TEXT
+);
+CREATE TABLE IF NOT EXISTS nomination_actions (
+    citation TEXT NOT NULL REFERENCES nominations(citation),
+    action_date TEXT NOT NULL, text TEXT NOT NULL,
+    PRIMARY KEY (citation, action_date, text)
+);
 CREATE TABLE IF NOT EXISTS committees (
     id TEXT PRIMARY KEY,
     parent_id TEXT REFERENCES committees(id),
