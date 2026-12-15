@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { initials, matches, seatLabel, smallPhoto, sortMembers, type Member } from "./members.ts";
+import { initials, matches, photoChoices, seatLabel, smallPhoto, sortMembers, type Member } from "./members.ts";
 
 const member = (over: Partial<Member>): Member => ({
   id: "X",
@@ -11,6 +11,7 @@ const member = (over: Partial<Member>): Member => ({
   district: null,
   chamber: "senate",
   photo: null,
+  officialPhoto: null,
   ...over,
 });
 
@@ -26,6 +27,16 @@ test("photos load at the smaller size", () => {
     "https://unitedstates.github.io/images/congress/225x275/C000127.jpg",
   );
   assert.equal(smallPhoto(null), null);
+});
+
+test("the official photo is the fallback", () => {
+  const larger = "https://unitedstates.github.io/images/congress/450x550/A1.jpg";
+  const official = "https://www.congress.gov/img/member/a_200.jpg";
+  assert.deepEqual(photoChoices(member({ photo: larger, officialPhoto: official })), [
+    "https://unitedstates.github.io/images/congress/225x275/A1.jpg",
+    official,
+  ]);
+  assert.deepEqual(photoChoices(member({})), []);
 });
 
 test("initials skip middle initials and suffixes", () => {

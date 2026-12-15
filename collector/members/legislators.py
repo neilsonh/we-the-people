@@ -154,3 +154,20 @@ def save_committees(conn, committees_json, membership_json):
     conn.execute("DELETE FROM committee_members")
     upsert(conn, "committee_members", links, ["committee_id", "bioguide_id"])
     return len(committees), len(links)
+
+
+def official_photos(page_text):
+    data = json.loads(page_text)
+    photos = {
+        m["bioguideId"]: (m.get("depiction") or {}).get("imageUrl")
+        for m in data.get("members", [])
+        if m.get("bioguideId")
+    }
+    return {b: url for b, url in photos.items() if url}, (data.get("pagination") or {}).get("next") is not None
+
+
+def save_official_photos(conn, photos):
+    conn.executemany(
+        "UPDATE members SET official_photo_url=? WHERE bioguide_id=?", [(url, b) for b, url in sorted(photos.items())]
+    )
+    return len(photos)

@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS members (
     photo_url TEXT
 );
 ALTER TABLE members ADD COLUMN IF NOT EXISTS nickname TEXT;
+ALTER TABLE members ADD COLUMN IF NOT EXISTS official_photo_url TEXT;
 CREATE TABLE IF NOT EXISTS member_fec_ids (
     bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
     fec_id TEXT NOT NULL,

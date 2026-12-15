@@ -145,5 +145,26 @@ class MemberTests(Case):
         self.assertEqual(conn.execute("SELECT parent_id FROM committees WHERE id='HSAG15'").fetchone()[0], "HSAG")
 
 
+class OfficialPhotoTests(Case):
+    def test_official_photos_fill_in_by_bioguide(self):
+        conn = self.seeded()
+        page = json.dumps(
+            {
+                "members": [
+                    {"bioguideId": "A1", "depiction": {"imageUrl": "https://www.congress.gov/img/member/a_200.jpg"}},
+                    {"bioguideId": "B1"},
+                ],
+                "pagination": {},
+            }
+        )
+        photos, more = legislators.official_photos(page)
+        self.assertFalse(more)
+        self.assertEqual(legislators.save_official_photos(conn, photos), 1)
+        rows = dict(
+            conn.execute("SELECT bioguide_id, official_photo_url FROM members WHERE bioguide_id IN ('A1', 'B1')")
+        )
+        self.assertEqual(rows, {"A1": "https://www.congress.gov/img/member/a_200.jpg", "B1": None})
+
+
 if __name__ == "__main__":
     unittest.main()

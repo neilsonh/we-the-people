@@ -1,4 +1,5 @@
-from core.fetch import fetch
+from core.fetch import Blocked, fetch
+from core.settings import api_key
 from members import endpoints as ep
 from members import legislators
 
@@ -14,4 +15,24 @@ def sync_members(conn, with_history=False):
         conn, fetch(conn, SOURCES["members"], ep.COMMITTEES), fetch(conn, SOURCES["members"], ep.COMMITTEE_MEMBERSHIP)
     )
     conn.commit()
-    return {"members": count, "links": links, "committees": committees[0], "committee_seats": committees[1]}
+    result = {"members": count, "links": links, "committees": committees[0], "committee_seats": committees[1]}
+    key = api_key()
+    if key:
+        try:
+            result["official_photos"] = sync_official_photos(conn, key)
+        except (Blocked, IOError, ValueError) as e:
+            conn.rollback()
+            result["official_photos"] = {"failed": str(e)[:200]}
+    return result
+
+
+def sync_official_photos(conn, key):
+    photos, offset, more = {}, 0, True
+    while more:
+        url = ep.CONGRESS_MEMBERS.format(offset=offset)
+        found, more = legislators.official_photos(fetch(conn, "api.congress.gov", url, headers={"X-Api-Key": key}))
+        photos |= found
+        offset += 250
+    saved = legislators.save_official_photos(conn, photos)
+    conn.commit()
+    return saved

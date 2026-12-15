@@ -10,6 +10,7 @@ export type Member = {
   district: number | null;
   chamber: Chamber;
   photo: string | null;
+  officialPhoto: string | null;
 };
 
 export const PARTY_NAMES: Record<Party, string> = { D: "Democrat", R: "Republican", I: "Independent" };
@@ -21,6 +22,10 @@ export function seatLabel(member: Pick<Member, "state" | "district" | "chamber">
 
 export function smallPhoto(url: string | null) {
   return url ? url.replace("/450x550/", "/225x275/") : null;
+}
+
+export function photoChoices(member: Pick<Member, "photo" | "officialPhoto">) {
+  return [smallPhoto(member.photo), member.officialPhoto].filter((url): url is string => Boolean(url));
 }
 
 export function initials(name: string) {

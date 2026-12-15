@@ -10,12 +10,13 @@ type Row = {
   district: number | null;
   chamber: Member["chamber"];
   photo: string | null;
+  officialPhoto: string | null;
 };
 
 export async function loadMembers(): Promise<Member[]> {
   const { rows } = await database().query<Row>(
     `select bioguide_id as id, full_name as name, last_name as "lastName", party, state, district, chamber,
-            photo_url as photo
+            photo_url as photo, official_photo_url as "officialPhoto"
      from members where in_office = 1 and chamber is not null`,
   );
   return sortMembers(rows.map((row) => ({ ...row })));
