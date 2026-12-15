@@ -22,3 +22,20 @@ def save_contributions(conn, parsed):
     upsert(
         conn, "lobbying_contributions", [{"filing_uuid": uuid, **i} for i in parsed["items"]], ["filing_uuid", "seq"]
     )
+
+
+def rematch(conn, index, match):
+    unmatched = conn.execute(
+        "SELECT filing_uuid, seq, honoree, payee FROM lobbying_contributions WHERE bioguide_id IS NULL"
+    ).fetchall()
+    found = 0
+    for r in unmatched:
+        bioguide, how = match(index, r["honoree"], r["payee"])
+        if bioguide:
+            conn.execute(
+                "UPDATE lobbying_contributions SET bioguide_id=?, matched_by=? WHERE filing_uuid=? AND seq=?",
+                (bioguide, how, r["filing_uuid"], r["seq"]),
+            )
+            found += 1
+    conn.commit()
+    return found

@@ -99,6 +99,21 @@ class LobbyingTests(Case):
             [("A1", "honoree name"), ("B1", "honoree name"), (None, None)],
         )
 
+    def test_donations_link_through_the_members_campaign_committee(self):
+        conn = self.conn_with_members()
+        conn.execute("INSERT INTO member_fec_ids VALUES ('C1', 'H6UT01001')")
+        conn.execute(
+            "INSERT INTO campaign_committees (cycle, cmte_id, name, cand_id) VALUES (2026, 'C001', 'CY COLE FOR UTAH', 'H6UT01001')"
+        )
+        report = {
+            **REPORT,
+            "contribution_items": [{**REPORT["contribution_items"][2], "payee_name": "Cy Cole for Utah"}],
+        }
+        store.save_contributions(conn, lda.parse_contributions(report, {"names": {}, "committees": {}}))
+        self.assertEqual(store.rematch(conn, lda.member_index(conn), lda.match_member), 1)
+        row = conn.execute("SELECT bioguide_id, matched_by FROM lobbying_contributions").fetchone()
+        self.assertEqual(tuple(row), ("C1", "payee committee"))
+
     def test_saving_twice_replaces_children(self):
         conn = self.conn_with_members()
         for _ in range(2):

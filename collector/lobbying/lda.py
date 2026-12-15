@@ -105,20 +105,38 @@ def plain(text):
     return re.findall(r"[a-z]+", TITLES.sub(" ", text.lower()))
 
 
+def committee_name(text):
+    return " ".join(re.findall(r"[A-Z0-9]+", (text or "").upper()))
+
+
+MEMBER_COMMITTEES = """
+SELECT c.name, f.bioguide_id FROM campaign_committees c JOIN member_fec_ids f ON f.fec_id = c.cand_id
+UNION
+SELECT c.name, f.bioguide_id FROM campaign_candidate_committees l
+JOIN campaign_committees c ON c.cycle = l.cycle AND c.cmte_id = l.cmte_id
+JOIN member_fec_ids f ON f.fec_id = l.cand_id
+"""
+
+
 def member_index(conn):
-    index = {}
+    names, committees = {}, {}
     for m in conn.execute("SELECT bioguide_id, first_name, nickname, last_name FROM members WHERE in_office = 1"):
         last = plain(m["last_name"])
         firsts = {w for name in (m["first_name"], m["nickname"]) for w in plain(name)[:1]}
         if last:
-            index.setdefault(last[-1], []).append((m["bioguide_id"], firsts))
-    return index
+            names.setdefault(last[-1], []).append((m["bioguide_id"], firsts))
+    for name, bioguide in conn.execute(MEMBER_COMMITTEES):
+        committees.setdefault(committee_name(name), set()).add(bioguide)
+    return {"names": names, "committees": committees}
 
 
 def match_member(index, honoree, payee):
+    found = index["committees"].get(committee_name(payee), set())
+    if len(found) == 1:
+        return next(iter(found)), "payee committee"
     for source, text in (("honoree", honoree), ("payee", payee)):
         words = plain(text)
-        found = {bio for w in words for bio, firsts in index.get(w, []) if firsts & set(words)}
+        found = {bio for w in words for bio, firsts in index["names"].get(w, []) if firsts & set(words)}
         if len(found) == 1:
             return found.pop(), f"{source} name"
     return None, None

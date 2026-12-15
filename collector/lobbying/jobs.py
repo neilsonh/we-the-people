@@ -51,7 +51,7 @@ def lobbying_job(conn, deadline, today=None):
     headers = {"Authorization": f"Token {key}"} if key else None
     delay = KEY_DELAY if key else ANONYMOUS_DELAY
     index = lda.member_index(conn)
-    result = {"key": bool(key)}
+    result = {"key": bool(key), "donations_newly_matched": store.rematch(conn, index, lda.match_member)}
     kinds = list(KINDS)
     for i, kind in enumerate(kinds):
         share = time.time() + (deadline - time.time()) / (len(kinds) - i)
