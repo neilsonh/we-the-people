@@ -70,6 +70,13 @@ BILL = """<?xml version="1.0"?><billStatus><bill><number>1</number><type>HR</typ
 <summaries><summary><versionCode>00</versionCode><actionDate>2025-05-20</actionDate><actionDesc>Introduced in House</actionDesc>
 <text>&lt;p&gt;&lt;strong&gt;One Big Beautiful Bill Act&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;This bill reduces taxes &amp;amp; more.&lt;/p&gt;</text></summary></summaries>
 <latestAction><actionDate>2025-07-04</actionDate><text>Became Public Law No: 119-21.</text></latestAction>
+<constitutionalAuthorityStatementText><![CDATA[<pre>[Congressional Record Volume 171, Number 54 (Tuesday, March 25, 2025)][House]From the Congressional Record Online through the Government Publishing Office [<a href="https://www.gpo.gov">www.gpo.gov</a>]By Mr. SMUCKER:H.R. 1.Congress has the power to enact this legislation.The single subject of this legislation is taxes.[Page H1275]</pre>]]></constitutionalAuthorityStatementText>
+<committeeReports><committeeReport><citation>H. Rept. 119-106</citation></committeeReport><committeeReport><citation>H. Rept. 119-106</citation></committeeReport></committeeReports>
+<cboCostEstimates><item><pubDate>2025-05-20T10:00:00Z</pubDate><title>H.R. 1</title><url>https://www.cbo.gov/publication/61000</url><description>As reported</description></item></cboCostEstimates>
+<textVersions>
+<item><type>Enrolled Bill</type><date /><formats><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/uslm/BILLS-119hr1enr.xml</url></item><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/xml/BILLS-119hr1enr.xml</url></item></formats></item>
+<item><type>Introduced in House</type><date>2025-05-20T04:00:00Z</date><formats><item><url>https://www.govinfo.gov/content/pkg/BILLS-119hr1ih/xml/BILLS-119hr1ih.xml</url></item></formats></item>
+</textVersions>
 </bill></billStatus>"""
 
 
@@ -212,7 +219,17 @@ class StatsTests(Case):
 
 class BillTests(Case):
     def test_billstatus_parse(self):
-        row, actions, summaries, cosponsors = bills.parse_bill(BILL)
+        row, actions, summaries, cosponsors, links = bills.parse_bill(BILL)
+        self.assertEqual(
+            row["authority_statement"],
+            "By Mr. SMUCKER:H.R. 1.Congress has the power to enact this legislation.The single subject of this legislation is taxes.",
+        )
+        self.assertEqual(links["reports"], ["H. Rept. 119-106"])
+        self.assertEqual(links["estimates"][0]["url"], "https://www.cbo.gov/publication/61000")
+        self.assertEqual(
+            [(v["version"], v["version_date"], v["url"].rsplit("/", 1)[1]) for v in links["texts"]],
+            [("enr", None, "BILLS-119hr1enr.xml"), ("ih", "2025-05-20T04:00:00Z", "BILLS-119hr1ih.xml")],
+        )
         self.assertEqual(
             (
                 row["id"],

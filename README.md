@@ -15,7 +15,11 @@ This collects public records on everyone serving in Congress right now: their vo
 | [Senate nominations](https://www.senate.gov/general/XML.htm) | Every nominee approved by committee and waiting for a Senate floor vote: who they are, the job, and their place on the Senate's calendar |
 | [Senate session calendar](https://www.senate.gov/legislative/schedule/floor_schedule.xml) | When the Senate meets, when it next meets, and whether that's a short session with no business |
 | [Senate roll calls](https://www.senate.gov/legislative/votes_new.htm) | Every Senate roll-call vote and how each senator voted |
-| [GovInfo bill status](https://www.govinfo.gov/bulkdata/BILLSTATUS) | Every bill: sponsor, cosponsors, topic, every action taken, official summary, and whether it passed or became law |
+| [GovInfo bill status](https://www.govinfo.gov/bulkdata/BILLSTATUS) | Every bill: sponsor, cosponsors, topic, every action taken, official summary, and whether it passed or became law, plus each bill's links to its full text, committee reports, cost estimates and the sponsor's constitutional authority statement |
+| [GovInfo bill text](https://www.govinfo.gov/app/collection/bills) | The "Findings" and "Purpose" sections of each bill's latest text, and the "Whereas" clauses of resolutions: the authors' own reasons for it |
+| [GovInfo committee reports](https://www.govinfo.gov/app/collection/crpt) | The full text of each committee report on a bill, which explains its purpose and the need for it |
+| [Congressional Record](https://www.govinfo.gov/app/collection/crec) | The sponsor's floor statement introducing a bill, matched by the Record's own tags for the bills and members in each speech |
+| [Congressional Budget Office](https://www.cbo.gov/cost-estimates) | Links to each bill's cost estimate |
 | [Congress.gov API](https://api.congress.gov) | Which bills changed since the last check, and every presidential nomination with each step it reaches (in committee, on the floor, a motion to end debate filed, confirmed) |
 | [House financial disclosures](https://disclosures-clerk.house.gov/FinancialDisclosure) | Representatives' stock trade reports, and their annual reports of what they own and owe |
 | [senate-ptr](https://github.com/matr-co/senate-ptr) | Senators' stock trade reports |

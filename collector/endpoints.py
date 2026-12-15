@@ -39,3 +39,9 @@ SENATE_NOMINATIONS_ON_CALENDAR = (
     "https://www.senate.gov/legislative/LIS/nominations/NomCivilianPendingCalendar.xml",
     "https://www.senate.gov/legislative/LIS/nominations/NomNonCivilianPendingCalendar.xml",
 )
+GOVINFO_CONTENT = "https://www.govinfo.gov/content/pkg"
+COMMITTEE_REPORT_TEXT = GOVINFO_CONTENT + "/{package}/html/{file}.htm"
+RECORD_TEXT = GOVINFO_CONTENT + "/CREC-{day}/html/{granule}.htm"
+GOVINFO_API = "https://api.govinfo.gov"
+RECORD_GRANULES = GOVINFO_API + "/packages/CREC-{day}/granules?offsetMark=*&pageSize=1000"
+RECORD_GRANULE_SUMMARY = GOVINFO_API + "/packages/CREC-{day}/granules/{granule}/summary"

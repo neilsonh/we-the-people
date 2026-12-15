@@ -5,12 +5,15 @@ import time
 from datetime import date, timedelta
 
 import amendments
+import bill_text
 import checks
 import floor
 import networth
 import networth_scans
 import nominations
 import prices
+import record
+import reports
 import scans
 import senate_efd
 import senate_trades
@@ -21,6 +24,8 @@ from db import DATA, connect, now
 from fetch import Blocked
 
 BILL_BUDGET = 4000
+WHY_BUDGET = 2000
+WHY_MINUTES = 45
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
@@ -66,6 +71,9 @@ def main(argv=None):
     )
     im = sub.add_parser("import-votes", help="load archived roll-call XML (data/raw/...) without fetching")
     im.add_argument("folder")
+    w = sub.add_parser("why", help="why each bill exists: findings, committee reports, sponsor statements")
+    w.add_argument("--minutes", type=int, default=45)
+    sub.add_parser("import-bills", help="reload bills from archived BILLSTATUS files without fetching")
     sub.add_parser("status")
     args = ap.parse_args(argv)
     conn = connect()
@@ -79,6 +87,10 @@ def main(argv=None):
         return job(conn, "members", lambda: sync.sync_members(conn, with_history=True))
     if args.cmd == "floor":
         return job(conn, "floor", lambda: floor_job(conn))
+    if args.cmd == "why":
+        return job(conn, "why", lambda: why_job(conn, time.time() + args.minutes * 60))
+    if args.cmd == "import-bills":
+        return job(conn, "import-bills", lambda: sync.import_archived_bills(conn, DATA / "raw" / "govinfo.gov"))
     if args.cmd == "bills":
         deadline = time.time() + args.minutes * 60
         return job(conn, "bills", lambda: bills_job(conn, deadline, args.budget))
@@ -135,8 +147,27 @@ def daily(conn, minutes, bill_budget):
     )
     status |= job(conn, "networth-scans", lambda: networth_scans.sync(conn, time.time() + 1800, SCAN_BUDGET))
     status |= job(conn, "bills", lambda: bills_job(conn, deadline, bill_budget))
+    status |= job(conn, "why", lambda: why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
     return status
+
+
+def why_job(conn, deadline):
+    parts = {
+        "reports": lambda until: reports.sync(conn, until, WHY_BUDGET, time.time),
+        "bill_text": lambda until: bill_text.sync(conn, until, WHY_BUDGET, time.time),
+    }
+    key = api_key()
+    if key:
+        parts = {"statements": lambda until: record.sync(conn, key, until, WHY_BUDGET, time.time)} | parts
+    result = {}
+    for i, (name, part) in enumerate(parts.items()):
+        share = time.time() + (deadline - time.time()) / (len(parts) - i)
+        try:
+            result[name] = part(share)
+        except (Blocked, IOError, ValueError) as e:
+            result[name] = {"blocked" if isinstance(e, Blocked) else "failed": str(e)[:200]}
+    return result
 
 
 def floor_job(conn):

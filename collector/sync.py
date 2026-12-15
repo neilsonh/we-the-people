@@ -140,6 +140,22 @@ def import_archived(conn, folder):
     return result
 
 
+def import_archived_bills(conn, folder):
+    latest = {}
+    for path in sorted(Path(folder).rglob("*.gz")):
+        latest[path.name.rsplit("_", 1)[0]] = path
+    saved = 0
+    for bill_id, path in latest.items():
+        row = conn.execute("SELECT source_modified FROM bills WHERE id=?", (bill_id,)).fetchone()
+        if row is None:
+            continue
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            bills.save(conn, bills.parse_bill(f.read()), row["source_modified"], now())
+        saved += 1
+    conn.commit()
+    return {"bills": saved}
+
+
 def queue_from_govinfo(conn, congress):
     queued = 0
     for bill_type in bills.TYPES:

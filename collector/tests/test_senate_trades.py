@@ -126,6 +126,9 @@ class SyncTests(Case):
         real_house = run.sync.sync_trades
         run.sync.sync_trades = lambda *a, **k: {"parsed": 1}
         self.addCleanup(setattr, run.sync, "sync_trades", real_house)
+        real_backup = run.senate_backup
+        run.senate_backup = lambda *a, **k: {"blocked": "backup not tried in tests"}
+        self.addCleanup(setattr, run, "senate_backup", real_backup)
         self.serve(403, "nope")
         result = run.trades_job(conn, time.time() + 30, 5)
         self.assertEqual(result["house"], {"parsed": 1})

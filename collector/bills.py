@@ -55,6 +55,46 @@ def plain(markup):
     return re.sub(r"\n\s*\n\s*", "\n\n", text).strip()
 
 
+def record_text(markup):
+    text = re.sub(r"^.*?www\.gpo\.gov\s*(</a>)?\s*\]", "", markup or "", flags=re.S)
+    text = re.sub(r"\[Page [A-Z]?\d+\]", "", text)
+    return plain(text) or None
+
+
+def text_version(url):
+    m = re.search(r"BILLS-\d+[a-z]+\d+([a-z]+)\.xml$", url or "")
+    return m.group(1) if m else None
+
+
+def parse_links(bill):
+    estimates = [
+        {
+            "url": t(e, "url"),
+            "pub_date": t(e, "pubDate"),
+            "title": t(e, "title"),
+            "description": t(e, "description"),
+        }
+        for e in bill.findall("cboCostEstimates/item")
+        if t(e, "url")
+    ]
+    reports = sorted({t(r, "citation") for r in bill.findall("committeeReports/committeeReport") if t(r, "citation")})
+    texts = []
+    for v in bill.findall("textVersions/item"):
+        url = next(
+            (
+                t(f, "url")
+                for f in v.findall("formats/item")
+                if (t(f, "url") or "").endswith(".xml") and "/xml/" in t(f, "url")
+            ),
+            None,
+        )
+        if url and text_version(url):
+            texts.append(
+                {"version": text_version(url), "version_name": t(v, "type"), "version_date": t(v, "date"), "url": url}
+            )
+    return {"estimates": estimates, "reports": reports, "texts": texts}
+
+
 def chamber_of(source):
     s = (source or "").lower()
     return "house" if "house" in s else "senate" if "senate" in s else None
@@ -90,6 +130,7 @@ def parse_bill(xml):
         "latest_action_date": t(bill, "latestAction/actionDate"),
         "latest_action": t(bill, "latestAction/text"),
         "law_number": t(bill, "laws/item/number"),
+        "authority_statement": record_text(t(bill, "constitutionalAuthorityStatementText")),
         "url": CONGRESS_GOV_BILL.format(
             ordinal=ordinal(congress), bill_type=CONGRESS_GOV.get(bill_type, bill_type), number=number
         ),
@@ -138,18 +179,18 @@ def parse_bill(xml):
         for c in bill.findall("cosponsors/item")
         if t(c, "bioguideId")
     ]
-    return row, actions, summaries, cosponsors
+    return row, actions, summaries, cosponsors, parse_links(bill)
 
 
 def save(conn, parsed, modified, at):
-    row, actions, summaries, cosponsors = parsed
+    row, actions, summaries, cosponsors, links = parsed
     row = row | {"source_modified": modified, "updated_at": at}
     cols = list(row)
     conn.execute(
         f"INSERT OR REPLACE INTO bills ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
         [row[c] for c in cols],
     )
-    for table in ("bill_actions", "bill_summaries", "bill_cosponsors"):
+    for table in ("bill_actions", "bill_summaries", "bill_cosponsors", "bill_cost_estimates", "bill_reports"):
         conn.execute(f"DELETE FROM {table} WHERE bill_id=?", (row["id"],))
     conn.executemany(
         "INSERT INTO bill_actions (bill_id, seq, action_date, action_code, action_type, chamber, text)"
@@ -168,4 +209,24 @@ def save(conn, parsed, modified, at):
         "INSERT OR REPLACE INTO bill_cosponsors (bill_id, bioguide_id, is_original, sponsored_date,"
         " withdrawn_date) VALUES (?, ?, ?, ?, ?)",
         [(row["id"], c["bioguide_id"], c["is_original"], c["sponsored_date"], c["withdrawn_date"]) for c in cosponsors],
+    )
+    save_links(conn, row["id"], links)
+
+
+def save_links(conn, bill_id, links):
+    conn.execute("DELETE FROM bill_cost_estimates WHERE bill_id=?", (bill_id,))
+    conn.execute("DELETE FROM bill_reports WHERE bill_id=?", (bill_id,))
+    conn.executemany(
+        "INSERT OR REPLACE INTO bill_cost_estimates (bill_id, url, pub_date, title, description) VALUES (?, ?, ?, ?, ?)",
+        [(bill_id, e["url"], e["pub_date"], e["title"], e["description"]) for e in links["estimates"]],
+    )
+    conn.executemany(
+        "INSERT OR IGNORE INTO bill_reports (bill_id, citation) VALUES (?, ?)",
+        [(bill_id, c) for c in links["reports"]],
+    )
+    conn.executemany(
+        "INSERT INTO bill_text_versions (bill_id, version, version_name, version_date, url) VALUES (?, ?, ?, ?, ?)"
+        " ON CONFLICT(bill_id, version) DO UPDATE SET version_name=excluded.version_name,"
+        " version_date=excluded.version_date, url=excluded.url",
+        [(bill_id, v["version"], v["version_name"], v["version_date"], v["url"]) for v in links["texts"]],
     )

@@ -118,6 +118,57 @@ CREATE TABLE IF NOT EXISTS bill_actions (
     PRIMARY KEY (bill_id, seq)
 );
 CREATE INDEX IF NOT EXISTS bill_actions_date ON bill_actions(action_date);
+CREATE TABLE IF NOT EXISTS bill_cost_estimates (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    url TEXT NOT NULL, pub_date TEXT, title TEXT, description TEXT,
+    PRIMARY KEY (bill_id, url)
+);
+CREATE TABLE IF NOT EXISTS bill_reports (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    citation TEXT NOT NULL,
+    PRIMARY KEY (bill_id, citation)
+);
+CREATE INDEX IF NOT EXISTS bill_reports_citation ON bill_reports(citation);
+CREATE TABLE IF NOT EXISTS bill_text_versions (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    version TEXT NOT NULL, version_name TEXT, version_date TEXT, url TEXT NOT NULL,
+    read_at TEXT,
+    PRIMARY KEY (bill_id, version)
+);
+CREATE TABLE IF NOT EXISTS bill_purposes (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    version TEXT NOT NULL,
+    seq INTEGER NOT NULL,
+    heading TEXT NOT NULL,
+    text TEXT NOT NULL,
+    PRIMARY KEY (bill_id, version, seq)
+);
+CREATE TABLE IF NOT EXISTS committee_reports (
+    citation TEXT PRIMARY KEY,
+    package TEXT,
+    url TEXT,
+    text TEXT,
+    status TEXT,
+    fetched_at TEXT
+);
+CREATE TABLE IF NOT EXISTS record_remarks (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    day TEXT NOT NULL,
+    page TEXT NOT NULL,
+    checked_at TEXT,
+    PRIMARY KEY (bill_id, day, page)
+);
+CREATE TABLE IF NOT EXISTS bill_statements (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    granule_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    title TEXT,
+    speakers TEXT,
+    matched_by TEXT,
+    url TEXT,
+    text TEXT,
+    PRIMARY KEY (bill_id, granule_id)
+);
 CREATE TABLE IF NOT EXISTS bill_files (
     path TEXT PRIMARY KEY,
     bill_id TEXT NOT NULL,
@@ -217,6 +268,7 @@ ADDED_COLUMNS = (
     ("ptr_filings", "parser", "INTEGER"),
     ("stock_trades", "change", "TEXT"),
     ("stock_trades", "replaced_by", "TEXT"),
+    ("bills", "authority_statement", "TEXT"),
     ("terms", "how", "TEXT"),
     ("terms", "end_type", "TEXT"),
     ("terms", "senate_class", "INTEGER"),
