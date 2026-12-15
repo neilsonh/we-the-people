@@ -14,6 +14,7 @@ collector/            pulls the data into Postgres
   hearings/           committee hearings, witnesses, documents
   floor/              floor schedule, Senate sittings, nominations
   disclosures/        stock trades, annual financial reports, prices
+  lobbying/           lobbying reports, the bills they name, lobbyists' donations
 packages/scraper/     the only code that makes web requests
 packages/house-disclosures/  reads House disclosure PDFs
 web/                  the website, reads Postgres

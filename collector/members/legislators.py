@@ -34,6 +34,7 @@ def member_rows(people, in_office, since=None):
                 "lis_id": p["id"].get("lis"),
                 "first_name": name.get("first"),
                 "last_name": name.get("last"),
+                "nickname": name.get("nickname"),
                 "full_name": full,
                 "birthday": p.get("bio", {}).get("birthday"),
                 "gender": p.get("bio", {}).get("gender"),

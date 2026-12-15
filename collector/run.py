@@ -7,6 +7,7 @@ import bills.jobs
 import disclosures.jobs
 import floor.jobs
 import hearings.jobs
+import lobbying.jobs
 import members.jobs
 import votes.jobs
 import why.jobs
@@ -19,6 +20,7 @@ from health import checks, report
 BILL_BUDGET = 4000
 WHY_MINUTES = 45
 HEARING_MINUTES = 30
+LOBBYING_MINUTES = 30
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
@@ -69,6 +71,8 @@ def main(argv=None):
     sub.add_parser("import-bills", help="reload bills from archived BILLSTATUS files without fetching")
     hr = sub.add_parser("hearings", help="committee hearings and markups: witnesses, documents, related bills")
     hr.add_argument("--minutes", type=int, default=30)
+    lb = sub.add_parser("lobbying", help="lobbying filings and lobbyist donations (lda.gov)")
+    lb.add_argument("--minutes", type=int, default=30)
     sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
     sub.add_parser("status")
     args = ap.parse_args(argv)
@@ -83,6 +87,8 @@ def main(argv=None):
         return job(conn, "floor", lambda: floor.jobs.floor_job(conn))
     if args.cmd == "hearings":
         return job(conn, "hearings", lambda: hearings.jobs.hearings_job(conn, time.time() + args.minutes * 60))
+    if args.cmd == "lobbying":
+        return job(conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "backup":
         return job(conn, "backup", backup.run)
     if args.cmd == "why":
@@ -149,6 +155,9 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "bills", lambda: bills.jobs.bills_job(conn, deadline, bill_budget))
     status |= job(
         conn, "hearings", lambda: hearings.jobs.hearings_job(conn, min(deadline, time.time() + HEARING_MINUTES * 60))
+    )
+    status |= job(
+        conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, min(deadline, time.time() + LOBBYING_MINUTES * 60))
     )
     status |= job(conn, "why", lambda: why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)

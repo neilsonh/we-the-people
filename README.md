@@ -26,6 +26,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [Senate financial disclosures](https://efdsearch.senate.gov/search/) | Senators' annual reports of what they own and owe, and their trade reports when senate-ptr falls behind |
 | [Yahoo Finance](https://finance.yahoo.com) | Daily stock prices, to see how each trade did against the S&P 500 |
 | [OpenRouter](https://openrouter.ai) | An AI model that reads disclosure reports filed on paper and scanned |
+| [Lobbying Disclosure (lda.gov)](https://lda.gov/api/) | Every lobbying report this Congress: who lobbied, for which client, how much they were paid, the issues and the bills they named, which offices they contacted, and lobbyists' former government jobs. Plus lobbyists' reported campaign donations, linked to the member they went to when the name matches exactly one |
 
 ## License
 

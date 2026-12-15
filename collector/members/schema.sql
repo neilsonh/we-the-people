@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS members (
     in_office BIGINT NOT NULL DEFAULT 0,
     photo_url TEXT
 );
+ALTER TABLE members ADD COLUMN IF NOT EXISTS nickname TEXT;
 CREATE TABLE IF NOT EXISTS terms (
     bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
     chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),
