@@ -227,7 +227,7 @@ def fetch_queued(conn, deadline, limit):
 
 def last_api_sync(conn):
     row = conn.execute(
-        "SELECT MAX(started_at) FROM crawl_runs WHERE job='bills' AND status='complete' AND note LIKE '%api ok%'"
+        "SELECT MAX(started_at) FROM crawl_runs WHERE job='bills' AND status='complete' AND note ILIKE '%api ok%'"
     ).fetchone()
     if row[0]:
         return (datetime.strptime(row[0], "%Y-%m-%dT%H:%M:%SZ") - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -254,7 +254,7 @@ def sync_trades(conn, years, deadline, budget=300):
     done = Counter()
     todo = conn.execute(
         "SELECT filing_id, year, source_url, status FROM ptr_filings WHERE chamber = 'house' AND read_by IS NULL"
-        " AND (status = 'listed' OR (status IN ('parsed', 'no_trades_found', 'failed') AND parser IS NOT ?))"
+        " AND (status = 'listed' OR (status IN ('parsed', 'no_trades_found', 'failed') AND parser IS DISTINCT FROM ?))"
         " ORDER BY status = 'listed' DESC, filing_date DESC",
         (trades.PARSER,),
     ).fetchall()
@@ -281,6 +281,7 @@ def sync_trades(conn, years, deadline, budget=300):
                 trades.save_trades(conn, row["filing_id"], *trades.from_filing(filing))
                 done["parsed"] += 1
         except Exception as e:
+            conn.rollback()
             conn.execute(
                 "UPDATE ptr_filings SET status='failed', error=?, parser=? WHERE filing_id=?",
                 (f"{type(e).__name__}: {e}"[:500], trades.PARSER, row["filing_id"]),

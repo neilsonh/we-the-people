@@ -2,7 +2,7 @@ import json
 import re
 
 import endpoints as ep
-from db import now
+from db import now, upsert
 from fetch import fetch
 from reports import plain
 
@@ -14,14 +14,14 @@ REMARKS = re.compile(r"Sponsor introductory remarks on measure[.:]?\s*\(?\s*CR (
 
 def queue(conn):
     rows = conn.execute(
-        "SELECT bill_id, action_date, text FROM bill_actions WHERE text LIKE 'Sponsor introductory remarks%'"
-        " OR text LIKE '%(Sponsor introductory remarks on measure%'"
+        "SELECT bill_id, action_date, text FROM bill_actions WHERE text ILIKE 'Sponsor introductory remarks%'"
+        " OR text ILIKE '%(Sponsor introductory remarks on measure%'"
     ).fetchall()
     for r in rows:
         m = REMARKS.search(r["text"])
         if m:
             conn.execute(
-                "INSERT OR IGNORE INTO record_remarks (bill_id, day, page) VALUES (?, ?, ?)",
+                "INSERT INTO record_remarks (bill_id, day, page) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
                 (r["bill_id"], r["action_date"], m.group(1)),
             )
 
@@ -101,19 +101,22 @@ def sync(conn, key, deadline, limit, clock):
         for g, summary, matched_by in matches(summaries, r["bill_id"], sponsor[0] if sponsor else None):
             url = ep.RECORD_TEXT.format(day=r["day"], granule=g["granuleId"])
             markup = fetch(conn, TEXT_SOURCE, url, missing_ok=True)
-            conn.execute(
-                "INSERT OR REPLACE INTO bill_statements"
-                " (bill_id, granule_id, day, title, speakers, matched_by, url, text) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                (
-                    r["bill_id"],
-                    g["granuleId"],
-                    r["day"],
-                    g.get("title"),
-                    speakers(summary),
-                    matched_by,
-                    url,
-                    plain(markup) if markup else None,
-                ),
+            upsert(
+                conn,
+                "bill_statements",
+                [
+                    {
+                        "bill_id": r["bill_id"],
+                        "granule_id": g["granuleId"],
+                        "day": r["day"],
+                        "title": g.get("title"),
+                        "speakers": speakers(summary),
+                        "matched_by": matched_by,
+                        "url": url,
+                        "text": plain(markup) if markup else None,
+                    }
+                ],
+                ["bill_id", "granule_id"],
             )
             result["statements"] += 1
         conn.execute(

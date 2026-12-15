@@ -1,6 +1,7 @@
 import json
 from datetime import date
 
+from db import upsert
 from endpoints import (
     MEMBER_PHOTO as PHOTO,
 )
@@ -111,20 +112,6 @@ def committee_rows(committees, membership):
                     }
                 )
     return out, links
-
-
-def upsert(conn, table, rows, key):
-    if not rows:
-        return 0
-    cols = list(rows[0])
-    updates = ", ".join(f"{c}=excluded.{c}" for c in cols if c not in key)
-    action = f"DO UPDATE SET {updates}" if updates else "DO NOTHING"
-    conn.executemany(
-        f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
-        f" ON CONFLICT({', '.join(key)}) {action}",
-        [[r[c] for c in cols] for r in rows],
-    )
-    return len(rows)
 
 
 def save_members(conn, current_json, historical_json=None):

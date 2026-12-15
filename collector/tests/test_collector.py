@@ -1,6 +1,5 @@
 import json
 import os
-import sqlite3
 import sys
 import tempfile
 import time
@@ -643,27 +642,18 @@ class HousekeepingTests(Case):
         due = conn.execute("SELECT COUNT(*) FROM bill_files WHERE listed_modified > fetched_modified").fetchone()[0]
         self.assertEqual(due, 1)
 
-    def test_migrate_rewrites_old_stamps_and_adds_columns(self):
-        path = Path(tempfile.mkdtemp()) / "old.db"
-        raw = sqlite3.connect(path)
-        raw.executescript(
-            "CREATE TABLE bill_files (path TEXT PRIMARY KEY, bill_id TEXT NOT NULL,"
-            " listed_modified TEXT NOT NULL, fetched_modified TEXT);"
-            "INSERT INTO bill_files VALUES ('a', 'hr1-119', '2026-12-07T21:02', '2026-12-08T01:00'),"
-            " ('b', 'hr2-119', '2026-12-08', NULL);"
-            "CREATE TABLE ptr_filings (filing_id TEXT PRIMARY KEY, year INTEGER NOT NULL, first_name TEXT,"
-            " last_name TEXT, state_district TEXT, bioguide_id TEXT, filing_date TEXT,"
-            " status TEXT NOT NULL DEFAULT 'listed', trades INTEGER, source_url TEXT NOT NULL);"
-        )
-        raw.close()
-        conn = connect(str(path))
+    def test_schema_setup_runs_twice_and_keeps_added_columns(self):
+        conn = connect(":memory:")
         self.addCleanup(conn.close)
-        self.assertEqual(
-            [tuple(r) for r in conn.execute("SELECT listed_modified, fetched_modified FROM bill_files")],
-            [("2026-12-07T21:02:00Z", "2026-12-08T01:00:00Z"), ("2026-12-08T23:59:59Z", None)],
-        )
-        cols = {r[1] for r in conn.execute("PRAGMA table_info(ptr_filings)")}
-        self.assertTrue({"chamber", "error"} <= cols)
+        db.prepare(conn.pg)
+        cols = {
+            r[0]
+            for r in conn.execute(
+                "SELECT column_name FROM information_schema.columns"
+                " WHERE table_name = 'ptr_filings' AND table_schema = current_schema()"
+            )
+        }
+        self.assertTrue({"chamber", "error", "read_by"} <= cols)
 
     def test_congress_ordinals_and_start(self):
         self.assertEqual(

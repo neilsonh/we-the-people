@@ -4,6 +4,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 
+from db import upsert
 from endpoints import CONGRESS_GOV_BILL
 
 TYPES = ("hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres")
@@ -187,7 +188,8 @@ def save(conn, parsed, modified, at):
     row = row | {"source_modified": modified, "updated_at": at}
     cols = list(row)
     conn.execute(
-        f"INSERT OR REPLACE INTO bills ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+        f"INSERT INTO bills ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))}) ON CONFLICT (id) DO UPDATE SET "
+        + ", ".join(f"{c}=excluded.{c}" for c in cols if c != "id"),
         [row[c] for c in cols],
     )
     for table in ("bill_actions", "bill_summaries", "bill_cosponsors", "bill_cost_estimates", "bill_reports"):
@@ -201,28 +203,21 @@ def save(conn, parsed, modified, at):
         ],
     )
     conn.executemany(
-        "INSERT OR REPLACE INTO bill_summaries (bill_id, version_code, action_date, action_desc, text)"
-        " VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO bill_summaries (bill_id, version_code, action_date, action_desc, text)"
+        " VALUES (?, ?, ?, ?, ?) ON CONFLICT (bill_id, version_code) DO UPDATE SET action_date=excluded.action_date,"
+        " action_desc=excluded.action_desc, text=excluded.text",
         [(row["id"], s["version_code"], s["action_date"], s["action_desc"], s["text"]) for s in summaries],
     )
-    conn.executemany(
-        "INSERT OR REPLACE INTO bill_cosponsors (bill_id, bioguide_id, is_original, sponsored_date,"
-        " withdrawn_date) VALUES (?, ?, ?, ?, ?)",
-        [(row["id"], c["bioguide_id"], c["is_original"], c["sponsored_date"], c["withdrawn_date"]) for c in cosponsors],
-    )
+    upsert(conn, "bill_cosponsors", [{"bill_id": row["id"], **c} for c in cosponsors], ["bill_id", "bioguide_id"])
     save_links(conn, row["id"], links)
 
 
 def save_links(conn, bill_id, links):
     conn.execute("DELETE FROM bill_cost_estimates WHERE bill_id=?", (bill_id,))
     conn.execute("DELETE FROM bill_reports WHERE bill_id=?", (bill_id,))
-    conn.executemany(
-        "INSERT OR REPLACE INTO bill_cost_estimates (bill_id, url, pub_date, title, description) VALUES (?, ?, ?, ?, ?)",
-        [(bill_id, e["url"], e["pub_date"], e["title"], e["description"]) for e in links["estimates"]],
-    )
-    conn.executemany(
-        "INSERT OR IGNORE INTO bill_reports (bill_id, citation) VALUES (?, ?)",
-        [(bill_id, c) for c in links["reports"]],
+    upsert(conn, "bill_cost_estimates", [{"bill_id": bill_id, **e} for e in links["estimates"]], ["bill_id", "url"])
+    upsert(
+        conn, "bill_reports", [{"bill_id": bill_id, "citation": c} for c in links["reports"]], ["bill_id", "citation"]
     )
     conn.executemany(
         "INSERT INTO bill_text_versions (bill_id, version, version_name, version_date, url) VALUES (?, ?, ?, ?, ?)"

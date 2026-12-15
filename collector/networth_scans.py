@@ -101,7 +101,7 @@ def sync(conn, deadline, budget):
     done, cost = defaultdict(int), 0.0
     key, checked = setting("OPENROUTER_API_KEY"), json.loads(CHECKED_FILE.read_text())
     todo = conn.execute(
-        "SELECT * FROM annual_filings WHERE status IN ('paper', 'review') AND source_url LIKE ?"
+        "SELECT * FROM annual_filings WHERE status IN ('paper', 'review') AND source_url ILIKE ?"
         " ORDER BY filing_date, filing_id",
         (networth.HOUSE_PDFS,),
     ).fetchall()

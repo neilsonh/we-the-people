@@ -360,7 +360,7 @@ def next_start(conn):
 def mark_listed(conn, through):
     conn.execute(
         "INSERT INTO senate_ptr_listing (id, listed_through) VALUES (1, ?)"
-        " ON CONFLICT(id) DO UPDATE SET listed_through=MAX(listed_through, excluded.listed_through)",
+        " ON CONFLICT(id) DO UPDATE SET listed_through=GREATEST(senate_ptr_listing.listed_through, excluded.listed_through)",
         (through,),
     )
 
@@ -510,7 +510,7 @@ def read_annual(conn, site, deadline, budget):
     counts = {"parsed": 0, "review": 0}
     todo = conn.execute(
         "SELECT filing_id, report_year, source_url FROM annual_filings"
-        " WHERE status='listed' AND source_url LIKE ? ORDER BY report_year DESC, filing_date DESC LIMIT ?",
+        " WHERE status='listed' AND source_url ILIKE ? ORDER BY report_year DESC, filing_date DESC LIMIT ?",
         (BASE + "%", budget),
     ).fetchall()
     for row in todo:

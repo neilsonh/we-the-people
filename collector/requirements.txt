@@ -1,2 +1,3 @@
 -e ../packages/house-disclosures[ocr]
 -e ../packages/scraper
+psycopg[binary]>=3.2,<4

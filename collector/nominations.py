@@ -64,7 +64,7 @@ def save_list(conn, rows):
         )
         if r["latest_action_date"] and r["latest_action"]:
             conn.execute(
-                "INSERT OR IGNORE INTO nomination_actions (citation, action_date, text) VALUES (?, ?, ?)",
+                "INSERT INTO nomination_actions (citation, action_date, text) VALUES (?, ?, ?) ON CONFLICT DO NOTHING",
                 (r["citation"], r["latest_action_date"], r["latest_action"]),
             )
 

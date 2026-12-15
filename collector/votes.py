@@ -217,7 +217,8 @@ def save(conn, roll, ballots):
     }
     cols = list(roll)
     conn.execute(
-        f"INSERT OR REPLACE INTO roll_calls ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+        f"INSERT INTO roll_calls ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))}) ON CONFLICT (id) DO UPDATE SET "
+        + ", ".join(f"{c}=excluded.{c}" for c in cols if c != "id"),
         [roll[c] for c in cols],
     )
     rows, unknown = [], []

@@ -27,7 +27,7 @@ def chart(start, closes):
 
 def add_trade(conn, seq, ticker, kind, day, lo=1001, hi=15000, who="A000001"):
     conn.execute(
-        "INSERT OR IGNORE INTO ptr_filings (filing_id, year, status, source_url) VALUES ('f1', 2025, 'parsed', 'x')"
+        "INSERT INTO ptr_filings (filing_id, year, status, source_url) VALUES ('f1', 2025, 'parsed', 'x') ON CONFLICT DO NOTHING"
     )
     conn.execute(
         "INSERT INTO stock_trades (filing_id, seq, bioguide_id, asset, ticker, transaction_type, trade_date,"

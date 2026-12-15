@@ -24,6 +24,18 @@ jobs:
           - { name: scraper, root: packages/scraper, install: "-e .", top: "" }
           - { name: house-disclosures, root: packages/house-disclosures, install: "-e .", top: "-t ." }
     name: tests (${{ matrix.name }})
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: congress
+          POSTGRES_PASSWORD: congress
+          POSTGRES_DB: congress_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U congress" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      WE_THE_PEOPLE_TEST_DB: postgresql://congress:congress@127.0.0.1:5432/congress_test
     defaults:
       run:
         working-directory: ${{ matrix.root }}

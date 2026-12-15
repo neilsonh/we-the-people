@@ -5,6 +5,7 @@ import time
 from datetime import date, timedelta
 
 import amendments
+import backup
 import bill_text
 import checks
 import floor
@@ -74,6 +75,7 @@ def main(argv=None):
     w = sub.add_parser("why", help="why each bill exists: findings, committee reports, sponsor statements")
     w.add_argument("--minutes", type=int, default=45)
     sub.add_parser("import-bills", help="reload bills from archived BILLSTATUS files without fetching")
+    sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
     sub.add_parser("status")
     args = ap.parse_args(argv)
     conn = connect()
@@ -87,6 +89,8 @@ def main(argv=None):
         return job(conn, "members", lambda: sync.sync_members(conn, with_history=True))
     if args.cmd == "floor":
         return job(conn, "floor", lambda: floor_job(conn))
+    if args.cmd == "backup":
+        return job(conn, "backup", backup.run)
     if args.cmd == "why":
         return job(conn, "why", lambda: why_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "import-bills":
@@ -148,6 +152,7 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "networth-scans", lambda: networth_scans.sync(conn, time.time() + 1800, SCAN_BUDGET))
     status |= job(conn, "bills", lambda: bills_job(conn, deadline, bill_budget))
     status |= job(conn, "why", lambda: why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
+    status |= job(conn, "backup", backup.run)
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
     return status
 
@@ -166,6 +171,7 @@ def why_job(conn, deadline):
         try:
             result[name] = part(share)
         except (Blocked, IOError, ValueError) as e:
+            conn.rollback()
             result[name] = {"blocked" if isinstance(e, Blocked) else "failed": str(e)[:200]}
     return result
 
@@ -184,6 +190,7 @@ def floor_job(conn):
         try:
             result[name] = part()
         except (Blocked, IOError, ValueError, SyntaxError) as e:
+            conn.rollback()
             result[name] = {"blocked" if isinstance(e, Blocked) else "failed": str(e)[:200]}
     if all(isinstance(v, dict) and ("blocked" in v or "failed" in v) for v in result.values()):
         raise Blocked(f"every floor source failed: {result}")
@@ -223,6 +230,7 @@ def senate_backup(conn, deadline, budget):
     except Blocked as e:
         return {"blocked": str(e)}
     except Exception as e:
+        conn.rollback()
         return {"failed": f"{type(e).__name__}: {e}"}
 
 
@@ -271,7 +279,9 @@ def locked_job(conn, name, fn):
         " WHERE job=? AND status='running'",
         (name,),
     )
-    run_id = conn.execute("INSERT INTO crawl_runs (job, started_at) VALUES (?, ?)", (name, now())).lastrowid
+    run_id = conn.execute(
+        "INSERT INTO crawl_runs (job, started_at) VALUES (?, ?) RETURNING id", (name, now())
+    ).fetchone()[0]
     conn.commit()
     try:
         result = fn()
@@ -283,6 +293,7 @@ def locked_job(conn, name, fn):
         log(f"{name}: {result}")
         return 0
     except Blocked as e:
+        conn.rollback()
         conn.execute(
             "UPDATE crawl_runs SET finished_at=?, status='blocked', note=? WHERE id=?", (now(), str(e), run_id)
         )
@@ -290,6 +301,7 @@ def locked_job(conn, name, fn):
         log(f"{name}: blocked, source paused: {e}")
         return 1
     except Exception as e:
+        conn.rollback()
         conn.execute(
             "UPDATE crawl_runs SET finished_at=?, status='failed', note=? WHERE id=?",
             (now(), f"{type(e).__name__}: {e}"[:1000], run_id),

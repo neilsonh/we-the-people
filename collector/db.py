@@ -1,11 +1,16 @@
+import atexit
 import os
 import re
-import sqlite3
+import uuid
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
+import psycopg
+from psycopg.adapt import Loader
+
 DATA = Path(os.environ.get("WE_THE_PEOPLE_DATA") or Path.home() / ".we-the-people")
-DB_PATH = DATA / "congress.db"
+ROOT_ENV = Path(__file__).resolve().parent.parent / ".env"
 
 POSITIONS = ("yea", "nay", "present", "not_voting", "other")
 CATEGORIES = (
@@ -26,16 +31,16 @@ CREATE TABLE IF NOT EXISTS members (
     lis_id TEXT UNIQUE,
     first_name TEXT NOT NULL, last_name TEXT NOT NULL, full_name TEXT NOT NULL,
     birthday TEXT, gender TEXT,
-    party TEXT, state TEXT, district INTEGER,
+    party TEXT, state TEXT, district BIGINT,
     chamber TEXT CHECK (chamber IN ('house', 'senate')),
-    in_office INTEGER NOT NULL DEFAULT 0,
+    in_office BIGINT NOT NULL DEFAULT 0,
     photo_url TEXT
 );
 CREATE TABLE IF NOT EXISTS terms (
     bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
     chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),
     start_date TEXT NOT NULL, end_date TEXT NOT NULL,
-    state TEXT NOT NULL, district INTEGER, party TEXT,
+    state TEXT NOT NULL, district BIGINT, party TEXT,
     PRIMARY KEY (bioguide_id, start_date)
 );
 CREATE TABLE IF NOT EXISTS member_links (
@@ -54,13 +59,13 @@ CREATE TABLE IF NOT EXISTS floor_schedule (
 CREATE TABLE IF NOT EXISTS senate_sessions (
     day TEXT PRIMARY KEY,
     legislative_day TEXT,
-    convene TEXT, adjourn TEXT, adjourn_type TEXT, next_convene TEXT, next_pro_forma INTEGER
+    convene TEXT, adjourn TEXT, adjourn_type TEXT, next_convene TEXT, next_pro_forma BIGINT
 );
 CREATE TABLE IF NOT EXISTS nominations (
     citation TEXT PRIMARY KEY,
-    congress INTEGER, number INTEGER, part INTEGER,
-    organization TEXT, military INTEGER, received_date TEXT,
-    description TEXT, committee TEXT, calendar_number TEXT, on_calendar INTEGER NOT NULL DEFAULT 0,
+    congress BIGINT, number BIGINT, part BIGINT,
+    organization TEXT, military BIGINT, received_date TEXT,
+    description TEXT, committee TEXT, calendar_number TEXT, on_calendar BIGINT NOT NULL DEFAULT 0,
     latest_action_date TEXT, latest_action TEXT, updated TEXT
 );
 CREATE TABLE IF NOT EXISTS nomination_actions (
@@ -78,12 +83,12 @@ CREATE TABLE IF NOT EXISTS committees (
 CREATE TABLE IF NOT EXISTS committee_members (
     committee_id TEXT NOT NULL REFERENCES committees(id),
     bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
-    side TEXT, rank INTEGER, title TEXT,
+    side TEXT, rank BIGINT, title TEXT,
     PRIMARY KEY (committee_id, bioguide_id)
 );
 CREATE TABLE IF NOT EXISTS bills (
     id TEXT PRIMARY KEY,
-    congress INTEGER NOT NULL, bill_type TEXT NOT NULL, number INTEGER NOT NULL,
+    congress BIGINT NOT NULL, bill_type TEXT NOT NULL, number BIGINT NOT NULL,
     title TEXT, short_title TEXT,
     sponsor_id TEXT,
     introduced_date TEXT, policy_area TEXT,
@@ -105,13 +110,13 @@ CREATE TABLE IF NOT EXISTS bill_summaries (
 CREATE TABLE IF NOT EXISTS bill_cosponsors (
     bill_id TEXT NOT NULL REFERENCES bills(id),
     bioguide_id TEXT NOT NULL,
-    is_original INTEGER NOT NULL,
+    is_original BIGINT NOT NULL,
     sponsored_date TEXT, withdrawn_date TEXT,
     PRIMARY KEY (bill_id, bioguide_id)
 );
 CREATE TABLE IF NOT EXISTS bill_actions (
     bill_id TEXT NOT NULL REFERENCES bills(id),
-    seq INTEGER NOT NULL,
+    seq BIGINT NOT NULL,
     action_date TEXT NOT NULL,
     action_code TEXT, action_type TEXT, chamber TEXT,
     text TEXT NOT NULL,
@@ -138,7 +143,7 @@ CREATE TABLE IF NOT EXISTS bill_text_versions (
 CREATE TABLE IF NOT EXISTS bill_purposes (
     bill_id TEXT NOT NULL REFERENCES bills(id),
     version TEXT NOT NULL,
-    seq INTEGER NOT NULL,
+    seq BIGINT NOT NULL,
     heading TEXT NOT NULL,
     text TEXT NOT NULL,
     PRIMARY KEY (bill_id, version, seq)
@@ -178,13 +183,13 @@ CREATE TABLE IF NOT EXISTS bill_files (
 CREATE TABLE IF NOT EXISTS roll_calls (
     id TEXT PRIMARY KEY,
     chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),
-    congress INTEGER NOT NULL, session INTEGER NOT NULL, number INTEGER NOT NULL,
+    congress BIGINT NOT NULL, session BIGINT NOT NULL, number BIGINT NOT NULL,
     vote_date TEXT NOT NULL, vote_time TEXT,
     question TEXT, description TEXT,
     category TEXT NOT NULL CHECK (category IN {CATEGORIES}),
     result TEXT, requires TEXT,
     bill_id TEXT, nomination TEXT, amendment TEXT,
-    yea INTEGER, nay INTEGER, present INTEGER, not_voting INTEGER,
+    yea BIGINT, nay BIGINT, present BIGINT, not_voting BIGINT,
     source_url TEXT NOT NULL,
     UNIQUE (chamber, congress, session, number)
 );
@@ -197,65 +202,65 @@ CREATE TABLE IF NOT EXISTS votes (
     choice TEXT,
     party TEXT,
     PRIMARY KEY (roll_call_id, bioguide_id)
-) WITHOUT ROWID;
+);
 CREATE INDEX IF NOT EXISTS votes_member ON votes(bioguide_id);
 CREATE TABLE IF NOT EXISTS crawl_runs (
-    id INTEGER PRIMARY KEY, job TEXT NOT NULL,
+    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, job TEXT NOT NULL,
     started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL DEFAULT 'running',
-    requests INTEGER DEFAULT 0, added INTEGER DEFAULT 0, note TEXT
+    requests BIGINT DEFAULT 0, added BIGINT DEFAULT 0, note TEXT
 );
 CREATE TABLE IF NOT EXISTS source_state (
-    source TEXT PRIMARY KEY, paused_until TEXT, failures INTEGER NOT NULL DEFAULT 0, last_error TEXT
+    source TEXT PRIMARY KEY, paused_until TEXT, failures BIGINT NOT NULL DEFAULT 0, last_error TEXT
 );
 CREATE TABLE IF NOT EXISTS ptr_filings (
-    filing_id TEXT PRIMARY KEY, year INTEGER NOT NULL,
+    filing_id TEXT PRIMARY KEY, year BIGINT NOT NULL,
     chamber TEXT NOT NULL DEFAULT 'house' CHECK (chamber IN ('house', 'senate')),
     first_name TEXT, last_name TEXT, state_district TEXT, bioguide_id TEXT,
-    filing_date TEXT, status TEXT NOT NULL DEFAULT 'listed', trades INTEGER, source_url TEXT NOT NULL,
-    error TEXT, read_by TEXT, title TEXT, parser INTEGER
+    filing_date TEXT, status TEXT NOT NULL DEFAULT 'listed', trades BIGINT, source_url TEXT NOT NULL,
+    error TEXT, read_by TEXT, title TEXT, parser BIGINT
 );
 CREATE TABLE IF NOT EXISTS stock_trades (
     filing_id TEXT NOT NULL REFERENCES ptr_filings(filing_id),
-    seq INTEGER NOT NULL,
+    seq BIGINT NOT NULL,
     bioguide_id TEXT,
     owner TEXT, asset TEXT NOT NULL, asset_type TEXT, ticker TEXT,
     transaction_type TEXT NOT NULL, trade_date TEXT, notified_date TEXT,
-    amount_min INTEGER, amount_max INTEGER, change TEXT, replaced_by TEXT,
+    amount_min BIGINT, amount_max BIGINT, change TEXT, replaced_by TEXT,
     PRIMARY KEY (filing_id, seq)
 );
 CREATE INDEX IF NOT EXISTS stock_trades_member ON stock_trades(bioguide_id, trade_date);
 CREATE INDEX IF NOT EXISTS stock_trades_ticker ON stock_trades(ticker);
 CREATE TABLE IF NOT EXISTS stock_prices (
-    ticker TEXT NOT NULL, day TEXT NOT NULL, close REAL NOT NULL, PRIMARY KEY (ticker, day)
+    ticker TEXT NOT NULL, day TEXT NOT NULL, close DOUBLE PRECISION NOT NULL, PRIMARY KEY (ticker, day)
 );
 CREATE TABLE IF NOT EXISTS price_tickers (
     ticker TEXT PRIMARY KEY, status TEXT NOT NULL, first_day TEXT, last_day TEXT, checked_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS trade_returns (
-    filing_id TEXT NOT NULL, seq INTEGER NOT NULL, ticker TEXT NOT NULL, base_day TEXT NOT NULL, base_price REAL,
-    r30 REAL, s30 REAL, r91 REAL, s91 REAL, r182 REAL, s182 REAL,
+    filing_id TEXT NOT NULL, seq BIGINT NOT NULL, ticker TEXT NOT NULL, base_day TEXT NOT NULL, base_price DOUBLE PRECISION,
+    r30 DOUBLE PRECISION, s30 DOUBLE PRECISION, r91 DOUBLE PRECISION, s91 DOUBLE PRECISION, r182 DOUBLE PRECISION, s182 DOUBLE PRECISION,
     PRIMARY KEY (filing_id, seq)
 );
 CREATE TABLE IF NOT EXISTS annual_filings (
-    filing_id TEXT PRIMARY KEY, report_year INTEGER NOT NULL, report_type TEXT NOT NULL,
+    filing_id TEXT PRIMARY KEY, report_year BIGINT NOT NULL, report_type TEXT NOT NULL,
     first_name TEXT, last_name TEXT, state_district TEXT, bioguide_id TEXT,
     filing_date TEXT, status TEXT NOT NULL, source_url TEXT NOT NULL, error TEXT
 );
 CREATE INDEX IF NOT EXISTS annual_filings_member ON annual_filings(bioguide_id, report_year);
 CREATE TABLE IF NOT EXISTS annual_assets (
-    filing_id TEXT NOT NULL REFERENCES annual_filings(filing_id), seq INTEGER NOT NULL,
+    filing_id TEXT NOT NULL REFERENCES annual_filings(filing_id), seq BIGINT NOT NULL,
     owner TEXT, asset TEXT, asset_type TEXT, ticker TEXT, account TEXT,
-    value_min INTEGER, value_max INTEGER, value_text TEXT, income_min INTEGER, income_max INTEGER,
+    value_min BIGINT, value_max BIGINT, value_text TEXT, income_min BIGINT, income_max BIGINT,
     PRIMARY KEY (filing_id, seq)
 );
 CREATE TABLE IF NOT EXISTS annual_debts (
-    filing_id TEXT NOT NULL REFERENCES annual_filings(filing_id), seq INTEGER NOT NULL,
+    filing_id TEXT NOT NULL REFERENCES annual_filings(filing_id), seq BIGINT NOT NULL,
     owner TEXT, creditor TEXT, debt_type TEXT, incurred TEXT,
-    amount_min INTEGER, amount_max INTEGER, amount_text TEXT,
+    amount_min BIGINT, amount_max BIGINT, amount_text TEXT,
     PRIMARY KEY (filing_id, seq)
 );
 CREATE TABLE IF NOT EXISTS senate_ptr_listing (
-    id INTEGER PRIMARY KEY CHECK (id = 1), listed_through TEXT NOT NULL
+    id BIGINT PRIMARY KEY CHECK (id = 1), listed_through TEXT NOT NULL
 );
 """
 
@@ -265,13 +270,13 @@ ADDED_COLUMNS = (
     ("annual_filings", "read_by", "TEXT"),
     ("ptr_filings", "read_by", "TEXT"),
     ("ptr_filings", "title", "TEXT"),
-    ("ptr_filings", "parser", "INTEGER"),
+    ("ptr_filings", "parser", "BIGINT"),
     ("stock_trades", "change", "TEXT"),
     ("stock_trades", "replaced_by", "TEXT"),
     ("bills", "authority_statement", "TEXT"),
     ("terms", "how", "TEXT"),
     ("terms", "end_type", "TEXT"),
-    ("terms", "senate_class", "INTEGER"),
+    ("terms", "senate_class", "BIGINT"),
     ("terms", "state_rank", "TEXT"),
     ("terms", "website", "TEXT"),
     ("terms", "contact_form", "TEXT"),
@@ -286,13 +291,24 @@ CROSS_PARTY = (
     " WHERE c.bill_id = b.id AND c.withdrawn_date IS NULL AND m.party != s.party)"
 )
 
+FUNCTIONS = """
+CREATE OR REPLACE FUNCTION round1(x double precision) RETURNS double precision
+    LANGUAGE sql IMMUTABLE AS $$ SELECT round(x::numeric, 1)::double precision $$;
+CREATE OR REPLACE FUNCTION day_or_null(x text) RETURNS date LANGUAGE plpgsql IMMUTABLE AS $$
+BEGIN
+    RETURN x::date;
+EXCEPTION WHEN others THEN
+    RETURN NULL;
+END $$;
+"""
+
 VIEWS = f"""
-DROP VIEW IF EXISTS member_profile;
+DROP VIEW IF EXISTS member_profile CASCADE;
 CREATE VIEW member_profile AS
 SELECT m.bioguide_id, m.full_name, m.party, m.state, m.district, m.chamber, m.in_office, m.photo_url,
        t.website, t.contact_form, t.phone, t.office, t.senate_class, t.state_rank, t.how AS took_seat_by,
        t.start_date AS term_start, t.end_date AS term_end,
-       CAST(substr(t.end_date, 1, 4) AS INTEGER) - (substr(t.end_date, 6, 2) = '01') AS seat_election_year,
+       CAST(substr(t.end_date, 1, 4) AS INTEGER) - (substr(t.end_date, 6, 2) = '01')::int AS seat_election_year,
        (SELECT MIN(start_date) FROM terms a WHERE a.bioguide_id = m.bioguide_id) AS first_took_office,
        (SELECT MIN(start_date) FROM terms a WHERE a.bioguide_id = m.bioguide_id AND a.chamber = t.chamber)
            AS in_chamber_since,
@@ -301,42 +317,42 @@ FROM members m
 JOIN terms t ON t.bioguide_id = m.bioguide_id
  AND t.start_date = (SELECT MAX(start_date) FROM terms x WHERE x.bioguide_id = m.bioguide_id);
 
-DROP VIEW IF EXISTS party_majority;
+DROP VIEW IF EXISTS party_majority CASCADE;
 CREATE VIEW party_majority AS
 SELECT roll_call_id, party,
-       CASE WHEN SUM(position = 'yea') > SUM(position = 'nay') THEN 'yea'
-            WHEN SUM(position = 'nay') > SUM(position = 'yea') THEN 'nay' END AS majority
+       CASE WHEN SUM((position = 'yea')::int) > SUM((position = 'nay')::int) THEN 'yea'
+            WHEN SUM((position = 'nay')::int) > SUM((position = 'yea')::int) THEN 'nay' END AS majority
 FROM votes WHERE party IS NOT NULL GROUP BY roll_call_id, party;
 
-DROP VIEW IF EXISTS member_vote_stats;
+DROP VIEW IF EXISTS member_vote_stats CASCADE;
 CREATE VIEW member_vote_stats AS
 SELECT v.bioguide_id,
        COUNT(*) AS roll_calls,
-       SUM(v.position = 'not_voting') AS missed,
-       ROUND(100.0 * SUM(v.position = 'not_voting') / COUNT(*), 1) AS missed_pct,
-       SUM(v.position IN ('yea', 'nay') AND pm.majority IS NOT NULL) AS party_line_chances,
-       ROUND(100.0 * SUM(v.position = pm.majority)
-             / NULLIF(SUM(v.position IN ('yea', 'nay') AND pm.majority IS NOT NULL), 0), 1) AS with_party_pct
+       SUM((v.position = 'not_voting')::int) AS missed,
+       round1(100.0 * SUM((v.position = 'not_voting')::int) / COUNT(*)) AS missed_pct,
+       SUM((v.position IN ('yea', 'nay') AND pm.majority IS NOT NULL)::int) AS party_line_chances,
+       round1(100.0 * SUM((v.position = pm.majority)::int)
+             / NULLIF(SUM((v.position IN ('yea', 'nay') AND pm.majority IS NOT NULL)::int), 0)) AS with_party_pct
 FROM votes v
 JOIN roll_calls r ON r.id = v.roll_call_id
 LEFT JOIN party_majority pm ON pm.roll_call_id = v.roll_call_id AND pm.party = v.party
 WHERE r.category NOT IN ('quorum', 'election')
 GROUP BY v.bioguide_id;
 
-DROP VIEW IF EXISTS member_bill_stats;
+DROP VIEW IF EXISTS member_bill_stats CASCADE;
 CREATE VIEW member_bill_stats AS
 SELECT b.sponsor_id AS bioguide_id,
        COUNT(*) AS sponsored,
-       SUM(b.became_law_date IS NOT NULL) AS became_law,
-       SUM(b.passed_house_date IS NOT NULL OR b.passed_senate_date IS NOT NULL) AS passed_a_chamber,
-       SUM({HAS_COSPONSOR}) AS with_cosponsors,
-       SUM({CROSS_PARTY}) AS bipartisan,
-       ROUND(100.0 * SUM({CROSS_PARTY}) / NULLIF(SUM({HAS_COSPONSOR}), 0), 1) AS bipartisan_pct
+       SUM((b.became_law_date IS NOT NULL)::int) AS became_law,
+       SUM((b.passed_house_date IS NOT NULL OR b.passed_senate_date IS NOT NULL)::int) AS passed_a_chamber,
+       SUM(({HAS_COSPONSOR})::int) AS with_cosponsors,
+       SUM(({CROSS_PARTY})::int) AS bipartisan,
+       round1(100.0 * SUM(({CROSS_PARTY})::int) / NULLIF(SUM(({HAS_COSPONSOR})::int), 0)) AS bipartisan_pct
 FROM bills b JOIN members s ON s.bioguide_id = b.sponsor_id
 WHERE b.bill_type IN {LAW_TYPES}
 GROUP BY b.sponsor_id;
 
-DROP VIEW IF EXISTS member_scorecard;
+DROP VIEW IF EXISTS member_scorecard CASCADE;
 CREATE VIEW member_scorecard AS
 SELECT m.bioguide_id, m.full_name, m.party, m.state, m.district, m.chamber, m.photo_url,
        vs.roll_calls, vs.missed_pct, vs.with_party_pct,
@@ -347,7 +363,7 @@ LEFT JOIN member_vote_stats vs ON vs.bioguide_id = m.bioguide_id
 LEFT JOIN member_bill_stats bs ON bs.bioguide_id = m.bioguide_id
 WHERE m.in_office = 1;
 
-DROP VIEW IF EXISTS daily_activity;
+DROP VIEW IF EXISTS daily_activity CASCADE;
 CREATE VIEW daily_activity AS
 SELECT r.vote_date AS day, r.chamber, 'roll_call' AS kind, r.id AS ref, r.bill_id, r.category AS what,
        r.question, COALESCE(b.short_title, b.title, r.description) AS title, r.result
@@ -361,11 +377,11 @@ SELECT a.action_date, a.chamber, 'bill_action', a.bill_id, a.bill_id,
 FROM bill_actions a JOIN bills b ON b.id = a.bill_id
 WHERE a.action_code IN ('8000', '17000', '36000', '31000');
 
-DROP VIEW IF EXISTS current_trades;
+DROP VIEW IF EXISTS current_trades CASCADE;
 CREATE VIEW current_trades AS
 SELECT * FROM stock_trades WHERE replaced_by IS NULL AND COALESCE(change, '') <> 'Deleted';
 
-DROP VIEW IF EXISTS trade_scores;
+DROP VIEW IF EXISTS trade_scores CASCADE;
 CREATE VIEW trade_scores AS
 SELECT t.filing_id, t.seq, t.bioguide_id, t.ticker, t.trade_date, t.transaction_type,
        t.amount_min, COALESCE(t.amount_max, t.amount_min) AS amount_max,
@@ -377,30 +393,30 @@ FROM current_trades t JOIN trade_returns r ON r.filing_id = t.filing_id AND r.se
 WHERE t.transaction_type IN ('purchase', 'sale', 'sale_partial')
       AND COALESCE(t.asset_type, 'ST') IN ('ST', 'EF', 'ET', 'OT');
 
-DROP VIEW IF EXISTS member_trade_performance;
+DROP VIEW IF EXISTS member_trade_performance CASCADE;
 CREATE VIEW member_trade_performance AS
 SELECT bioguide_id,
        COUNT(score_91) AS scored,
-       SUM(transaction_type = 'purchase' AND score_91 IS NOT NULL) AS buys_scored,
-       SUM(transaction_type <> 'purchase' AND score_91 IS NOT NULL) AS sales_scored,
-       ROUND(AVG(score_91), 1) AS avg_score_3m,
-       ROUND(SUM(score_91 * amount_mid) / SUM(CASE WHEN score_91 IS NOT NULL THEN amount_mid END), 1) AS dollar_score_3m,
-       ROUND(100.0 * SUM(score_91 > 0) / COUNT(score_91), 1) AS hit_rate_3m,
-       ROUND(AVG(CASE WHEN transaction_type = 'purchase' THEN score_91 END), 1) AS buys_avg_3m,
-       ROUND(AVG(CASE WHEN transaction_type <> 'purchase' THEN score_91 END), 1) AS sales_avg_3m,
-       COUNT(score_182) AS scored_6m, ROUND(AVG(score_182), 1) AS avg_score_6m
+       SUM((transaction_type = 'purchase' AND score_91 IS NOT NULL)::int) AS buys_scored,
+       SUM((transaction_type <> 'purchase' AND score_91 IS NOT NULL)::int) AS sales_scored,
+       round1(AVG(score_91)) AS avg_score_3m,
+       round1(SUM(score_91 * amount_mid) / SUM(CASE WHEN score_91 IS NOT NULL THEN amount_mid END)) AS dollar_score_3m,
+       round1(100.0 * SUM((score_91 > 0)::int) / COUNT(score_91)) AS hit_rate_3m,
+       round1(AVG(CASE WHEN transaction_type = 'purchase' THEN score_91 END)) AS buys_avg_3m,
+       round1(AVG(CASE WHEN transaction_type <> 'purchase' THEN score_91 END)) AS sales_avg_3m,
+       COUNT(score_182) AS scored_6m, round1(AVG(score_182)) AS avg_score_6m
 FROM trade_scores WHERE bioguide_id IS NOT NULL GROUP BY bioguide_id;
 
-DROP VIEW IF EXISTS member_net_worth;
-DROP VIEW IF EXISTS annual_net_worth;
+DROP VIEW IF EXISTS member_net_worth CASCADE;
+DROP VIEW IF EXISTS annual_net_worth CASCADE;
 CREATE VIEW annual_net_worth AS
 WITH a AS (
     SELECT filing_id, COUNT(*) AS assets, SUM(value_min) AS lo, SUM(COALESCE(value_max, value_min)) AS hi,
-           SUM(value_min IS NOT NULL AND value_max IS NULL) AS open_ended, SUM(value_min IS NULL) AS no_value
+           SUM((value_min IS NOT NULL AND value_max IS NULL)::int) AS open_ended, SUM((value_min IS NULL)::int) AS no_value
     FROM annual_assets GROUP BY filing_id
 ), d AS (
     SELECT filing_id, COUNT(*) AS debts, SUM(amount_min) AS lo, SUM(COALESCE(amount_max, amount_min)) AS hi,
-           SUM(amount_max IS NULL) AS open_ended
+           SUM((amount_max IS NULL)::int) AS open_ended
     FROM annual_debts GROUP BY filing_id
 )
 SELECT f.filing_id, f.bioguide_id, f.report_year, f.filing_date, f.source_url,
@@ -408,7 +424,7 @@ SELECT f.filing_id, f.bioguide_id, f.report_year, f.filing_date, f.source_url,
        COALESCE(a.lo, 0) AS assets_low, COALESCE(a.hi, 0) AS assets_high,
        COALESCE(d.lo, 0) AS debts_low, COALESCE(d.hi, 0) AS debts_high,
        COALESCE(a.lo, 0) - COALESCE(d.hi, 0) AS net_low,
-       (COALESCE(a.lo, 0) + COALESCE(a.hi, 0) - COALESCE(d.lo, 0) - COALESCE(d.hi, 0)) / 2 AS net_mid,
+       trunc((COALESCE(a.lo, 0) + COALESCE(a.hi, 0) - COALESCE(d.lo, 0) - COALESCE(d.hi, 0)) / 2)::bigint AS net_mid,
        COALESCE(a.hi, 0) - COALESCE(d.lo, 0) AS net_high,
        COALESCE(a.open_ended, 0) AS open_ended, COALESCE(a.no_value, 0) AS no_value,
        COALESCE(d.open_ended, 0) AS debts_open_ended
@@ -420,17 +436,17 @@ SELECT * FROM (
     SELECT n.*, ROW_NUMBER() OVER (
         PARTITION BY bioguide_id, report_year ORDER BY filing_date DESC, filing_id DESC) AS newest
     FROM annual_net_worth n WHERE bioguide_id IS NOT NULL
-) WHERE newest = 1;
+) ranked WHERE newest = 1;
 
-DROP VIEW IF EXISTS member_trade_stats;
+DROP VIEW IF EXISTS member_trade_stats CASCADE;
 CREATE VIEW member_trade_stats AS
 SELECT bioguide_id, COUNT(*) AS trades,
-       SUM(transaction_type = 'purchase') AS purchases,
-       SUM(transaction_type IN ('sale', 'sale_partial')) AS sales,
+       SUM((transaction_type = 'purchase')::int) AS purchases,
+       SUM((transaction_type IN ('sale', 'sale_partial'))::int) AS sales,
        SUM(amount_min) AS total_min, SUM(amount_max) AS total_max,
        MAX(trade_date) AS last_trade,
-       ROUND(AVG(julianday(notified_date) - julianday(trade_date)), 1) AS avg_days_to_report,
-       SUM(julianday(notified_date) - julianday(trade_date) > 45) AS reported_late
+       round1(AVG((day_or_null(notified_date) - day_or_null(trade_date)))) AS avg_days_to_report,
+       SUM(((day_or_null(notified_date) - day_or_null(trade_date)) > 45)::int) AS reported_late
 FROM current_trades WHERE bioguide_id IS NOT NULL GROUP BY bioguide_id;
 """
 
@@ -454,31 +470,143 @@ def utc_stamp(value):
     return parsed.astimezone(timezone.utc).strftime(STAMP)
 
 
-def migrate(conn):
+def upsert(conn, table, rows, key):
+    if not rows:
+        return 0
+    cols = list(rows[0])
+    updates = ", ".join(f"{c}=excluded.{c}" for c in cols if c not in key)
+    action = f"DO UPDATE SET {updates}" if updates else "DO NOTHING"
+    conn.executemany(
+        f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
+        f" ON CONFLICT({', '.join(key)}) {action}",
+        [[r[c] for c in cols] for r in rows],
+    )
+    return len(rows)
+
+
+class Row(tuple):
+    def __new__(cls, values, names, index):
+        row = super().__new__(cls, values)
+        row.names, row.index = names, index
+        return row
+
+    def __getitem__(self, key):
+        return tuple.__getitem__(self, self.index[key] if isinstance(key, str) else key)
+
+    def keys(self):
+        return self.names
+
+
+def rows(cursor):
+    names = [c.name for c in cursor.description or []]
+    index = {n: i for i, n in enumerate(names)}
+    return lambda values: Row(values, names, index)
+
+
+def placeholders(sql):
+    return sql.replace("%", "%%").replace("?", "%s")
+
+
+class Database:
+    def __init__(self, pg):
+        self.pg = pg
+
+    def execute(self, sql, params=None):
+        cursor = self.pg.cursor()
+        cursor.execute(sql if params is None else placeholders(sql), params)
+        return cursor
+
+    def executemany(self, sql, seq):
+        cursor = self.pg.cursor()
+        cursor.executemany(placeholders(sql), list(seq))
+        return cursor
+
+    def commit(self):
+        self.pg.commit()
+
+    def rollback(self):
+        self.pg.rollback()
+
+    def close(self):
+        self.pg.close()
+
+
+def env_file(path=ROOT_ENV):
+    found = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() and v.strip():
+                found[k.strip()] = v.strip()
+    return found
+
+
+def database_url(test=False):
+    name = "WE_THE_PEOPLE_TEST_DB" if test else "WE_THE_PEOPLE_DB"
+    if os.environ.get(name):
+        return os.environ[name]
+    env = env_file()
+    user, password = env.get("POSTGRES_USER", "congress"), env.get("POSTGRES_PASSWORD", "")
+    port, db = env.get("POSTGRES_PORT", "5435"), env.get("POSTGRES_DB", "congress")
+    return (
+        f"postgresql://{user}:{password}@127.0.0.1:{port}/{db}_test"
+        if test
+        else (f"postgresql://{user}:{password}@127.0.0.1:{port}/{db}")
+    )
+
+
+class NumberLoader(Loader):
+    def load(self, data):
+        number = Decimal(bytes(data).decode())
+        return int(number) if number.as_tuple().exponent >= 0 else float(number)
+
+
+def open_pg(url):
+    pg = psycopg.connect(url, row_factory=rows)
+    pg.adapters.register_loader("numeric", NumberLoader)
+    return pg
+
+
+def scratch_schema():
+    url = database_url(test=True)
+    try:
+        pg = open_pg(url)
+    except psycopg.OperationalError:
+        base = url.rsplit("/", 1)
+        with psycopg.connect(base[0] + "/postgres", autocommit=True) as admin:
+            admin.execute(f'CREATE DATABASE "{base[1]}"')
+        pg = open_pg(url)
+    schema = f"t_{uuid.uuid4().hex[:12]}"
+    pg.execute(f"CREATE SCHEMA {schema}")
+    pg.execute(f"SET search_path TO {schema}, public")
+    SCRATCH.append((url, schema))
+    return pg
+
+
+def drop_scratch():
+    if not SCRATCH:
+        return
+    with psycopg.connect(SCRATCH[0][0], autocommit=True) as pg:
+        for _, schema in SCRATCH:
+            pg.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
+
+
+SCRATCH = []
+atexit.register(drop_scratch)
+
+
+def prepare(pg):
+    pg.execute("SELECT pg_advisory_xact_lock(4242)")
+    pg.execute(FUNCTIONS)
+    pg.execute(TABLES)
     for table, column, decl in ADDED_COLUMNS:
-        if column not in {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}:
-            conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
-    for table, column in (
-        ("bill_files", "listed_modified"),
-        ("bill_files", "fetched_modified"),
-        ("bills", "source_modified"),
-    ):
-        conn.execute(
-            f"UPDATE {table} SET {column} = CASE length({column}) WHEN 16 THEN {column} || ':00Z'"
-            f" ELSE {column} || 'T23:59:59Z' END WHERE length({column}) IN (10, 16)"
-        )
-    conn.commit()
+        pg.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {decl}")
+    pg.execute("CREATE INDEX IF NOT EXISTS ptr_filings_chamber ON ptr_filings(chamber, status)")
+    pg.execute(VIEWS)
+    pg.commit()
 
 
-def connect(path=None):
-    path = path or DB_PATH
-    if path != ":memory:":
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path, timeout=60)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.executescript(TABLES)
-    migrate(conn)
-    conn.execute("CREATE INDEX IF NOT EXISTS ptr_filings_chamber ON ptr_filings(chamber, status)")
-    conn.executescript(VIEWS)
-    return conn
+def connect(target=None):
+    pg = scratch_schema() if target == ":memory:" else open_pg(target or database_url())
+    prepare(pg)
+    return Database(pg)

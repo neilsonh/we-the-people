@@ -43,7 +43,8 @@ def due_tickers(conn, today):
         """SELECT t.ticker, MIN(t.trade_date) AS first, MAX(t.trade_date) AS last, COUNT(*) AS n,
                   p.status, p.checked_at
            FROM stock_trades t LEFT JOIN price_tickers p ON p.ticker = t.ticker
-           WHERE t.ticker IS NOT NULL AND t.trade_date IS NOT NULL GROUP BY t.ticker ORDER BY n DESC"""
+           WHERE t.ticker IS NOT NULL AND t.trade_date IS NOT NULL GROUP BY t.ticker, p.status, p.checked_at
+           ORDER BY n DESC"""
     ).fetchall()
     due = []
     for ticker, _first, last, _n, status, checked in rows:
@@ -63,7 +64,8 @@ def due_tickers(conn, today):
 def save_prices(conn, ticker, rows, stamp):
     if rows:
         conn.executemany(
-            "INSERT OR REPLACE INTO stock_prices (ticker, day, close) VALUES (?, ?, ?)",
+            "INSERT INTO stock_prices (ticker, day, close) VALUES (?, ?, ?)"
+            " ON CONFLICT (ticker, day) DO UPDATE SET close = excluded.close",
             [(ticker, d, c) for d, c in rows],
         )
     conn.execute(

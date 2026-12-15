@@ -28,7 +28,9 @@ def plain(markup):
 
 
 def queue(conn):
-    conn.execute("INSERT OR IGNORE INTO committee_reports (citation) SELECT DISTINCT citation FROM bill_reports")
+    conn.execute(
+        "INSERT INTO committee_reports (citation) SELECT DISTINCT citation FROM bill_reports ON CONFLICT DO NOTHING"
+    )
 
 
 def pending(conn, limit):

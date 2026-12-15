@@ -124,7 +124,7 @@ def sync(conn, years, deadline, budget):
             listed += 1
         conn.commit()
     todo = conn.execute(
-        "SELECT filing_id, report_year, source_url FROM annual_filings WHERE status = 'listed' AND source_url LIKE ?"
+        "SELECT filing_id, report_year, source_url FROM annual_filings WHERE status = 'listed' AND source_url ILIKE ?"
         " ORDER BY report_year DESC, filing_date DESC LIMIT ?",
         (HOUSE_PDFS, budget),
     ).fetchall()
@@ -148,6 +148,6 @@ def sync(conn, years, deadline, budget):
             counts["review" if problems else "parsed"] += 1
         conn.commit()
     left = conn.execute(
-        "SELECT COUNT(*) FROM annual_filings WHERE status = 'listed' AND source_url LIKE ?", (HOUSE_PDFS,)
+        "SELECT COUNT(*) FROM annual_filings WHERE status = 'listed' AND source_url ILIKE ?", (HOUSE_PDFS,)
     ).fetchone()[0]
     return {"reports_listed": listed, **counts, "left": left}
