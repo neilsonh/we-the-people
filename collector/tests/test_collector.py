@@ -287,7 +287,61 @@ class MemberTests(Case):
         conn = self.seeded()
         row = conn.execute("SELECT * FROM members WHERE bioguide_id='S1'").fetchone()
         self.assertEqual((row["party"], row["chamber"], row["lis_id"], row["in_office"]), ("D", "senate", "S428", 1))
-        self.assertEqual(conn.execute("SELECT COUNT(*) FROM terms WHERE bioguide_id='A1'").fetchone()[0], 1)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM terms WHERE bioguide_id='A1'").fetchone()[0], 2)
+
+    def test_profile_has_contact_details_service_and_next_election(self):
+        conn = self.seeded()
+        sue = person("S1", "Sue", "Sen", "Democrat", kind="sen", end="2031-01-03", lis="S428", state="MD")
+        sue["terms"][0]["type"] = "rep"
+        sue["terms"][-1] |= {
+            "class": 1,
+            "state_rank": "junior",
+            "url": "https://www.sen.senate.gov",
+            "contact_form": "https://www.sen.senate.gov/contact",
+            "phone": "202-224-0000",
+            "address": "1 Russell Senate Office Building Washington DC 20510",
+        }
+        members.save_members(conn, json.dumps([sue]))
+        row = conn.execute("SELECT * FROM member_profile WHERE bioguide_id='S1'").fetchone()
+        self.assertEqual(
+            (row["website"], row["phone"], row["senate_class"], row["state_rank"]),
+            ("https://www.sen.senate.gov", "202-224-0000", 1, "junior"),
+        )
+        self.assertEqual((row["term_end"], row["seat_election_year"]), ("2031-01-03", 2030))
+        self.assertEqual((row["first_took_office"], row["in_chamber_since"]), ("2019-01-03", "2025-01-03"))
+
+    def test_appointed_seat_is_up_at_the_special_election_that_ends_it(self):
+        conn = self.seeded()
+        husted = person("H1", "Jon", "Husted", "Republican", kind="sen", end="2026-12-15", state="OH")
+        husted["terms"][-1]["how"] = "appointment"
+        members.save_members(conn, json.dumps([husted]))
+        row = conn.execute("SELECT * FROM member_profile WHERE bioguide_id='H1'").fetchone()
+        self.assertEqual((row["took_seat_by"], row["seat_election_year"]), ("appointment", 2026))
+
+    def test_links_to_other_sites_and_social_accounts(self):
+        conn = self.seeded()
+        ann = person("A1", "Ann", "Able", "Republican")
+        ann["id"] |= {"fec": ["H0UT01000", "S2UT00000"], "wikipedia": "Ann Able", "govtrack": 400001}
+        social = [
+            {"id": {"bioguide": "A1"}, "social": {"twitter": "RepAble", "bluesky": "able.bsky.social"}},
+            {"id": {"bioguide": "ZZ"}, "social": {"twitter": "Nobody"}},
+        ]
+        self.assertEqual(members.save_links(conn, json.dumps([ann]), json.dumps(social)), 6)
+        members.save_links(conn, json.dumps([ann]), json.dumps(social[:1]))
+        rows = conn.execute(
+            "SELECT kind, value FROM member_links WHERE bioguide_id='A1' ORDER BY kind, value"
+        ).fetchall()
+        self.assertEqual(
+            [tuple(r) for r in rows],
+            [
+                ("bluesky", "able.bsky.social"),
+                ("fec", "H0UT01000"),
+                ("fec", "S2UT00000"),
+                ("govtrack", "400001"),
+                ("twitter", "RepAble"),
+                ("wikipedia", "Ann Able"),
+            ],
+        )
 
     def test_people_who_left_before_this_congress_are_skipped(self):
         old = person("Z1", "Old", "Timer", "Republican", end="2023-01-03")

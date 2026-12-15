@@ -38,6 +38,11 @@ CREATE TABLE IF NOT EXISTS terms (
     state TEXT NOT NULL, district INTEGER, party TEXT,
     PRIMARY KEY (bioguide_id, start_date)
 );
+CREATE TABLE IF NOT EXISTS member_links (
+    bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
+    kind TEXT NOT NULL, value TEXT NOT NULL,
+    PRIMARY KEY (bioguide_id, kind, value)
+);
 CREATE TABLE IF NOT EXISTS committees (
     id TEXT PRIMARY KEY,
     parent_id TEXT REFERENCES committees(id),
@@ -187,6 +192,14 @@ ADDED_COLUMNS = (
     ("ptr_filings", "parser", "INTEGER"),
     ("stock_trades", "change", "TEXT"),
     ("stock_trades", "replaced_by", "TEXT"),
+    ("terms", "how", "TEXT"),
+    ("terms", "end_type", "TEXT"),
+    ("terms", "senate_class", "INTEGER"),
+    ("terms", "state_rank", "TEXT"),
+    ("terms", "website", "TEXT"),
+    ("terms", "contact_form", "TEXT"),
+    ("terms", "phone", "TEXT"),
+    ("terms", "office", "TEXT"),
 )
 
 LAW_TYPES = "('hr', 's', 'hjres', 'sjres')"
@@ -197,6 +210,20 @@ CROSS_PARTY = (
 )
 
 VIEWS = f"""
+DROP VIEW IF EXISTS member_profile;
+CREATE VIEW member_profile AS
+SELECT m.bioguide_id, m.full_name, m.party, m.state, m.district, m.chamber, m.in_office, m.photo_url,
+       t.website, t.contact_form, t.phone, t.office, t.senate_class, t.state_rank, t.how AS took_seat_by,
+       t.start_date AS term_start, t.end_date AS term_end,
+       CAST(substr(t.end_date, 1, 4) AS INTEGER) - (substr(t.end_date, 6, 2) = '01') AS seat_election_year,
+       (SELECT MIN(start_date) FROM terms a WHERE a.bioguide_id = m.bioguide_id) AS first_took_office,
+       (SELECT MIN(start_date) FROM terms a WHERE a.bioguide_id = m.bioguide_id AND a.chamber = t.chamber)
+           AS in_chamber_since,
+       (SELECT COUNT(*) FROM terms a WHERE a.bioguide_id = m.bioguide_id AND a.chamber = t.chamber) AS terms_in_chamber
+FROM members m
+JOIN terms t ON t.bioguide_id = m.bioguide_id
+ AND t.start_date = (SELECT MAX(start_date) FROM terms x WHERE x.bioguide_id = m.bioguide_id);
+
 DROP VIEW IF EXISTS party_majority;
 CREATE VIEW party_majority AS
 SELECT roll_call_id, party,

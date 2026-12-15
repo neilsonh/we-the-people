@@ -18,6 +18,11 @@ CHECKS = (
         0.01,
         "SELECT SUM(status = 'failed' OR error LIKE 'read %'), COUNT(*) FROM ptr_filings WHERE chamber = 'house'",
     ),
+    (
+        "members in office have no website",
+        0.02,
+        "SELECT SUM(website IS NULL OR website = ''), COUNT(*) FROM member_profile WHERE in_office = 1",
+    ),
     ("trade reports match no member", 0.05, "SELECT SUM(bioguide_id IS NULL), COUNT(*) FROM ptr_filings"),
     (
         "jobs have not completed in 3 days",

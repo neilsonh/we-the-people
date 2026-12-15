@@ -46,7 +46,7 @@ def member_rows(people, in_office, since=None):
                 "photo_url": PHOTO.format(bioguide=bioguide),
             }
         )
-        for t in recent:
+        for t in p["terms"]:
             terms.append(
                 {
                     "bioguide_id": bioguide,
@@ -56,9 +56,28 @@ def member_rows(people, in_office, since=None):
                     "state": t["state"],
                     "district": t.get("district"),
                     "party": party_code(t.get("party")),
+                    "how": t.get("how"),
+                    "end_type": t.get("end-type"),
+                    "senate_class": t.get("class"),
+                    "state_rank": t.get("state_rank"),
+                    "website": t.get("url"),
+                    "contact_form": t.get("contact_form"),
+                    "phone": t.get("phone"),
+                    "office": t.get("address"),
                 }
             )
     return members, terms
+
+
+def link_rows(people, social):
+    found = set()
+    pairs = [(p["id"]["bioguide"], k, v) for p in people for k, v in p["id"].items() if k != "bioguide"]
+    pairs += [(e["id"].get("bioguide"), k, v) for e in social for k, v in e.get("social", {}).items()]
+    for bioguide, kind, value in pairs:
+        for one in value if isinstance(value, list) else [value]:
+            if bioguide and one not in (None, ""):
+                found.add((bioguide, kind, str(one)))
+    return [{"bioguide_id": b, "kind": k, "value": v} for b, k, v in sorted(found)]
 
 
 def committee_rows(committees, membership):
@@ -99,9 +118,10 @@ def upsert(conn, table, rows, key):
         return 0
     cols = list(rows[0])
     updates = ", ".join(f"{c}=excluded.{c}" for c in cols if c not in key)
+    action = f"DO UPDATE SET {updates}" if updates else "DO NOTHING"
     conn.executemany(
         f"INSERT INTO {table} ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})"
-        f" ON CONFLICT({', '.join(key)}) DO UPDATE SET {updates}",
+        f" ON CONFLICT({', '.join(key)}) {action}",
         [[r[c] for c in cols] for r in rows],
     )
     return len(rows)
@@ -121,6 +141,15 @@ def save_members(conn, current_json, historical_json=None):
     upsert(conn, "members", rows, ["bioguide_id"])
     upsert(conn, "terms", terms, ["bioguide_id", "start_date"])
     return len(rows)
+
+
+def save_links(conn, current_json, social_json):
+    people = json.loads(current_json)
+    known = {r[0] for r in conn.execute("SELECT bioguide_id FROM members")}
+    rows = [r for r in link_rows(people, json.loads(social_json)) if r["bioguide_id"] in known]
+    ids = sorted({p["id"]["bioguide"] for p in people})
+    conn.execute(f"DELETE FROM member_links WHERE bioguide_id IN ({', '.join('?' * len(ids))})", ids)
+    return upsert(conn, "member_links", rows, ["bioguide_id", "kind", "value"])
 
 
 def save_committees(conn, committees_json, membership_json):
