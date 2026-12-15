@@ -28,7 +28,26 @@ CHECKS = (
         "jobs have not completed in 3 days",
         0,
         "SELECT SUM((done IS NULL OR done < to_char(now() AT TIME ZONE 'UTC' - interval '3 days', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'))::int), COUNT(*) FROM"
-        " (SELECT MAX(CASE WHEN status = 'complete' THEN finished_at END) AS done FROM crawl_runs GROUP BY job) AS per_job",
+        " (SELECT MAX(CASE WHEN status = 'complete' THEN finished_at END) AS done FROM crawl_runs"
+        " WHERE job NOT LIKE 'import-%' GROUP BY job) AS per_job",
+    ),
+    (
+        "lobbying reports name a bill we do not have",
+        0.02,
+        "SELECT SUM((b.id IS NULL)::int), COUNT(*) FROM lobbying_bills l LEFT JOIN bills b ON b.id = l.bill_id",
+    ),
+    (
+        "members in office with an FEC ID have no campaign totals",
+        0.03,
+        "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_campaign_money c WHERE c.bioguide_id = m.bioguide_id))::int),"
+        " COUNT(*) FROM members m WHERE m.in_office = 1"
+        " AND EXISTS (SELECT 1 FROM member_fec_ids f WHERE f.bioguide_id = m.bioguide_id)",
+    ),
+    (
+        "members in office have no Census facts",
+        0.01,
+        "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_census c WHERE c.bioguide_id = m.bioguide_id))::int), COUNT(*)"
+        " FROM members m WHERE m.in_office = 1 AND m.state NOT IN ('AS', 'GU', 'MP', 'VI')",
     ),
 )
 

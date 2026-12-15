@@ -17,6 +17,15 @@ def status(conn):
         "trade_returns",
         "annual_filings",
         "annual_assets",
+        "bill_amendments",
+        "committee_meetings",
+        "nominations",
+        "lobbying_filings",
+        "lobbying_bills",
+        "lobbying_contributions",
+        "campaign_totals",
+        "campaign_contributions",
+        "census_profiles",
     ):
         print(f"{table}: {q(f'SELECT COUNT(*) FROM {table}')[0][0]}")
     print("in office:", q("SELECT COUNT(*) FROM members WHERE in_office=1")[0][0])
