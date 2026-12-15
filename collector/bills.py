@@ -60,20 +60,22 @@ def chamber_of(source):
     return "house" if "house" in s else "senate" if "senate" in s else None
 
 
+def current_short_title(bill):
+    titles = [(t(i, "titleType") or "", t(i, "title")) for i in bill.findall("titles/item")]
+    shorts = [title for kind, title in titles if kind.startswith("Short Title") and title]
+    display = next((title for kind, title in titles if kind == "Display Title"), None)
+    if display in shorts:
+        return display
+    return shorts[0] if shorts else None
+
+
 def parse_bill(xml):
     bill = ET.fromstring(xml).find("bill")
     congress = int(t(bill, "congress"))
     bill_type = t(bill, "type").lower()
     number = int(t(bill, "number"))
     bid = f"{bill_type}{number}-{congress}"
-    short = next(
-        (
-            t(i, "title")
-            for i in bill.findall("titles/item")
-            if (t(i, "titleType") or "").startswith("Short Title(s) as Introduced")
-        ),
-        None,
-    )
+    short = current_short_title(bill)
     sponsor = bill.find("sponsors/item")
     row = {
         "id": bid,
