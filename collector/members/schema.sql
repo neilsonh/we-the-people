@@ -9,6 +9,12 @@ CREATE TABLE IF NOT EXISTS members (
     photo_url TEXT
 );
 ALTER TABLE members ADD COLUMN IF NOT EXISTS nickname TEXT;
+CREATE TABLE IF NOT EXISTS member_fec_ids (
+    bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
+    fec_id TEXT NOT NULL,
+    PRIMARY KEY (bioguide_id, fec_id)
+);
+CREATE INDEX IF NOT EXISTS member_fec_ids_fec ON member_fec_ids(fec_id);
 CREATE TABLE IF NOT EXISTS terms (
     bioguide_id TEXT NOT NULL REFERENCES members(bioguide_id),
     chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),

@@ -27,6 +27,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [Yahoo Finance](https://finance.yahoo.com) | Daily stock prices, to see how each trade did against the S&P 500 |
 | [OpenRouter](https://openrouter.ai) | An AI model that reads disclosure reports filed on paper and scanned |
 | [Lobbying Disclosure (lda.gov)](https://lda.gov/api/) | Every lobbying report this Congress: who lobbied, for which client, how much they were paid, the issues and the bills they named, which offices they contacted, and lobbyists' former government jobs. Plus lobbyists' reported campaign donations, linked to the member they went to when the name matches exactly one |
+| [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Campaign money for this election cycle and the last: each candidate's money raised, spent, cash on hand and debt, split by individuals, PACs, party and their own money; every PAC's totals; and every gift from a PAC or committee to a candidate. Linked to members by their FEC candidate IDs |
 
 ## License
 

@@ -126,6 +126,15 @@ def save_members(conn, current_json, historical_json=None):
         )
     upsert(conn, "members", rows, ["bioguide_id"])
     upsert(conn, "terms", terms, ["bioguide_id", "start_date"])
+    people = json.loads(current_json) + (json.loads(historical_json) if historical_json else [])
+    known = {r["bioguide_id"] for r in rows}
+    fec = [
+        {"bioguide_id": p["id"]["bioguide"], "fec_id": f}
+        for p in people
+        if p["id"]["bioguide"] in known
+        for f in p["id"].get("fec", [])
+    ]
+    upsert(conn, "member_fec_ids", fec, ["bioguide_id", "fec_id"])
     return len(rows)
 
 

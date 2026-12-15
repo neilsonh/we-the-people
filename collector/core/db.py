@@ -10,7 +10,7 @@ from psycopg.adapt import Loader
 
 from core.settings import COLLECTOR, env_file
 
-TOPICS = ("core", "votes", "bills", "why", "hearings", "floor", "disclosures", "lobbying", "members")
+TOPICS = ("core", "votes", "bills", "why", "hearings", "floor", "disclosures", "lobbying", "campaigns", "members")
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 
 

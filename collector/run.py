@@ -4,6 +4,7 @@ import time
 from datetime import date
 
 import bills.jobs
+import campaigns.jobs
 import disclosures.jobs
 import floor.jobs
 import hearings.jobs
@@ -73,6 +74,7 @@ def main(argv=None):
     hr.add_argument("--minutes", type=int, default=30)
     lb = sub.add_parser("lobbying", help="lobbying filings and lobbyist donations (lda.gov)")
     lb.add_argument("--minutes", type=int, default=30)
+    sub.add_parser("campaigns", help="campaign money from FEC bulk files: totals, PACs, PAC gifts to candidates")
     sub.add_parser("backup", help="save a Postgres dump to the data folder's backups, keeping the last 7")
     sub.add_parser("status")
     args = ap.parse_args(argv)
@@ -89,6 +91,8 @@ def main(argv=None):
         return job(conn, "hearings", lambda: hearings.jobs.hearings_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "lobbying":
         return job(conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, time.time() + args.minutes * 60))
+    if args.cmd == "campaigns":
+        return job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
     if args.cmd == "backup":
         return job(conn, "backup", backup.run)
     if args.cmd == "why":
@@ -159,6 +163,7 @@ def daily(conn, minutes, bill_budget):
     status |= job(
         conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, min(deadline, time.time() + LOBBYING_MINUTES * 60))
     )
+    status |= job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
     status |= job(conn, "why", lambda: why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
