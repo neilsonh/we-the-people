@@ -24,6 +24,7 @@ BILL = """<?xml version="1.0"?><billStatus><bill><number>1</number><type>HR</typ
 </textVersions>
 <amendments><amendment><number>7030</number><congress>119</congress><type>SAMDT</type><updateDate>2026-11-19T21:03:08Z</updateDate>
 <sponsors><item><bioguideId>B1</bioguideId><fullName>Sen. B</fullName></item></sponsors>
+<onBehalfOfSponsor><item><bioguideId>C1</bioguideId></item></onBehalfOfSponsor>
 <cosponsors><item><bioguideId>C1</bioguideId><isOriginalCosponsor>True</isOriginalCosponsor><sponsorshipDate>2026-11-19</sponsorshipDate></item></cosponsors>
 <submittedDate>2026-11-19T05:00:00Z</submittedDate><chamber>Senate</chamber>
 <amendedBill><congress>119</congress><type>HR</type><number>1</number></amendedBill>

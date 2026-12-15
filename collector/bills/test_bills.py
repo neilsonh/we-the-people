@@ -60,10 +60,11 @@ class BillTests(Case):
                 row["bill_id"],
                 row["amends_amendment_id"],
                 row["sponsor_id"],
+                row["on_behalf_of_id"],
                 row["chamber"],
                 row["submitted_date"],
             ),
-            ("samdt7030-119", "hr1-119", "samdt6883-119", "B1", "senate", "2026-11-19"),
+            ("samdt7030-119", "hr1-119", "samdt6883-119", "B1", "C1", "senate", "2026-11-19"),
         )
         actions = conn.execute("SELECT roll_call_id FROM bill_amendment_actions ORDER BY seq").fetchall()
         self.assertEqual([a[0] for a in actions], [None, "s119-2-268"])

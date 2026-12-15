@@ -122,7 +122,7 @@ def parse_amendments(bill):
         if not aid:
             continue
         sponsor = a.find("sponsors/item")
-        behalf = a.find("onBehalfOfSponsor")
+        behalf = a.find("onBehalfOfSponsor/item")
         latest = a.find("latestAction")
         actions = []
         for item in a.findall("actions/actions/item"):
