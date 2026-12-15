@@ -43,6 +43,14 @@ CREATE TABLE IF NOT EXISTS member_links (
     kind TEXT NOT NULL, value TEXT NOT NULL,
     PRIMARY KEY (bioguide_id, kind, value)
 );
+CREATE TABLE IF NOT EXISTS floor_schedule (
+    chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),
+    item_id TEXT NOT NULL,
+    week TEXT NOT NULL,
+    category TEXT, legis_num TEXT, bill_id TEXT, title TEXT,
+    added TEXT, removed TEXT, doc_url TEXT,
+    PRIMARY KEY (chamber, item_id)
+);
 CREATE TABLE IF NOT EXISTS committees (
     id TEXT PRIMARY KEY,
     parent_id TEXT REFERENCES committees(id),

@@ -6,6 +6,7 @@ from datetime import date, timedelta
 
 import amendments
 import checks
+import floor
 import networth
 import networth_scans
 import prices
@@ -31,6 +32,7 @@ def main(argv=None):
     d.add_argument("--minutes", type=int, default=240)
     d.add_argument("--bills", type=int, default=BILL_BUDGET)
     sub.add_parser("members")
+    sub.add_parser("floor")
     b = sub.add_parser("bills")
     b.add_argument("--minutes", type=int, default=240)
     b.add_argument("--budget", type=int, default=BILL_BUDGET)
@@ -74,6 +76,8 @@ def main(argv=None):
         return 0
     if args.cmd == "members":
         return job(conn, "members", lambda: sync.sync_members(conn, with_history=True))
+    if args.cmd == "floor":
+        return job(conn, "floor", lambda: floor.sync_house(conn))
     if args.cmd == "bills":
         deadline = time.time() + args.minutes * 60
         return job(conn, "bills", lambda: bills_job(conn, deadline, args.budget))
@@ -116,6 +120,7 @@ def daily(conn, minutes, bill_budget):
         conn, "members", lambda: sync.sync_members(conn, with_history=first_run or date.today().weekday() == 6)
     )
     status |= job(conn, "votes", lambda: sync.sync_votes(conn, deadline))
+    status |= job(conn, "floor", lambda: floor.sync_house(conn))
     status |= job(conn, "trades", lambda: trades_job(conn, time.time() + 1800, 300))
     status |= job(conn, "scans", lambda: scans_job(conn, time.time() + 1800, SCAN_BUDGET))
     status |= job(conn, "prices", lambda: prices.sync(conn, time.time() + 1800, PRICE_BUDGET))

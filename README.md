@@ -11,6 +11,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [congress-legislators](https://github.com/unitedstates/congress-legislators) | Every member: name, party, state, district, every term they've served, website, contact form, office and phone, their IDs on other sites (Wikipedia, Ballotpedia, OpenSecrets, the FEC and more), social media accounts, and committee and subcommittee seats |
 | [unitedstates/images](https://github.com/unitedstates/images) | Member photos (public domain) |
 | [House Clerk roll calls](https://clerk.house.gov/Votes) | Every House roll-call vote and how each representative voted |
+| [House floor schedule](https://docs.house.gov/floor/) | What the House plans to take up this week and next, and how (fast-track suspension votes or under a rule), with links to each bill's text |
 | [Senate roll calls](https://www.senate.gov/legislative/votes_new.htm) | Every Senate roll-call vote and how each senator voted |
 | [GovInfo bill status](https://www.govinfo.gov/bulkdata/BILLSTATUS) | Every bill: sponsor, cosponsors, topic, every action taken, official summary, and whether it passed or became law |
 | [Congress.gov API](https://api.congress.gov) | Which bills changed since the last check |

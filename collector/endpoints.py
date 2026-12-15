@@ -33,3 +33,4 @@ SENATE_EFD_SEARCH = f"{SENATE_EFD}/search/"
 SENATE_EFD_DATA = f"{SENATE_EFD}/search/report/data/"
 
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1={start}&period2={end}&interval=1d"
+HOUSE_FLOOR_WEEK = "https://docs.house.gov/floor/Download.aspx?file=/billsthisweek/{week}/{week}.xml"
