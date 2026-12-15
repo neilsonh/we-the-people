@@ -49,3 +49,14 @@ ALTER TABLE terms ADD COLUMN IF NOT EXISTS website TEXT;
 ALTER TABLE terms ADD COLUMN IF NOT EXISTS contact_form TEXT;
 ALTER TABLE terms ADD COLUMN IF NOT EXISTS phone TEXT;
 ALTER TABLE terms ADD COLUMN IF NOT EXISTS office TEXT;
+CREATE TABLE IF NOT EXISTS seat_history (
+    bioguide_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    chamber TEXT NOT NULL CHECK (chamber IN ('house', 'senate')),
+    state TEXT NOT NULL, district BIGINT, senate_class BIGINT,
+    party TEXT,
+    start_date TEXT NOT NULL, end_date TEXT NOT NULL,
+    how TEXT, end_type TEXT,
+    PRIMARY KEY (bioguide_id, chamber, start_date)
+);
+CREATE INDEX IF NOT EXISTS seat_history_seat ON seat_history(chamber, state, district, senate_class, start_date);

@@ -2,13 +2,14 @@ import json
 from datetime import date
 from urllib.parse import quote
 
-from core.db import upsert
+from core.db import now, upsert
 from core.fetch import fetch
 from core.settings import setting
-from districts import census
+from districts import census, shapes
 from districts import endpoints as ep
 
 SOURCE = "api.census.gov"
+MAP_SOURCE = "tigerweb.geo.census.gov"
 DELAY = (0.5, 1.0)
 GEOGRAPHIES = {"district": "congressional district:*", "state": "state:*"}
 
@@ -67,3 +68,44 @@ def districts_job(conn, today=None):
     if have(conn, year):
         return {"up_to_date": year}
     return load_year(conn, year, key)
+
+
+def stored_vintage(conn, congress):
+    row = conn.execute("SELECT MAX(vintage) FROM district_shapes WHERE congress=?", (congress,)).fetchone()
+    return row[0] if row else None
+
+
+def load_shapes(conn, congress, layer, label):
+    rows = []
+    for fips in census.STATES:
+        url = ep.TIGERWEB_DISTRICTS.format(layer=layer, fips=fips, congress=congress)
+        rows += shapes.districts(fetch(conn, MAP_SOURCE, url, delay=DELAY), congress)
+    if not rows:
+        raise ValueError(f"no district outlines for the {congress}th Congress")
+    conn.execute("DELETE FROM district_shapes WHERE congress=?", (congress,))
+    stamp = now()
+    for r in rows:
+        conn.execute(
+            "INSERT INTO district_shapes (congress, state, district, name, vintage, loaded_at, geom)"
+            " VALUES (?, ?, ?, ?, ?, ?, ST_Multi(ST_CollectionExtract(ST_MakeValid("
+            "ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)), 3)))"
+            " ON CONFLICT (congress, state, district) DO UPDATE SET geom ="
+            " ST_Multi(ST_Union(district_shapes.geom, excluded.geom))",
+            (congress, r["state"], r["district"], r["name"], label, stamp, r["geometry"]),
+        )
+    conn.commit()
+    return len(rows)
+
+
+def shapes_job(conn):
+    found = shapes.layers(fetch(conn, MAP_SOURCE, ep.TIGERWEB_LAYERS, delay=DELAY))
+    if not found:
+        raise ValueError("TIGERweb lists no congressional district layers")
+    result = {}
+    for congress, layer in sorted(found.items()):
+        label = shapes.vintage(fetch(conn, MAP_SOURCE, f"{ep.TIGERWEB_LEGISLATIVE}/{layer}?f=json", delay=DELAY))
+        if label and label == stored_vintage(conn, congress):
+            result[congress] = "up to date"
+            continue
+        result[congress] = load_shapes(conn, congress, layer, label)
+    return result

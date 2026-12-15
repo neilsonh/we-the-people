@@ -49,6 +49,12 @@ CHECKS = (
         "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_census c WHERE c.bioguide_id = m.bioguide_id))::int), COUNT(*)"
         " FROM members m WHERE m.in_office = 1 AND m.state NOT IN ('AS', 'GU', 'MP', 'VI')",
     ),
+    (
+        "House members in office have no district outline",
+        0.0,
+        "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_district_shapes s WHERE s.bioguide_id = m.bioguide_id))::int),"
+        " COUNT(*) FROM members m WHERE m.in_office = 1 AND m.chamber = 'house'",
+    ),
 )
 
 

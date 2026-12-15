@@ -26,7 +26,7 @@ jobs:
     name: tests (${{ matrix.name }})
     services:
       postgres:
-        image: postgres:17
+        image: imresamu/postgis:17-3.5.3-bookworm@sha256:35fe7dceda62bfe7d2965b0ba78d915ff9f901b5e0466d633ecc58421b5b5210
         env:
           POSTGRES_USER: congress
           POSTGRES_PASSWORD: congress

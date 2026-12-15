@@ -16,6 +16,9 @@ def sync_members(conn, with_history=False):
     )
     conn.commit()
     result = {"members": count, "links": links, "committees": committees[0], "committee_seats": committees[1]}
+    if historical:
+        result["seat_history"] = legislators.save_seat_history(conn, current, historical)
+        conn.commit()
     key = api_key()
     if key:
         try:

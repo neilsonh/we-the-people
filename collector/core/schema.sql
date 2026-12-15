@@ -14,3 +14,6 @@ CREATE TABLE IF NOT EXISTS crawl_runs (
 CREATE TABLE IF NOT EXISTS source_state (
     source TEXT PRIMARY KEY, paused_until TEXT, failures BIGINT NOT NULL DEFAULT 0, last_error TEXT
 );
+CREATE OR REPLACE FUNCTION congress_on(d date) RETURNS bigint LANGUAGE sql IMMUTABLE AS $$
+    SELECT ((EXTRACT(YEAR FROM d - 2)::int - 1789) / 2 + 1)::bigint
+$$;

@@ -122,6 +122,41 @@ class MemberTests(Case):
         old["terms"] = old["terms"][:1]
         self.assertEqual(legislators.member_rows([old], False), ([], []))
 
+    def test_seat_history_keeps_every_holder_and_party_switches(self):
+        conn = self.seeded()
+        whig = {
+            "id": {"bioguide": "W1"},
+            "name": {"first": "Old", "last": "Whig"},
+            "terms": [
+                {
+                    "type": "rep",
+                    "start": "1841-05-31",
+                    "end": "1843-03-03",
+                    "state": "UT",
+                    "district": 1,
+                    "party": "Whig",
+                }
+            ],
+        }
+        switcher = person("A1", "Ann", "Able", "Republican")
+        switcher["terms"][-1]["party_affiliations"] = [
+            {"start": "2025-01-03", "end": "2025-06-01", "party": "Republican"},
+            {"start": "2025-06-01", "end": "2027-01-03", "party": "Independent"},
+        ]
+        legislators.save_seat_history(conn, json.dumps([switcher]), json.dumps([whig]))
+        rows = conn.execute(
+            "SELECT name, party, previous_party, party_changed FROM seat_changes"
+            " WHERE chamber='house' AND state='UT' AND district=1 ORDER BY start_date"
+        ).fetchall()
+        self.assertEqual(
+            [tuple(r) for r in rows],
+            [
+                ("Old Whig", "Whig", None, False),
+                ("Ann Able", "Republican", "Whig", True),
+                ("Ann Able", "Independent", "Republican", True),
+            ],
+        )
+
     def test_dropping_out_of_current_marks_not_in_office(self):
         conn = self.seeded()
         legislators.save_members(conn, json.dumps([person("A1", "Ann", "Able", "Republican")]))

@@ -8,7 +8,7 @@ This collects public records on everyone serving in Congress right now: their vo
 
 | Source | What it gives us |
 |---|---|
-| [congress-legislators](https://github.com/unitedstates/congress-legislators) | Every member: name, party, state, district, every term they've served, website, contact form, office and phone, their IDs on other sites (Wikipedia, Ballotpedia, OpenSecrets, the FEC and more), social media accounts, and committee and subcommittee seats |
+| [congress-legislators](https://github.com/unitedstates/congress-legislators) | Every member: name, party, state, district, every term they've served, website, contact form, office and phone, their IDs on other sites (Wikipedia, Ballotpedia, OpenSecrets, the FEC and more), social media accounts, committee and subcommittee seats, and everyone who has held each House and Senate seat since 1789 with their party, including mid-term party switches |
 | [unitedstates/images](https://github.com/unitedstates/images) | Member photos (public domain) |
 | [House Clerk roll calls](https://clerk.house.gov/Votes) | Every House roll-call vote and how each representative voted |
 | [House floor schedule](https://docs.house.gov/floor/) | What the House plans to take up this week and next, and how (fast-track suspension votes or under a rule), with links to each bill's text |
@@ -29,6 +29,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [Lobbying Disclosure (lda.gov)](https://lda.gov/api/) | Every lobbying report this Congress: who lobbied, for which client, how much they were paid, the issues and the bills they named, which offices they contacted, and lobbyists' former government jobs. Plus lobbyists' reported campaign donations, linked to the member they went to when the name matches exactly one |
 | [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Campaign money for this election cycle and the last: each candidate's money raised, spent, cash on hand and debt, split by individuals, PACs, party and their own money; every PAC's totals; and every gift from a PAC or committee to a candidate. Linked to members by their FEC candidate IDs |
 | [Census Data API](https://www.census.gov/data/developers/data-sets/acs-5year.html) | The American Community Survey 5-year profile for every House district and state: population, age, race and ethnicity, income, poverty, jobs, education, veterans, housing and health insurance (1,084 figures each), matched to each member's district or, for senators, their state |
+| [Census TIGERweb](https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html) | The outline of every House district for each Congress the Census publishes, including the next Congress's new lines once they are drawn, stored as map shapes |
 
 ## License
 
