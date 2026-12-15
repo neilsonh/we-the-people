@@ -1,3 +1,4 @@
+HOUSE_DISCLOSURES = "https://disclosures-clerk.house.gov/"
 HOUSE_DISCLOSURE_INDEX = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
 HOUSE_ANNUAL_PDF = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}/{doc_id}.pdf"
 HOUSE_PTR_PDF = "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf"

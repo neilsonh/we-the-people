@@ -47,7 +47,7 @@ def mentions(summary, bill_id):
 
 
 def speakers(summary):
-    return ",".join(sorted({m["bioGuideId"] for m in summary.get("members") or [] if m.get("bioGuideId")})) or None
+    return sorted({m["bioGuideId"] for m in summary.get("members") or [] if m.get("bioGuideId")})
 
 
 def granules_for(conn, day, headers):
@@ -71,9 +71,7 @@ def matches(summaries, bill_id, sponsor):
     named = [(g, s, "names_bill") for g, s in summaries if mentions(s, bill_id)]
     if named:
         return named
-    by_sponsor = [
-        (g, s, "sponsor_on_page") for g, s in summaries if sponsor and sponsor in (speakers(s) or "").split(",")
-    ]
+    by_sponsor = [(g, s, "sponsor_on_page") for g, s in summaries if sponsor and sponsor in speakers(s)]
     return by_sponsor if len(by_sponsor) == 1 else []
 
 
@@ -110,13 +108,18 @@ def sync(conn, key, deadline, limit, clock):
                         "granule_id": g["granuleId"],
                         "day": r["day"],
                         "title": g.get("title"),
-                        "speakers": speakers(summary),
                         "matched_by": matched_by,
                         "url": url,
                         "text": plain(markup) if markup else None,
                     }
                 ],
                 ["bill_id", "granule_id"],
+            )
+            upsert(
+                conn,
+                "bill_statement_speakers",
+                [{"bill_id": r["bill_id"], "granule_id": g["granuleId"], "bioguide_id": b} for b in speakers(summary)],
+                ["bill_id", "granule_id", "bioguide_id"],
             )
             result["statements"] += 1
         conn.execute(

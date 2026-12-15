@@ -2,6 +2,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 
@@ -95,6 +96,35 @@ class RecordTests(unittest.TestCase):
         pages = [r["page"] for r in conn.execute("SELECT page FROM record_remarks ORDER BY page")]
         self.assertEqual(pages, ["H6488", "S5927"])
 
+    def test_every_speaker_on_a_statement_is_saved(self):
+        conn = connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute(
+            "INSERT INTO bills (id, congress, bill_type, number, sponsor_id, updated_at)"
+            " VALUES ('s5841-119', 119, 's', 5841, 'T000476', 'now')"
+        )
+        conn.execute("INSERT INTO record_remarks (bill_id, day, page) VALUES ('s5841-119', '2026-12-02', 'S5927')")
+        granule = "CREC-2026-12-02-pt1-PgS5927"
+        summary = {
+            "references": [
+                {"collectionCode": "BILLS", "contents": [{"number": "5841", "congress": "119", "type": "S"}]}
+            ],
+            "members": [{"bioGuideId": "T000476"}, {"bioGuideId": "D000563"}],
+        }
+
+        def answer(conn, source, url, **kwargs):
+            if "/granules?" in url or url.endswith("/granules"):
+                return json.dumps({"granules": [{"granuleId": granule, "title": "Test Act"}]})
+            if url.endswith("/summary"):
+                return json.dumps(summary)
+            return "<html><body><pre>Mr. President, the Test Act.</pre></body></html>"
+
+        with mock.patch.object(record, "fetch", answer), mock.patch.object(record, "queue"):
+            result = record.sync(conn, "key", float("inf"), 10, lambda: 0)
+        self.assertEqual(result["statements"], 1)
+        speakers = [r[0] for r in conn.execute("SELECT bioguide_id FROM bill_statement_speakers ORDER BY 1")]
+        self.assertEqual(speakers, ["D000563", "T000476"])
+
     def test_granules_on_a_page_and_bill_matching(self):
         granules = [{"granuleId": f"CREC-2026-12-02-pt1-PgS{p}"} for p in ("5927", "5927-2", "59271", "5926-3")]
         self.assertEqual([g["granuleId"][-7:] for g in record.on_page(granules, "S5927")], ["PgS5927", "S5927-2"])
@@ -104,7 +134,7 @@ class RecordTests(unittest.TestCase):
         )
         self.assertTrue(record.mentions(summary, "s5841-119"))
         self.assertFalse(record.mentions(summary, "sres5841-119"))
-        self.assertEqual(record.speakers(summary), "T000476")
+        self.assertEqual(record.speakers(summary), ["T000476"])
 
     def test_a_speech_naming_the_bill_wins_then_the_sponsors_only_speech_on_the_page(self):
         naming = {

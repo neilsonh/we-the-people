@@ -26,9 +26,26 @@ CREATE TABLE IF NOT EXISTS bill_statements (
     granule_id TEXT NOT NULL,
     day TEXT NOT NULL,
     title TEXT,
-    speakers TEXT,
     matched_by TEXT,
     url TEXT,
     text TEXT,
     PRIMARY KEY (bill_id, granule_id)
 );
+CREATE TABLE IF NOT EXISTS bill_statement_speakers (
+    bill_id TEXT NOT NULL,
+    granule_id TEXT NOT NULL,
+    bioguide_id TEXT NOT NULL,
+    PRIMARY KEY (bill_id, granule_id, bioguide_id),
+    FOREIGN KEY (bill_id, granule_id) REFERENCES bill_statements(bill_id, granule_id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS bill_statement_speakers_member ON bill_statement_speakers(bioguide_id);
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_schema = current_schema() AND table_name = 'bill_statements' AND column_name = 'speakers') THEN
+        INSERT INTO bill_statement_speakers (bill_id, granule_id, bioguide_id)
+        SELECT bill_id, granule_id, unnest(string_to_array(speakers, ',')) FROM bill_statements WHERE speakers IS NOT NULL
+        ON CONFLICT DO NOTHING;
+        ALTER TABLE bill_statements DROP COLUMN speakers;
+    END IF;
+END $$;

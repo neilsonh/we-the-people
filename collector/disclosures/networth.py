@@ -13,7 +13,7 @@ from house_disclosures import parse
 from house_disclosures.values import parse_bracket
 
 SOURCE = "disclosures-clerk.house.gov"
-HOUSE_PDFS = "https://disclosures-clerk.house.gov/%"
+HOUSE_PDFS = ep.HOUSE_DISCLOSURES + "%"
 REPORTS = {"O": "annual", "H": "new_filer", "A": "amendment"}
 RANGE = re.compile(r"\$[\d,]+\s*-\s*\$[\d,]+|Over \$[\d,]+")
 NO_VALUE = re.compile(r"^(undetermined|not applicable|n/a)?$", re.I)
