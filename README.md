@@ -2,12 +2,24 @@
 
 Who represents you in Congress, how they vote, what they're passing, and what they trade.
 
-This collects public records on every member of the current Congress: their votes, the bills they sponsor and pass, the stock trades they report, and the assets and debts on their annual disclosures. It keeps them in one SQLite database and shows them in a local web page.
+This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It keeps them in one database and shows them on a web page.
 
-- [Where the data comes from](docs/sources.md)
-- [What we collect](docs/collecting.md)
-- [Running it](docs/running.md)
+## Where the data comes from
+
+| Source | What it gives us |
+|---|---|
+| [congress-legislators](https://github.com/unitedstates/congress-legislators) | Every member: name, party, state, district, terms in office, committees and committee seats |
+| [unitedstates/images](https://github.com/unitedstates/images) | Member photos (public domain) |
+| [House Clerk roll calls](https://clerk.house.gov/Votes) | Every House roll-call vote and how each representative voted |
+| [Senate roll calls](https://www.senate.gov/legislative/votes_new.htm) | Every Senate roll-call vote and how each senator voted |
+| [GovInfo bill status](https://www.govinfo.gov/bulkdata/BILLSTATUS) | Every bill: sponsor, cosponsors, topic, every action taken, official summary, and whether it passed or became law |
+| [Congress.gov API](https://api.congress.gov) | Which bills changed since the last check |
+| [House financial disclosures](https://disclosures-clerk.house.gov/FinancialDisclosure) | Representatives' stock trade reports, and their annual reports of what they own and owe |
+| [senate-ptr](https://github.com/matr-co/senate-ptr) | Senators' stock trade reports |
+| [Senate financial disclosures](https://efdsearch.senate.gov/search/) | Senators' annual reports of what they own and owe, and their trade reports when senate-ptr falls behind |
+| [Yahoo Finance](https://finance.yahoo.com) | Daily stock prices, to see how each trade did against the S&P 500 |
+| [OpenRouter](https://openrouter.ai) | An AI model that reads disclosure reports filed on paper and scanned |
 
 ## License
 
-The code is [MIT](LICENSE). The records come from the House, the Senate, GovInfo, Congress.gov and the other sources listed in [sources](docs/sources.md), each under its own terms. Senate financial disclosures may not be used for commercial purposes, credit ratings or soliciting money.
+The code is [MIT](LICENSE). The records belong to their sources, each under its own terms. Senate financial disclosures may not be used for commercial purposes, credit ratings or soliciting money.

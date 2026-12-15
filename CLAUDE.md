@@ -1,6 +1,6 @@
 # we-the-people
 
-`README.md` is a short front page linking to `docs/`: `sources.md` (every site we pull from), `collecting.md` (what the collector stores), `running.md` (setup, the job, commands). Keep those current instead of adding other READMEs.
+`README.md` is the only doc: one paragraph on what this is, then a table of every source and what data it gives us. Keep that table current when a source is added or dropped; don't add other docs or READMEs.
 
 ## Rules
 
