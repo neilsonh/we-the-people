@@ -1,0 +1,962 @@
+{
+ "doc_id": "10062670",
+ "kind": "annual",
+ "reason": "many sub-holdings (⇒), long multi-page Schedule A",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10062670",
+  "filer_name": "Hon. Jared Moskowitz",
+  "state_district": "FL23",
+  "filing_date": "2024-08-13",
+  "filing_type": "Annual Report",
+  "filing_year": 2023
+ },
+ "row_count": 348,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Commercial property located in Florida",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Adler Real Estate Fund V LP",
+   "location": "Tampa, FL, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "Commercial property located in Georgia",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Adler Real Estate Fund V LP",
+   "location": "Atlanta, GA, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "Commercial property located in North Carolina",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Adler Real Estate Fund V LP",
+   "location": "Raleigh, NC, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "self",
+   "asset": "American Funds American High-Income Trust® Class R-2 (RITBX)",
+   "asset_type": "MF",
+   "ticker": "RITBX",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Ashbritt Inc. 401k",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 2,
+   "owner": "self",
+   "asset": "American Funds Fundamental Investors® Class R-2",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Ashbritt Inc. 401k",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 2,
+   "owner": "self",
+   "asset": "iShares iBoxx $ Investment Grade Corporate Bond ETF (LQD)",
+   "asset_type": "EF",
+   "ticker": "LQD",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Eagle Strategies Investment Account",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 3,
+   "owner": "self",
+   "asset": "iShares MSCI EAFE Growth ETF (EFG)",
+   "asset_type": "EF",
+   "ticker": "EFG",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Eagle Strategies Investment Account",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 33,
+   "page": 3,
+   "owner": "self",
+   "asset": "Emergency Ventures, Inc.",
+   "asset_type": "OP",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Strike price $.15",
+   "comments": null
+  },
+  {
+   "index": 34,
+   "page": 4,
+   "owner": "self",
+   "asset": "Goldman Sachs Savings Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 48,
+   "page": 4,
+   "owner": "self",
+   "asset": "Vanguard Intermediate Term Bond (BIV)",
+   "asset_type": "EF",
+   "ticker": "BIV",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Goldman Sachs SEP IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 49,
+   "page": 5,
+   "owner": "spouse",
+   "asset": "Vanguard Intermediate-Term Bond ETF (BIV)",
+   "asset_type": "EF",
+   "ticker": "BIV",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Goldman Sachs SEP IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 62,
+   "page": 5,
+   "owner": "spouse",
+   "asset": "Mass Mutual Whole Life Insurance",
+   "asset_type": "WU",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 63,
+   "page": 6,
+   "owner": "self",
+   "asset": "Mass Mutual Whole Life Insurance",
+   "asset_type": "WU",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 76,
+   "page": 6,
+   "owner": "self",
+   "asset": "Amgen Inc. (AMGN)",
+   "asset_type": "ST",
+   "ticker": "AMGN",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 77,
+   "page": 7,
+   "owner": "self",
+   "asset": "Analog Devices, Inc. - Common Stock (ADI)",
+   "asset_type": "ST",
+   "ticker": "ADI",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 91,
+   "page": 7,
+   "owner": "self",
+   "asset": "Costco Wholesale Corporation (COST)",
+   "asset_type": "ST",
+   "ticker": "COST",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 92,
+   "page": 8,
+   "owner": "self",
+   "asset": "Cummins Inc. Common Stock (CMI)",
+   "asset_type": "ST",
+   "ticker": "CMI",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 105,
+   "page": 8,
+   "owner": "self",
+   "asset": "Lockheed Martin Corporation (LMT)",
+   "asset_type": "ST",
+   "ticker": "LMT",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 106,
+   "page": 9,
+   "owner": "self",
+   "asset": "Lowe's Companies, Inc. (LOW)",
+   "asset_type": "ST",
+   "ticker": "LOW",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 120,
+   "page": 9,
+   "owner": "self",
+   "asset": "QUALCOMM Incorporated (QCOM)",
+   "asset_type": "ST",
+   "ticker": "QCOM",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 121,
+   "page": 10,
+   "owner": "self",
+   "asset": "Raytheon Technologies Corporation (RTX)",
+   "asset_type": "ST",
+   "ticker": "RTX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 135,
+   "page": 10,
+   "owner": "self",
+   "asset": "T-Mobile US, Inc. (TMUS)",
+   "asset_type": "ST",
+   "ticker": "TMUS",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 136,
+   "page": 11,
+   "owner": "self",
+   "asset": "Toronto Dominion Bank (TD)",
+   "asset_type": "ST",
+   "ticker": "TD",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (1)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 149,
+   "page": 11,
+   "owner": "self",
+   "asset": "Apple Inc. (AAPL)",
+   "asset_type": "ST",
+   "ticker": "AAPL",
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (2)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 150,
+   "page": 12,
+   "owner": "self",
+   "asset": "Bank of America Corporation (BAC)",
+   "asset_type": "ST",
+   "ticker": "BAC",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Morgan Stanley Active Assets (2)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 163,
+   "page": 12,
+   "owner": "self",
+   "asset": "Porsche Automobil Holding SE Stuttgart Pref No VTG RTS (POAHF)",
+   "asset_type": "ST",
+   "ticker": "POAHF",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (2)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 164,
+   "page": 13,
+   "owner": "self",
+   "asset": "Procter & Gamble Company (PG)",
+   "asset_type": "ST",
+   "ticker": "PG",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (2)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 177,
+   "page": 13,
+   "owner": "dependent",
+   "asset": "Alphabet Inc. - Class C Capital Stock (GOOG)",
+   "asset_type": "ST",
+   "ticker": "GOOG",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Morgan Stanley Active Assets (5)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 178,
+   "page": 14,
+   "owner": "dependent",
+   "asset": "Amgen Inc. (AMGN)",
+   "asset_type": "ST",
+   "ticker": "AMGN",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Morgan Stanley Active Assets (5)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 347,
+   "page": 25,
+   "owner": "dependent",
+   "asset": "Walt Disney Company (DIS)",
+   "asset_type": "ST",
+   "ticker": "DIS",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "STIFEL Brokerage",
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ A.O. Smith Corporation Common Stock (AOS) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Accenture plc Class A Ordinary Shares (ACN) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Alphabet Inc. - Class C Capital Stock (GOOG) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Amgen Inc. - Common Stock (AMGN) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Analog Devices, Inc. (ADI) [ST]",
+     "Date": "03/27/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Analog Devices, Inc. (ADI) [ST]",
+     "Date": "04/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Analog Devices, Inc. - Common Stock (ADI) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Apple Inc. - Common Stock (AAPL) [ST]",
+     "Date": "09/1/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Atmos Energy Corporation Common Stock (ATO) [ST]",
+     "Date": "09/1/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Automatic Data Processing, Inc. - Common Stock (ADP) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Berkshire Hathaway Inc. New Common Stock (BRK.B) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Best Buy Co., Inc. (BBY) [ST]",
+     "Date": "02/24/2023",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Chevron Corporation Common Stock (CVX) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 26,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Citigroup, Inc. Common Stock (C) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Costco Wholesale Corporation - Common Stock (COST) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Cummins Inc. Common Stock (CMI) [ST]",
+     "Date": "09/27/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Dollar General Corporation Common Stock (DG) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Eli Lilly and Company Common Stock (LLY) [ST]",
+     "Date": "09/1/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 18,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Exxon Mobil Corporation Common Stock (XOM) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 19,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Home Depot, Inc. (HD) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 20,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Hormel Foods Corporation Common Stock (HRL) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 21,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Intel Corporation (INTC) [ST]",
+     "Date": "02/13/2023",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 22,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Intel Corporation - Common Stock (INTC) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 23,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Johnson & Johnson Common Stock (JNJ) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 24,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Kimberly-Clark Corporation (KMB) [ST]",
+     "Date": "04/14/2023",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 25,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Linde plc - Ordinary Shares (LIN) [ST]",
+     "Date": "09/1/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 26,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Lowe's Companies, Inc. Common Stock (LOW) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 27,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Mastercard Incorporated Common Stock (MA) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 28,
+    "page": 27,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ McDonald's Corporation Common Stock (MCD) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 29,
+    "page": 28,
+    "cells": {
+     "Asset": "Morgan Stanley Active Assets (1) ⇒ Medtronic plc. Ordinary Shares (MDT) [ST]",
+     "Date": "07/14/2023",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 34,
+    "cells": {
+     "Source": "MOD LLC",
+     "Type": "Spouse Salary",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 34,
+    "cells": {
+     "Creditor": "American Express",
+     "Date Incurred": "June 2022",
+     "Type": "Credit Card",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 34,
+    "cells": {
+     "Creditor": "CrossCountry Mortgage",
+     "Date Incurred": "December 2022",
+     "Type": "Mortgage on Personal Residence (2), Washington, DC",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 34,
+    "cells": {
+     "Creditor": "Bank of America",
+     "Date Incurred": "November 2019",
+     "Type": "Mortgage on Personal Residence (1), Parkland, FL",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 35,
+    "cells": {
+     "Source": "American Israel Education Foundation Inc.",
+     "Start Date": "08/5/2023",
+     "End Date": "08/13/2023",
+     "Itinerary": "Washington, DC - Tel Aviv, Israel - Washington, DC",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 348,
+  "transactions": 120,
+  "earned_income": 1,
+  "liabilities": 3,
+  "positions": 0,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

@@ -1,0 +1,4 @@
+samples/
+.venv/
+*.egg-info/
+reports/

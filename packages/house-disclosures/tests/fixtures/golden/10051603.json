@@ -1,0 +1,346 @@
+{
+ "doc_id": "10051603",
+ "kind": "annual",
+ "reason": "sub-holdings, location and description labels, value wrapped across lines",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10051603",
+  "filer_name": "Hon. James E Hon Banks",
+  "state_district": "IN03",
+  "filing_date": "2023-04-11",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 14,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "Grace Schools IRA - Money Market",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "College Choice 529 (Age-based option growth portfolio 100%)",
+   "asset_type": "5P",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "INDIANA 529",
+   "location": "IN",
+   "description": "Elizabeth Banks",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "Indiana Deferred Compensation Account",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "self",
+   "asset": "INPRS Legislators' Defined Contribution Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "2045 Retirement Fund",
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "INPRS Legislators' Defined Contribution Plan",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "2045 Retirement Fund",
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "Vaneck Morningstar Wide Moat ETF",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "owner": "joint",
+   "asset": "Peloton Interactive, Inc. (PTON)",
+   "asset_type": "ST",
+   "ticker": "PTON",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "ReliaStar Life Insurance",
+   "asset_type": "WU",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Roblox Corporation Class A (RBLX)",
+   "asset_type": "ST",
+   "ticker": "RBLX",
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 9,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "Vaneck Morningstar Wide Moat ETF",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Roth IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 10,
+   "page": 2,
+   "owner": "self",
+   "asset": "Patient Access Solutions Inc. (PASO)",
+   "asset_type": "ST",
+   "ticker": "PASO",
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Schwab IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 11,
+   "page": 2,
+   "owner": "self",
+   "asset": "Peloton Interactive, Inc. (PTON)",
+   "asset_type": "ST",
+   "ticker": "PTON",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Schwab IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 12,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "State of Indiana Public Employee Deferred Compensation Plan",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Indiana 2040 Fund",
+   "comments": null
+  },
+  {
+   "index": 13,
+   "page": 2,
+   "owner": "self",
+   "asset": "Vaneck Vectors Morningstar Wide Moat ETF",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 2,
+    "cells": {
+     "Source": "Family Policy Foundation",
+     "Type": "Spouse salary",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 2,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Dovenmuehle",
+     "Date Incurred": "June 2020",
+     "Type": "Mortgage on VA residence",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Date": "November 2017",
+     "Parties To": "INPRS - Indiana Public Retirement System",
+     "Terms of Agreement": "Continued participation in retirement account"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Source": "Club for Growth",
+     "Start Date": "03/3/2022",
+     "End Date": "03/5/2022",
+     "Itinerary": "Washington DC - Palm Beach, FL - Washington DC",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 14,
+  "transactions": 0,
+  "earned_income": 1,
+  "liabilities": 1,
+  "positions": 0,
+  "agreements": 1,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

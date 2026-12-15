@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py313"
+extend-exclude = ["**/.venv", "**/node_modules", ".claude"]
+
+[lint]
+select = ["F", "E", "W", "I", "B"]
+ignore = ["E501", "E731", "B905"]
+
+[lint.isort]
+known-first-party = ["scraper", "house_disclosures"]

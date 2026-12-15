@@ -1,0 +1,37 @@
+{
+ "doc_id": "20027962",
+ "kind": "ptr",
+ "reason": "cryptocurrency",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20027962",
+  "filer_name": "Hon. Michael A. Collins Jr",
+  "state_district": "GA10",
+  "filing_date": "2025-03-12",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Ski Mask Dog",
+   "asset_type": "CT",
+   "ticker": null,
+   "transaction_type": "purchase",
+   "trade_date": "2025-02-19",
+   "notification_date": "2025-02-19",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "New",
+   "subholding_of": null,
+   "description": null,
+   "comments": null,
+   "location": null
+  }
+ ]
+}

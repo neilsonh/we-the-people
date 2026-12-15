@@ -1,0 +1,206 @@
+{
+ "8220731": [
+  {"owner": "SP", "asset": "ATT INC", "type": "S", "date": "01/10/25", "notified": "01/10/25", "amount": "A"},
+  {"owner": "SP", "asset": "Genuine Parts Co", "type": "P", "date": "01/10/25", "notified": "01/10/25", "amount": "A"},
+  {"owner": "SP", "asset": "Merck + Co, INC", "type": "S", "date": "01/10/25", "notified": "01/10/25", "amount": "A"},
+  {"owner": "SP", "asset": "NVIDIA Corp", "type": "P", "date": "01/10/25", "notified": "01/10/25", "amount": "A"},
+  {"owner": "SP", "asset": "Pepsico INC", "type": "P", "date": "01/10/25", "notified": "01/10/25", "amount": "A"}
+ ],
+ "8220764": [
+  {"owner": "", "asset": "Carter Baldwin", "type": "P", "date": "01/14/25", "notified": "01/14/25", "amount": "A"}
+ ],
+ "8220768": [
+  {"owner": "", "asset": "USA Treasury Bonds", "type": "P", "date": "02/19/25", "notified": "02/20/25", "amount": "A"}
+ ],
+ "8220770": [],
+ "8220780": [
+  {"owner": "", "asset": "US Treasury Bonds", "type": "P", "date": "03/03/25", "notified": "03/03/25", "amount": "A"}
+ ],
+ "8220796": [
+  {"owner": "", "asset": "650 HSBC HOLDINGS PLC", "type": "S", "date": "02/27/25", "notified": "02/27/25", "amount": "B"},
+  {"owner": "", "asset": "TESLA COMMON STOCK", "type": "P", "date": "03/04/25", "notified": "03/04/25", "amount": "B"},
+  {"owner": "", "asset": "TESLA COMMON STOCK", "type": "P", "date": "03/12/25", "notified": "03/12/25", "amount": "C"}
+ ],
+ "8220809": [
+  {"owner": "", "asset": "TESLA COMMON STOCK", "type": "S", "date": "03/17/25", "notified": "03/20/25", "amount": "D"}
+ ],
+ "8220824": [
+  {"owner": "JT", "asset": "THE TRADE DESK INC CLASS A", "type": "P", "date": "03/31/25", "notified": "04/02/25", "amount": "B"},
+  {"owner": "JT", "asset": "ADVANCED MICRO DEVIC", "type": "P", "date": "03/31/25", "notified": "04/02/25", "amount": "B"},
+  {"owner": "JT", "asset": "US TREASURY BILXXX**MATURED**", "type": "S", "date": "03/20/25", "notified": "04/02/25", "amount": "B"}
+ ],
+ "8220828": [
+  {"owner": "", "asset": "AT&T", "type": "S", "date": "11/13/24", "notified": "4/9/25", "amount": "A"}
+ ],
+ "8220845": [
+  {"owner": "", "asset": "APPLE INC COMMON STOCK", "type": "P", "date": "04/03/25", "notified": "04/03/25", "amount": "D"},
+  {"owner": "", "asset": "APPLE INC COMMON STOCK", "type": "S", "date": "04/07/25", "notified": "04/07/25", "amount": "C"}
+ ],
+ "8221212": [
+  {"owner": "SP", "asset": "Palantir Technologies Inc.", "type": "SP", "date": "06/02/25", "notified": "08/11/25", "amount": "C"},
+  {"owner": "SP", "asset": "Palantir Technologies Inc.", "type": "SP", "date": "06/11/25", "notified": "08/11/25", "amount": "C"},
+  {"owner": "SP", "asset": "Palantir Technologies Inc.", "type": "SP", "date": "06/26/25", "notified": "08/11/25", "amount": "D"},
+  {"owner": "SP", "asset": "Rigetti Computing, Inc.", "type": "P", "date": "07/17/25", "notified": "08/11/25", "amount": "B"},
+  {"owner": "SP", "asset": "Taiwan Semiconductor Manufacturing Company Ltd.", "type": "SP", "date": "06/26/25", "notified": "08/11/25", "amount": "C"},
+  {"owner": "SP", "asset": "Tesla, Inc. - Common Stock", "type": "S", "date": "06/02/25", "notified": "08/11/25", "amount": "B"},
+  {"owner": "SP", "asset": "BigBear.ai, Inc. Common Stock", "type": "P", "date": "07/10/25", "notified": "08/11/25", "amount": "B"},
+  {"owner": "SP", "asset": "NuScale Power Corporation Class A Common Stock", "type": "P", "date": "07/09/25", "notified": "08/11/25", "amount": "B"}
+ ],
+ "8221238": [
+  {"owner": "", "asset": "Bitcoin", "type": "P", "date": "10/17/25", "notified": "", "amount": "A"}
+ ],
+ "8221270": [
+  {"owner": "", "asset": "Sell AT&T Inc @ 25.51", "type": "S", "date": "11/24/25", "notified": "12/11/25", "amount": "A"}
+ ],
+ "8221276": [
+  {"owner": "", "asset": "Treasury Bills", "type": "S", "date": "12/19/25", "notified": "12/19/25", "amount": "A"},
+  {"owner": "", "asset": "Chipotle", "type": "S", "date": "12/19/25", "notified": "12/19/25", "amount": "A"},
+  {"owner": "", "asset": "Flagstar", "type": "S", "date": "12/19/25", "notified": "12/19/25", "amount": "A"},
+  {"owner": "", "asset": "Ichan Bonds", "type": "P", "date": "12/19/25", "notified": "12/19/25", "amount": "B"}
+ ],
+ "8221287": [
+  {"owner": "", "asset": "US Treasury Bill", "type": "P", "date": "12/24/25", "notified": "12/26/25", "amount": "D"}
+ ],
+ "8221297": [
+  {"owner": "JT", "asset": "RH", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "B"},
+  {"owner": "JT", "asset": "Chipotle Mexican Grill", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "A"},
+  {"owner": "JT", "asset": "Adobe Inc", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "C"},
+  {"owner": "JT", "asset": "Paycom Software Inc", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "B"},
+  {"owner": "JT", "asset": "Hims & Hers Health Inc", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "D"},
+  {"owner": "JT", "asset": "Trade Desk Inc", "type": "SP", "date": "12/17/25", "notified": "01/09/26", "amount": "D"},
+  {"owner": "JT", "asset": "US Treasury Bill26U S T Bill Due 1/22/26", "type": "S", "date": "12/08/25", "notified": "11/10/25", "amount": "G"}
+ ],
+ "8221360": [
+  {"owner": "JT", "asset": "Fortinet Inc", "type": "SP", "date": "02/19/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Visa Inc Class A", "type": "P", "date": "02/19/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Labcorp Holdings Inc", "type": "P", "date": "02/19/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Charles Schwab Corp", "type": "P", "date": "02/19/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Micron Technology Inc", "type": "P", "date": "02/19/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Broadcom Inc", "type": "SP", "date": "02/19/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Western Alliance Bancorp", "type": "SP", "date": "02/19/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Salesforce Inc", "type": "SP", "date": "02/17/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "US Treasury Bill26U S T Bill Due 5/14/26", "type": "P", "date": "02/13/26", "notified": "03/05/26", "amount": "F"},
+  {"owner": "JT", "asset": "Lam Resh Corp", "type": "SP", "date": "02/12/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Arista Networks Inc", "type": "SP", "date": "02/12/26", "notified": "03/05/26", "amount": "D"},
+  {"owner": "JT", "asset": "Paycom Software Inc", "type": "S", "date": "02/12/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Block Inc Class A", "type": "S", "date": "02/12/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Take-Two Interactive", "type": "SP", "date": "02/11/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Block Inc A Class", "type": "SP", "date": "02/11/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Western Alliance Bancorp", "type": "SP", "date": "02/09/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Lam Resh Corp", "type": "SP", "date": "02/09/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "ServiceNow Inc", "type": "P", "date": "02/04/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Hims & Hers Health Inc", "type": "P", "date": "02/03/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Hubspot Inc", "type": "P", "date": "02/03/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "The Trade Desk Inc Class A", "type": "P", "date": "02/03/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Take-Two Interactive", "type": "SP", "date": "02/03/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Arista Networks Inc", "type": "SP", "date": "02/03/26", "notified": "03/05/26", "amount": "B"},
+  {"owner": "JT", "asset": "Lam Resh Corp", "type": "SP", "date": "02/03/26", "notified": "03/05/26", "amount": "C"},
+  {"owner": "JT", "asset": "Ulta Beauty Inc", "type": "SP", "date": "02/03/26", "notified": "03/05/26", "amount": "B"}
+ ],
+ "9115549": [
+  {"owner": "", "asset": "Carter Baldwin", "type": "P", "date": "07/14/25", "notified": "", "amount": "B"}
+ ],
+ "9115686": [
+  {"owner": "", "asset": "Leidos Holdings, Inc", "type": "S", "date": "10/07/25", "notified": "10/14/25", "amount": "A"}
+ ],
+ "9115808": [
+  {"owner": "", "asset": "Buy St Str Spdr ETF @ 74.93", "type": "P", "date": "03/31/26", "notified": "", "amount": "A"}
+ ],
+ "9116197": [],
+ "9116217": [
+  {"owner": "", "asset": "US Treasury Bill", "type": "P", "date": "06/25/26", "notified": "07/07/26", "amount": "D"}
+ ],
+ "9116249": [
+  {"owner": "", "asset": "CHS Stock (privately held): Cole, Hargrave, Snodgrass and Associates", "type": "S", "date": "06/30/26", "notified": "07/07/26", "amount": "B"}
+ ],
+ "9116258": [
+  {"owner": "", "asset": "CITY & CNTY OF DENVER CO RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "D"},
+  {"owner": "", "asset": "LOUISIANA ST SR B BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "B"},
+  {"owner": "", "asset": "CLARK CNTY NV ARPT SUB SR B RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "D"},
+  {"owner": "", "asset": "BLACK BELT ENERGY GAS DI SR F RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "C"},
+  {"owner": "", "asset": "NEW YORK NY BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "C"},
+  {"owner": "", "asset": "CITY & CNTY OF DENVER CO RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "D"},
+  {"owner": "", "asset": "MAIN STR ENERGY INC GA E SR A RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "C"},
+  {"owner": "", "asset": "CLARK CNTY NV ARPT SUB SR B RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "C"},
+  {"owner": "", "asset": "MAIN STR ENERGY INC GA E SR A RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "C"},
+  {"owner": "", "asset": "CITY & CNTY OF DENVER CO RV BE/R/", "type": "P", "date": "06/17/26", "notified": "07/06/26", "amount": "B"},
+  {"owner": "", "asset": "NEW YORK NY CITY TRANSI SR I RV BE/R/", "type": "P", "date": "06/18/26", "notified": "07/06/26", "amount": "B"}
+ ],
+ "9116391": [
+  {"owner": "", "asset": "Illinois ST TOLL HWY U RV BE/R/", "type": "P", "date": "09/22/26", "notified": "10/09/26", "amount": "C"},
+  {"owner": "", "asset": "Austin TX BE/R/", "type": "P", "date": "09/24/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "New York NY SR G BE/R/", "type": "S", "date": "10/02/26", "notified": "10/09/26", "amount": "C"},
+  {"owner": "", "asset": "Great Lakes WTR AUTH MIC RV BE/R/", "type": "P", "date": "10/05/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "New York NY BE/R/", "type": "P", "date": "10/09/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "Charlotte NC CORP STAD SR A RV BE/R/", "type": "S", "date": "09/14/26", "notified": "10/09/26", "amount": "C"},
+  {"owner": "", "asset": "US TSY Note 4%", "type": "S", "date": "09/14/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "Port Portland OR INTL AMT RV BE/R/", "type": "P", "date": "09/14/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "Trinity Rvr AU TX DNTN RV BE/R/", "type": "S", "date": "09/15/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "Massachusetts St Go Cons SR G BE/R/", "type": "P", "date": "09/16/26", "notified": "10/09/26", "amount": "B"},
+  {"owner": "", "asset": "San Francisco CA CITY AMT REF RV BE/R/", "type": "P", "date": "09/22/26", "notified": "10/09/26", "amount": "B"}
+ ],
+ "9116426": [
+  {"owner": "", "asset": "US TREASURY BILL 10/25", "type": "P", "date": "08/12/25", "notified": "08/12/25", "amount": "B"},
+  {"owner": "", "asset": "US TREASURY NOTE 1/26", "type": "P", "date": "08/12/25", "notified": "08/12/25", "amount": "B"},
+  {"owner": "", "asset": "US TREASURY NOTE 7/26", "type": "P", "date": "08/12/25", "notified": "08/12/25", "amount": "B"},
+  {"owner": "", "asset": "US TREASURY NOTE 2/26", "type": "P", "date": "12/15/25", "notified": "12/15/25", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 5/26", "type": "P", "date": "12/15/25", "notified": "12/15/25", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 8/26", "type": "P", "date": "12/15/25", "notified": "12/15/25", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 11/26", "type": "P", "date": "12/15/25", "notified": "12/15/25", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 6/27", "type": "P", "date": "06/01/26", "notified": "06/01/26", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 5/28", "type": "P", "date": "06/01/26", "notified": "06/01/26", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 5/29", "type": "P", "date": "06/01/26", "notified": "06/01/26", "amount": "B"},
+  {"owner": "", "asset": "US Treas Note 2/27", "type": "P", "date": "08/18/26", "notified": "08/18/26", "amount": "A"},
+  {"owner": "", "asset": "US Treas Note 8/27", "type": "P", "date": "08/18/26", "notified": "08/18/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 8/27", "type": "P", "date": "08/18/26", "notified": "08/18/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS BILL 2/27", "type": "P", "date": "08/18/26", "notified": "08/18/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 5/28", "type": "P", "date": "09/03/26", "notified": "09/03/26", "amount": "B"},
+  {"owner": "", "asset": "US TREAS NOTE 4/27", "type": "P", "date": "09/16/26", "notified": "09/16/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 9/28", "type": "P", "date": "09/16/26", "notified": "09/16/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 9/29", "type": "P", "date": "09/16/26", "notified": "09/16/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 9/30", "type": "P", "date": "09/16/26", "notified": "09/16/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 8/31", "type": "P", "date": "09/16/26", "notified": "09/16/26", "amount": "A"},
+  {"owner": "", "asset": "US TREAS NOTE 10/27", "type": "P", "date": "10/26/26", "notified": "10/26/26", "amount": "B"},
+  {"owner": "", "asset": "US TREAS NOTE 10/28", "type": "P", "date": "10/26/26", "notified": "10/26/26", "amount": "B"},
+  {"owner": "", "asset": "US TREAS NOTE 10/29", "type": "P", "date": "10/26/26", "notified": "10/26/26", "amount": "B"},
+  {"owner": "", "asset": "US TREAS NOTE 10/30", "type": "P", "date": "10/26/26", "notified": "10/26/26", "amount": "B"},
+  {"owner": "", "asset": "US TREAS NOTE 10/31", "type": "P", "date": "10/26/26", "notified": "10/26/26", "amount": "B"},
+  {"owner": "SP", "asset": "NETFLIX, INC", "type": "S", "date": "05/07/25", "notified": "11/13/26", "amount": "B"},
+  {"owner": "SP", "asset": "FED HOME LOAN BANK 3 3/4%", "type": "P", "date": "07/30/26", "notified": "07/30/26", "amount": "C"},
+  {"owner": "SP", "asset": "US TREAS NOTE 1/27", "type": "P", "date": "01/21/26", "notified": "01/21/26", "amount": "B"},
+  {"owner": "SP", "asset": "US TREAS NOTE 10/26", "type": "P", "date": "01/21/26", "notified": "01/21/26", "amount": "B"},
+  {"owner": "SP", "asset": "US TREAS BILL 7/26", "type": "P", "date": "01/21/26", "notified": "01/21/26", "amount": "B"},
+  {"owner": "SP", "asset": "US TREAS BILL 4/26", "type": "P", "date": "01/21/26", "notified": "01/21/26", "amount": "B"},
+  {"owner": "SP", "asset": "US TREAS NOTE", "type": "P", "date": "11/17/26", "notified": "11/17/26", "amount": "A"},
+  {"owner": "SP", "asset": "US TREAS NOTE", "type": "P", "date": "11/17/26", "notified": "11/17/26", "amount": "A"},
+  {"owner": "SP", "asset": "US TREAS NOTE", "type": "P", "date": "11/17/26", "notified": "11/17/26", "amount": "A"},
+  {"owner": "SP", "asset": "US TREAS NOTE", "type": "P", "date": "11/17/26", "notified": "11/17/26", "amount": "A"},
+  {"owner": "SP", "asset": "FED HOME LOAN BANK", "type": "P", "date": "11/17/26", "notified": "11/17/26", "amount": "A"}
+ ],
+ "9116427": [
+  {"owner": "", "asset": "PENNSYLVANIA ST TPK COMM SR B RV BE/R/", "type": "P", "date": "10/22/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "VIRGINIA ST PUB BLDG AUT SR A RV BE/R/", "type": "P", "date": "10/22/26", "notified": "11/04/26", "amount": "C"},
+  {"owner": "", "asset": "METRO WA AIRPORTS AUTH A RV BE/R/", "type": "S", "date": "10/20/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "CITY & CNTY OF DENVER CO RV BE/R/", "type": "S", "date": "10/23/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "KENTUCKY ST PPTY & BLDGS RV BE/R/", "type": "S", "date": "10/27/26", "notified": "11/4/26", "amount": "B"},
+  {"owner": "", "asset": "FRISCO TX INDPT SCH T FO BE/R/", "type": "P", "date": "10/27/26", "notified": "11/4/26", "amount": "C"},
+  {"owner": "", "asset": "TEXAS ST RV BE/R/", "type": "P", "date": "10/27/26", "notified": "11/4/26", "amount": "B"},
+  {"owner": "", "asset": "SAN ANTONIO TX WTR SR B RV BE/R/", "type": "P", "date": "10/28/26", "notified": "11/4/26", "amount": "B"},
+  {"owner": "", "asset": "SPRING TX INDPT SCH PERMA BE/R/", "type": "P", "date": "10/29/26", "notified": "11/4/26", "amount": "B"},
+  {"owner": "", "asset": "ATLANTA GA ARPT RV BE/R/", "type": "S", "date": "10/19/26", "notified": "11/4/26", "amount": "B"},
+  {"owner": "", "asset": "MARICOPA CNTY AZ INDL SR A RV BE/R/", "type": "S", "date": "10/19/26", "notified": "11/4/26", "amount": "C"}
+ ],
+ "9116430": [
+  {"owner": "", "asset": "HARRIS CNTY TX CULTURAL SR A RV BE/R/", "type": "S", "date": "10/20/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "NEW YORK ST DORM AUTH ST RV BE/R/", "type": "P", "date": "10/20/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "CHICAGO IL METRO WATER R SR C BE/R/", "type": "S", "date": "10/22/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "CITY & CNTY OF DENVER CO RV BE/R/", "type": "S", "date": "10/23/26", "notified": "11/04/26", "amount": "D"},
+  {"owner": "", "asset": "WASHINGTON ST VAR PURP SR E BE/R/", "type": "P", "date": "10/23/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "ORANGE CNTY FL SCH BRD RV BE/R/", "type": "P", "date": "10/23/26", "notified": "11/04/26", "amount": "C"},
+  {"owner": "", "asset": "KENTUCKY INC KY PUB ENER RV BE/R/", "type": "P", "date": "10/23/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "ST OF TX BE/R/", "type": "P", "date": "10/26/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "KENTUCKY ST PPTY & BLDGS RV BE/R/", "type": "S", "date": "10/27/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "TEXAS ST RV BE/R/", "type": "P", "date": "10/27/26", "notified": "11/04/26", "amount": "B"},
+  {"owner": "", "asset": "ANNE ARUNDEL CNTY MD BE/R/", "type": "S", "date": "10/29/26", "notified": "11/04/26", "amount": "C"}
+ ]
+}

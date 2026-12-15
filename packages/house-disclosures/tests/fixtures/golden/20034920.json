@@ -1,0 +1,37 @@
+{
+ "doc_id": "20034920",
+ "kind": "ptr",
+ "reason": "exchange transaction",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20034920",
+  "filer_name": "Hon. Nicholas Begich III",
+  "state_district": "AK00",
+  "filing_date": "2026-07-07",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Physical Superintelligence, Inc.",
+   "asset_type": "PS",
+   "ticker": null,
+   "transaction_type": "exchange",
+   "trade_date": "2026-06-07",
+   "notification_date": "2026-06-07",
+   "amount_min": 100001,
+   "amount_max": 250000,
+   "filing_status": "New",
+   "subholding_of": null,
+   "description": "Preferred stock equating to ~0.06% interest.",
+   "comments": null,
+   "location": "US"
+  }
+ ]
+}

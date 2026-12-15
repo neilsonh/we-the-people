@@ -1,0 +1,183 @@
+{
+ "doc_id": "10051528",
+ "kind": "annual",
+ "reason": "small report with Schedules A, B, D, F filled",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10051528",
+  "filer_name": "Hon. Tim Burchett",
+  "state_district": "TN02",
+  "filing_date": "2023-08-11",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 6,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "AMERICAN NEW ECONOMY FUND CLASS A",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Capital Gains"
+   ],
+   "income_min": 0,
+   "income_max": 0,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "AMERICAN TAX EXEMPT BND FND OF AMERICA A",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "FIRST CENTURY CHECKING",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "self",
+   "asset": "Rental Property",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Capital Gains"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Knoxville, TN, US",
+   "description": "Gain on disposition of rental property.",
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "STATE OF TN",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "self",
+   "asset": "VANGUARD TOTAL STOCK MKT ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 2,
+    "cells": {
+     "Asset": "Rental Property [RP]",
+     "Date": "01/31/2023",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000",
+     "location": "Knox, TN, US",
+     "description": "Sale of rental property"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 2,
+    "cells": {
+     "Creditor": "FIRST CENTURY BANK",
+     "Date Incurred": "SEPTEMBER 2020",
+     "Type": "Mortgage",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 2,
+    "cells": {
+     "Date": "November 1994",
+     "Parties To": "Timothy Burchett & State of Tennessee",
+     "Terms of Agreement": "Continued participation in pension plan."
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 6,
+  "transactions": 1,
+  "earned_income": 0,
+  "liabilities": 1,
+  "positions": 0,
+  "agreements": 1,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

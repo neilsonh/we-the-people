@@ -1,0 +1,34 @@
+LEGISLATORS = "https://unitedstates.github.io/congress-legislators"
+LEGISLATORS_CURRENT = f"{LEGISLATORS}/legislators-current.json"
+LEGISLATORS_HISTORICAL = f"{LEGISLATORS}/legislators-historical.json"
+COMMITTEES = f"{LEGISLATORS}/committees-current.json"
+COMMITTEE_MEMBERSHIP = f"{LEGISLATORS}/committee-membership-current.json"
+MEMBER_PHOTO = "https://unitedstates.github.io/images/congress/450x550/{bioguide}.jpg"
+
+HOUSE_VOTE = "https://clerk.house.gov/evs/{year}/roll{number:03d}.xml"
+SENATE_VOTE_MENU = "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_{congress}_{session}.xml"
+SENATE_VOTE = (
+    "https://www.senate.gov/legislative/LIS/roll_call_votes/vote{congress}{session}/"
+    "vote_{congress}_{session}_{number:05d}.xml"
+)
+
+GOVINFO_LISTING = "https://www.govinfo.gov/bulkdata/json/BILLSTATUS/{congress}/{bill_type}"
+GOVINFO_BILL = (
+    "https://www.govinfo.gov/bulkdata/BILLSTATUS/{congress}/{bill_type}/BILLSTATUS-{congress}{bill_type}{number}.xml"
+)
+CONGRESS_API = "https://api.congress.gov/v3"
+CONGRESS_GOV_BILL = "https://www.congress.gov/bill/{ordinal}-congress/{bill_type}/{number}"
+
+HOUSE_DISCLOSURE_INDEX = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
+HOUSE_ANNUAL_PDF = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}/{doc_id}.pdf"
+HOUSE_PTR_PDF = "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf"
+OPENROUTER_CHAT = "https://openrouter.ai/api/v1/chat/completions"
+
+SENATE_PTR_DATASET = "https://raw.githubusercontent.com/matr-co/senate-ptr/main/senate_ptrs.json"
+
+SENATE_EFD = "https://efdsearch.senate.gov"
+SENATE_EFD_HOME = f"{SENATE_EFD}/search/home/"
+SENATE_EFD_SEARCH = f"{SENATE_EFD}/search/"
+SENATE_EFD_DATA = f"{SENATE_EFD}/search/report/data/"
+
+YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1={start}&period2={end}&interval=1d"

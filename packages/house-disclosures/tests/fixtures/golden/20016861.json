@@ -1,0 +1,37 @@
+{
+ "doc_id": "20016861",
+ "kind": "ptr",
+ "reason": "simple one-row PTR",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20016861",
+  "filer_name": "Hon. John McGuire",
+  "state_district": "VA05",
+  "filing_date": "2025-05-16",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "UnitedHealth Group Incorporated Common Stock (UNH)",
+   "asset_type": "ST",
+   "ticker": "UNH",
+   "transaction_type": "purchase",
+   "trade_date": "2025-04-10",
+   "notification_date": "2025-05-15",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "New",
+   "subholding_of": "Merrill Lynch SEP IRA",
+   "description": null,
+   "comments": null,
+   "location": null
+  }
+ ]
+}

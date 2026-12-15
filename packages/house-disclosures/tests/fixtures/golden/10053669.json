@@ -1,0 +1,506 @@
+{
+ "doc_id": "10053669",
+ "kind": "annual",
+ "reason": "Schedule D row split across pages",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10053669",
+  "filer_name": "Hon. Ken Calvert",
+  "state_district": "CA41",
+  "filing_date": "2023-05-12",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 17,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "103 N. Lincoln",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 33 1/3% interest",
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "1065 E. 3rd",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 50001,
+   "income_max": 100000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 20% interest",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "1075 E. 3rd Street, Corona, CA",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 50001,
+   "income_max": 100000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental",
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "self",
+   "asset": "1210 and 1212 East 6th",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "automotive repair center",
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "1450 West 6th Street",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": null,
+   "location": "Corona / CA, CA, US",
+   "description": "26.1% ownership",
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 2,
+   "owner": "self",
+   "asset": "1500 Lyon, Santa Ana, CA",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 2501,
+   "income_max": 5000,
+   "subholding_of": null,
+   "location": "Santa Ana / Orange County, CA, US",
+   "description": "Disclosed in Section B, 2018 FY Filing 3.66% ownership",
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 2,
+   "owner": "self",
+   "asset": "22622 S. Gilbert Road",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 50001,
+   "income_max": 100000,
+   "subholding_of": null,
+   "location": "Gilbert, AZ, US",
+   "description": "20% owner, Mini Storage refinanced in 2022",
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 2,
+   "owner": "self",
+   "asset": "330 Sherman Way",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 50% interest",
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "self",
+   "asset": "501 & 503 E. 6th",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 33 1/3% interest",
+   "comments": null
+  },
+  {
+   "index": 9,
+   "page": 2,
+   "owner": "self",
+   "asset": "624 E. Grand",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 50% interest",
+   "comments": null
+  },
+  {
+   "index": 10,
+   "page": 2,
+   "owner": "self",
+   "asset": "63 W. Grand",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "Commercial Rental 100% Interest",
+   "comments": null
+  },
+  {
+   "index": 11,
+   "page": 2,
+   "owner": "self",
+   "asset": "Calvert Real Properties",
+   "asset_type": "PS",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Stock. Real estate management company Corona, CA.",
+   "comments": null
+  },
+  {
+   "index": 12,
+   "page": 2,
+   "owner": "self",
+   "asset": "Citizens Business Bank",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": null,
+   "location": null,
+   "description": "Personal Checking",
+   "comments": null
+  },
+  {
+   "index": 13,
+   "page": 2,
+   "owner": "self",
+   "asset": "Eagle Valley (raw land)",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": "Riverside County, CA, US",
+   "description": "Undeveloped land, Parcel No. 278-140-006",
+   "comments": null
+  },
+  {
+   "index": 14,
+   "page": 2,
+   "owner": "self",
+   "asset": "Lake Pleasant, 23550 North Pleasant Parkway, Peoria, AZ",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Peoria, AZ, US",
+   "description": "Commercial rental.",
+   "comments": null
+  },
+  {
+   "index": 15,
+   "page": 3,
+   "owner": "self",
+   "asset": "Limonite",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 50001,
+   "income_max": 100000,
+   "subholding_of": null,
+   "location": "Mira Loma, CA, US",
+   "description": "Mini Storage",
+   "comments": null
+  },
+  {
+   "index": 16,
+   "page": 3,
+   "owner": "self",
+   "asset": "Northeast Corner 8th & Main, (735 S. Main Street)",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Corona, CA, US",
+   "description": "33 1/3 % interest Building complete, Commercial Rental",
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Asset": "1450 West 6th Street [RP]",
+     "Date": "01/20/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000",
+     "location": "Corona, CA, US",
+     "description": "26.1% ownership"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Asset": "Eagle Valley (raw land) [RP]",
+     "Date": "10/11/2022",
+     "Tx. Type": "P",
+     "Amount": "$250,001 - $500,000",
+     "location": "Riverside County, CA, US",
+     "description": "Undeveloped Land, Parcel No. 278-140-006 50% ownership"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Creditor": "Citizens Business Bank Corona, CA",
+     "Date Incurred": "May 2004",
+     "Type": "Mortgage (33 1/3%) 501 & 503 E. 6th Corona, CA",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Creditor": "Citizens Business Bank Corona, CA",
+     "Date Incurred": "October 2007",
+     "Type": "Mortgage (50%) 624 E. Grand Blvd, Corona, CA",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Creditor": "Citizens Business Bank Corona, CA",
+     "Date Incurred": "June 2015",
+     "Type": "Mortgage (50%) 330 Sherman Way Corona, CA",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 4,
+    "cells": {
+     "Creditor": "Citizens Business Bank Corona, CA",
+     "Date Incurred": "July 2010",
+     "Type": "Mortgage 63 West Grand Blvd Corona, CA",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 4,
+    "cells": {
+     "Creditor": "US Bank Home Mortgage Owensboro, KY",
+     "Date Incurred": "February 2013",
+     "Type": "Mortgage Personal Residence, Washington, DC (not rented)",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 4,
+    "cells": {
+     "Creditor": "Aegon Asset Management",
+     "Date Incurred": "2/2/2022",
+     "Type": "Mortgage (20%) 1065 E. 3rd Street, Corona, CA and 1075 E. 3rd Street, Corona, CA",
+     "Amount of Liability": "$5,000,001 - $25,000,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 4,
+    "cells": {
+     "Creditor": "DiTech",
+     "Date Incurred": "1999",
+     "Type": "Mortgage on 1670 Cherokee Road Corona, CA",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 4,
+    "cells": {
+     "Creditor": "Key Ban Real Estate Capital",
+     "Date Incurred": "April 2022",
+     "Type": "Mortgage (20%) on 22622 S. Gilbert",
+     "Amount of Liability": "$5,000,001 - $25,000,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 4,
+    "cells": {
+     "Creditor": "Key Bank Real Estate Capital",
+     "Date Incurred": "April 2022",
+     "Type": "Mortgage (12.478%) 23550 North Lake Pleasant Parkway, Peoria, AZ",
+     "Amount of Liability": "$5,000,001 - $25,000,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 4,
+    "cells": {
+     "Creditor": "Wells Fargo N.A. Commercial Mortgage Servicing",
+     "Date Incurred": "April 2022",
+     "Type": "Mortgage (20%) Limonite, Mira Loma, CA",
+     "Amount of Liability": "$5,000,001 - $25,000,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 4,
+    "cells": {
+     "Creditor": "Premier Bank",
+     "Date Incurred": "January 2021",
+     "Type": "Mortgage automotive repair center (11%)",
+     "Amount of Liability": "$50,001 - $100,000"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 4,
+    "cells": {
+     "Source": "Republican Main Street Partnership",
+     "Start Date": "03/3/2022",
+     "End Date": "03/5/2022",
+     "Itinerary": "Washington, D.C. - San Antonio, TX - Washington, D.C.",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 17,
+  "transactions": 2,
+  "earned_income": 0,
+  "liabilities": 11,
+  "positions": 0,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

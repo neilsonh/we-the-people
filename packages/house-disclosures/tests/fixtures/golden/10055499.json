@@ -1,0 +1,573 @@
+{
+ "doc_id": "10055499",
+ "kind": "annual",
+ "reason": "filer typed '>' and '[MF]' into asset names",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10055499",
+  "filer_name": "Hon. Carlos Gimenez",
+  "state_district": "FL28",
+  "filing_date": "2023-08-11",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 23,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "403B Voya Financial > Athene Fixed Income Annuity",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "403B Voya Financial > Varialble Annuity Fixed Income Allocation",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "457 Nationwide Retirement Plan > AMCAP Fund (RAFGX) [MF]",
+   "asset_type": "MF",
+   "ticker": "RAFGX",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "self",
+   "asset": "457 Nationwide Retirement Plan > Nationwide Fixed Fund[MF]",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "457 Nationwide Retirement Plan >Vanguard Target Retirement 2020 (VTWNX)[MF]",
+   "asset_type": "MF",
+   "ticker": "VTWNX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "524 Mendoza Ave Coral Gables Fl. 33134",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": "Coral Gables /Miami Dade, FL, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "6231-33 SW 21 Street Miami. Fl 33155",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": null,
+   "location": "FL, FL, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "Athene IRA #1 > Athene Fixed Indez Annuity [FN]",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "Athene IRA #2 >Voya Financial Fixed Annuity Sponsored Under IRS 403(B) by Miami Dade Schools [FN]",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 9,
+   "page": 2,
+   "owner": "self",
+   "asset": "Diamondback Energy, Inc. (FANG)",
+   "asset_type": "ST",
+   "ticker": "FANG",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 10,
+   "page": 2,
+   "owner": "self",
+   "asset": "FirstEnergy Corp. (FE)",
+   "asset_type": "ST",
+   "ticker": "FE",
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 11,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "Florida Retirement System [DB]",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 12,
+   "page": 2,
+   "owner": "self",
+   "asset": "Florida Retirement System [DB]",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 13,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Ford Expedition",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Personal Automobile",
+   "comments": null
+  },
+  {
+   "index": 14,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Mercedes Benz Automobile",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Personal Automobile",
+   "comments": null
+  },
+  {
+   "index": 15,
+   "page": 2,
+   "owner": "self",
+   "asset": "Miami Firefighters and Police Pension",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 16,
+   "page": 2,
+   "owner": "self",
+   "asset": "Miami Firefighters Credit Union",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 17,
+   "page": 2,
+   "owner": "self",
+   "asset": "Miami Firefighters Relief and Pension Fund",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 18,
+   "page": 2,
+   "owner": "self",
+   "asset": "Mission Square Retirement Plan Fidelity Freedom Index 2015 Inv. [MF]",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 2,
+   "owner": "self",
+   "asset": "Mission Square Retirement Plan> Mission Square Plus Rio [MF]",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "South Florida Educational Credit Union",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 21,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Stamas Boat",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Personal Boat",
+   "comments": null
+  },
+  {
+   "index": 22,
+   "page": 3,
+   "owner": "self",
+   "asset": "Vanguard IRA Vanguard Federal Market Fund(VMFXX) [MF]",
+   "asset_type": "MF",
+   "ticker": "VMFXX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Source": "Miami Fire and Police Retirement",
+     "Type": "Pension",
+     "Amount": "$142,410.00"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Source": "Florida Retirement System",
+     "Type": "Spouse Pension",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Source": "Florida Retirement System",
+     "Type": "Pension",
+     "Amount": "$76,924.00"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "American Express",
+     "Date Incurred": "6/2020",
+     "Type": "Credit Card",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Chase",
+     "Date Incurred": "6/2020",
+     "Type": "Credit Card",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Bank of America",
+     "Date Incurred": "1/2022",
+     "Type": "Credit Card",
+     "Amount of Liability": "$10,000 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 3,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Bank of America",
+     "Date Incurred": "6/2020",
+     "Type": "Home Equity Line",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Date": "January 1975",
+     "Parties To": "City of Miami",
+     "Terms of Agreement": "Pension"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Date": "January 1975",
+     "Parties To": "City of Miami",
+     "Terms of Agreement": "Health Benefits"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Date": "November 2004",
+     "Parties To": "State of Florida",
+     "Terms of Agreement": "Pension"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 23,
+  "transactions": 0,
+  "earned_income": 3,
+  "liabilities": 4,
+  "positions": 0,
+  "agreements": 3,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

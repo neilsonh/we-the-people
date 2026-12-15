@@ -1,0 +1,37 @@
+{
+ "doc_id": "20030925",
+ "kind": "ptr",
+ "reason": "'FIG (NYSE)' not a ticker",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20030925",
+  "filer_name": "Hon. Marjorie Taylor Greene",
+  "state_district": "GA14",
+  "filing_date": "2025-08-15",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "FIG (NYSE)",
+   "asset_type": "OT",
+   "ticker": null,
+   "transaction_type": "purchase",
+   "trade_date": "2025-08-06",
+   "notification_date": "2025-08-07",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "New",
+   "subholding_of": null,
+   "description": "NYSE Listed Stock purchased post IPO",
+   "comments": null,
+   "location": "US"
+  }
+ ]
+}

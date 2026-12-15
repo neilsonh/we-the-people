@@ -1,0 +1,559 @@
+{
+ "doc_id": "10053822",
+ "kind": "annual",
+ "reason": "filer typed 'Location:' into an asset name",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10053822",
+  "filer_name": "Hon. Adrian Smith",
+  "state_district": "NE03",
+  "filing_date": "2023-05-15",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 22,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Bank of America Checking Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "CarterBaldwin",
+   "asset_type": "PS",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": null,
+   "location": null,
+   "description": "Partner stock distribution",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "First National Bank of Omaha (Gering, NE) (Checking)",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 0,
+   "income_max": 0,
+   "subholding_of": null,
+   "location": null,
+   "description": "Same account; new bank name; previously Western States Bank; 3 separate accounts",
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "self",
+   "asset": "Meridian Trust Credit Union (Savings and Checking)",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": "Same account; new name of credit union",
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "Miller Lake Corporation Location: Laramie, WY",
+   "asset_type": "PS",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "an undivided interest in land and improvements",
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "self",
+   "asset": "My Other Garage (storage business)",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Gering/Scotts Bluff, NE, US",
+   "description": "Owner of storage units. Income in the form of rent.",
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "owner": "self",
+   "asset": "Nebraska Teacher Retirement",
+   "asset_type": "PE",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 2,
+   "owner": "self",
+   "asset": "NEST 529- Income Fund of America CL A",
+   "asset_type": "5P",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Mutual Fund/ Investment"
+   ],
+   "income_min": 0,
+   "income_max": 0,
+   "subholding_of": null,
+   "location": "NE",
+   "description": "Children college savings",
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "self",
+   "asset": "Platte Valley Bank Savings Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 9,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "Prin LifeTime Hybrid 2040 CiT",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "spouse 401k plan",
+   "comments": null
+  },
+  {
+   "index": 10,
+   "page": 2,
+   "owner": "self",
+   "asset": "Real Estate Rental",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Elkton, VA, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 11,
+   "page": 2,
+   "owner": "self",
+   "asset": "Real Estate Rental",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": null,
+   "location": "Cheverly, MD, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 12,
+   "page": 2,
+   "owner": "self",
+   "asset": "Real Estate Rental",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Gering, NE, US",
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 13,
+   "page": 2,
+   "owner": "self",
+   "asset": "Real Estate Rentals",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "Stanley, VA, US",
+   "description": "50 percent ownership in real estate rental property",
+   "comments": null
+  },
+  {
+   "index": 14,
+   "page": 2,
+   "owner": "self",
+   "asset": "Riverstone Bank Checking Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Checking account for rental property",
+   "comments": null
+  },
+  {
+   "index": 15,
+   "page": 2,
+   "owner": "self",
+   "asset": "State Farm Roth IRA - BlackRock International Index",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 16,
+   "page": 2,
+   "owner": "self",
+   "asset": "State Farm Roth IRA - BlackRock S&P 500 Index",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 17,
+   "page": 2,
+   "owner": "self",
+   "asset": "State Farm Roth IRA - BlackRock Small Cap Index",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 18,
+   "page": 2,
+   "owner": "self",
+   "asset": "State Farm Roth IRA - BlackRock Total Return",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 3,
+   "owner": "self",
+   "asset": "State Farm TSA - Bloomington IL",
+   "asset_type": "FN",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 3,
+   "owner": "self",
+   "asset": "State Farm Universal Life Insurance",
+   "asset_type": "WU",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 21,
+   "page": 3,
+   "owner": "self",
+   "asset": "Vacant lots",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": "Stanley, VA, US",
+   "description": "50 percent ownership in 2 vacant lots adjacent to rental property",
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Asset": "CarterBaldwin [PS]",
+     "Owner": "SP",
+     "Date": "06/18/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000",
+     "description": "Partner stock"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Asset": "CarterBaldwin [PS]",
+     "Owner": "SP",
+     "Date": "01/19/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000",
+     "description": "Partner stock"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Asset": "Real Estate Rental, 50% Interest [OL]",
+     "Date": "09/19/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,000,001 - $5,000,000",
+     "location": "Stanley/ Page Co., VA, US",
+     "description": "real estate rentals"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Creditor": "First National Bank of Omaha",
+     "Date Incurred": "October 2019",
+     "Type": "real estate rental in Gering",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Creditor": "TD Bank",
+     "Date Incurred": "September 2020",
+     "Type": "real estate rental in Elkton",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Creditor": "TD Bank",
+     "Date Incurred": "July 2020",
+     "Type": "real estate rental in Cheverly",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 4,
+    "cells": {
+     "Creditor": "Riverstone Bank",
+     "Date Incurred": "September 2022",
+     "Type": "Loan",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 4,
+    "cells": {
+     "Creditor": "Riverstone Bank",
+     "Date Incurred": "September 2022",
+     "Type": "Loan",
+     "Amount of Liability": "$500,001 - $1,000,000",
+     "comments": "50 percent ownership in rental property at Stanley, VA"
+    }
+   }
+  ],
+  "positions": [
+   {
+    "index": 0,
+    "page": 4,
+    "cells": {
+     "Position": "Board Member",
+     "Name of Organization": "Leadership Institute's Congressional Advisory Board"
+    }
+   },
+   {
+    "index": 1,
+    "page": 4,
+    "cells": {
+     "Position": "Board Member",
+     "Name of Organization": "ThankUSA's Congressional Advisory Board"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 22,
+  "transactions": 3,
+  "earned_income": 0,
+  "liabilities": 5,
+  "positions": 2,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

@@ -1,0 +1,1266 @@
+{
+ "9116273": {
+  "partial": "lists the funds inside retirement accounts already on the 2025 report"
+ },
+ "9115694": {
+  "partial": "lists the stocks inside the Benjamin F. Edwards account already on the 2024 report"
+ },
+ "9116276": {
+  "partial": "a business asset for 2021-2023, not 2024"
+ },
+ "8221318": {
+  "partial": "changes income only"
+ },
+ "9116172": {
+  "partial": "adds a trip only"
+ },
+ "9116297": {
+  "partial": "adds a pension of undetermined value"
+ },
+ "9115578": {
+  "partial": "a Duke 401(k) fund already on the 2024 report"
+ },
+ "9116379": {
+  "partial": "adds trades only"
+ },
+ "9116279": {
+  "partial": "adds a pension of undetermined value"
+ },
+ "9115558": {
+  "partial": "adds two pensions of undetermined value"
+ },
+ "9115568": {
+  "partial": "adds pension income only"
+ },
+ "9115595": {
+  "review": "form pages 3-5 are too faint to tell which value columns are marked"
+ },
+ "9116277": {
+  "base": "10071583",
+  "assets": [
+   ["SP", "Nuveen Lifecycle Index 2045 Fund R6 Class (TLXIX)", "E", "OptimaED 401K"]
+  ]
+ },
+ "9115722": {
+  "base": "10072145",
+  "drop": ["EMPLOYEES RETIREMENT SYSTEM OF TEXAS"],
+  "assets": [
+   ["", "Employees Retirement System of Texas", "D"]
+  ]
+ },
+ "9116278": {
+  "base": "10066079",
+  "drop": ["spouse: iShares Semiconductor ETF"],
+  "assets": [
+   ["SP", "iShares Russell Mid-Cap Growth ETF (IWP)", "C", "StoryOne Managed Investments (SP)"],
+   ["SP", "iShares S&P Small-Cap 600 Growth ETF (IJT)", "C", "StoryOne Managed Investments (SP)"],
+   ["SP", "SPDR Dow Jones Industrial Average ETF (DIA)", "C", "StoryOne Managed Investments (SP)"],
+   ["SP", "Vanguard S&P 500 ETF (VOO)", "C", "StoryOne Managed Investments (SP)"]
+  ]
+ },
+ "9116175": {
+  "year": 2024,
+  "base": "10068086",
+  "drop": ["(MWTSX)"],
+  "assets": [
+   ["", "Dodge & Cox Income Fund Class X (DOXIX)", "H", "American University Defined Contribution"],
+   ["", "Citibank 5-Year Retirement CD", "C"],
+   ["JT", "Vanguard Small-Cap ETF (VB)", "C", "Jamin & Sarah Raskin JTWROS I/M (2501)"],
+   ["SP", "Morgan Stanley Bank N.A.", "G", "Morgan Stanley Inherited Roth IRA"],
+   ["SP", "Morgan Stanley Bank N.A.", "E", "Morgan Stanley Traditional Inherited IRA"],
+   ["JT", "Vanguard Federal Money Market Fund (VMFXX)", "D", "Vanguard Brokerage"],
+   ["JT", "Vanguard Emerging Markets Stock Index Admiral (VEMAX)", "E", "Vanguard Brokerage"],
+   ["JT", "Vanguard Large Cap Index Admiral (VLCAX)", "C", "Vanguard Brokerage"],
+   ["JT", "Vanguard Developed Markets Index Admiral (VTMGX)", "G", "Vanguard Brokerage"],
+   ["JT", "Vanguard Total Stock Market Index Admiral (VTSAX)", "I", "Vanguard Brokerage"],
+   ["JT", "Equity Index", "G", "Transamerica Variable Annuity"],
+   ["JT", "Mid-Cap Index", "G", "Transamerica Variable Annuity"],
+   ["SP", "TIAA Cash Deposit Account", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares Core S&P 500 ETF (IVV)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares Russell Top 200 Growth (IWY)", "D", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares Russell Top 200 Value (IWX)", "D", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "Vanguard Mid-Cap ETF (VO)", "D", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "Vanguard Small-Cap ETF (VB)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "DFA Large Cap International Portfolio (DFALX)", "D", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares Core MSCI Emerging Markets (IEMG)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares MSCI EAFE Small-Cap ETF (SCZ)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "iShares J.P. Morgan USD Emerging Markets Bond (EMB)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "AB High Income Municipal-Z (ABTZX)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "Allspring Municipal Bond Fund R6 (WMBRX)", "D", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "Allspring Ultra-Municipal Bond R6 (WUSRX)", "C", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "GS Financial Sq Federal Fund #520 (Money Market)", "A", "86 Old Road LLC - TIAA Brokerage"],
+   ["SP", "Vanguard Short-Term Investment Grade Fund Admiral (VFSUX)", "M", "Vanguard Deferred Trustee/Director Fees"]
+  ]
+ },
+ "8221132": {
+  "assets": [
+   ["", "Empty Lots (5) 50% interest", "D"],
+   ["JT", "Northwestern Mutual Whole Life", "D"],
+   ["", "TIA Cref Money Market Acct (Cash)", "D"],
+   ["", "Prudential Whole Life", "C"],
+   ["", "AIG Retirement Acct USF (Def. Ben. acct)", "C"],
+   ["JT", "Bank of America Checking", "D"],
+   ["", "FL Legislature Defined Pension Acct (Non-State)", "U"],
+   ["", "Walt Disney Stock", "C"],
+   ["", "Nat'l Commerce Corp Stock", "C"],
+   ["", "Continental Stock", "C"],
+   ["DC", "National Commerce Corp Stock", "C"],
+   ["DC", "Oracle Corp Stock", "C"],
+   ["DC", "Ford Motor Co. Stock", "C"],
+   ["DC", "GE (General Electric) Stock", "C"],
+   ["DC", "Wells Fargo Savings", "C"],
+   ["DC", "FL Prepaid Acct - college tuition", "C"],
+   ["DC", "Regions Financial Corp Stock", "C"],
+   ["", "Congressional Fed Credit Union Checking", "B"],
+   ["", "2021 Volkswagen Passat", "D"]
+  ],
+  "debts": [
+   ["", "Prudential", "Loan on Life Insurance", "11/2014", "B"],
+   ["JT", "WellsFargo", "Personal residence", "7/30/2019", "E"],
+   ["", "Sallie Mae", "Son's student loan (see note)", "8/2014", "D"],
+   ["", "USDOE", "Son's student loan (see note)", "8/2017", "D"],
+   ["", "Congressional Credit Union", "Car loan", "9/27/22", "A"],
+   ["", "Bank of America", "Credit card", "12/31/22", "A"],
+   ["", "Congressional Credit Union", "Line of credit", "1/5/24", "A"]
+  ]
+ },
+ "9116162": {
+  "assets": [
+   ["", "Empty Lots (5) 50% interest", "D"],
+   ["JT", "Northwestern Mutual Whole Life", "D"],
+   ["", "Prudential Whole Life", "C"],
+   ["JT", "Bank of America checking", "D"],
+   ["", "Walt Disney Stock", "C"],
+   ["", "FL Def. Pension Acct (not self directed)", "U"],
+   ["", "Nat'l Commerce Corp Stock", "C"],
+   ["", "Continental Stock", "C"],
+   ["DC", "National Commerce Corp Stock", "C"],
+   ["DC", "Oracle Corp Stock", "C"],
+   ["DC", "Ford Motor Stock", "C"],
+   ["DC", "GE Stock (Vernova)", "C"],
+   ["DC", "Wells Fargo Savings", "C"],
+   ["DC", "FL Prepaid Tuition Acct", "C"],
+   ["DC", "Regions Financial Corp Stock", "C"],
+   ["DC", "Cash (US Bank Natl Assoc)", "C"],
+   ["", "2021 Volkswagen Passat", "C"],
+   ["", "Congressional Federal Checking account", "C"]
+  ],
+  "debts": [
+   ["", "Prudential", "Loan on Life Insurance", "11/2014", "B"],
+   ["JT", "Wells Fargo", "Personal Residence", "7/30/2019", "E"],
+   ["", "Sallie Mae", "Son's student loan (see note)", "8/2014", "D"],
+   ["", "US DOE", "Son's student loan (see note)", "8/2017", "D"],
+   ["", "Bank of America credit card", "Credit card", "12/31/22", "A"],
+   ["", "Congressional credit union", "Line of credit", "1/5/24", "B"]
+  ]
+ },
+ "8221133": {
+  "assets": [
+   ["", "Pittari Place", "E"],
+   ["", "Greenspoint Drive", "F"],
+   ["", "Teche Street", "F"],
+   ["", "Verrett Street", "G"],
+   ["", "Pauline Street", "F"],
+   ["", "Seguin Street", "F"],
+   ["", "Apple", "D"],
+   ["", "GE", "C"],
+   ["", "INTC", "B"],
+   ["", "WAG", "C"]
+  ],
+  "debts": [
+   ["", "First Bank & Trust", "Mortgage", "05/2000", "E"],
+   ["", "Liberty Bank", "Combined Mortgage", "06/2017", "E"],
+   ["", "Wells Fargo Home Project", "Home Improvement Loan", "03/2019", "C"]
+  ]
+ },
+ "9116155": {
+  "assets": [
+   ["", "Pittari Place", "E"],
+   ["", "Greenspoint Drive", "F"],
+   ["", "Teche Street", "F"],
+   ["", "Verrett Street", "G"],
+   ["", "Seguin Street", "F"],
+   ["", "APPLE", "D"],
+   ["", "GE", "C"],
+   ["", "INTC", "A"],
+   ["", "WAG", "C"]
+  ],
+  "debts": [
+   ["", "First Bank & Trust", "Mortgage", "5/2000", "E"],
+   ["", "Liberty Bank", "Combined Mortgage", "6/2017", "E"],
+   ["", "Wells Fargo Home Project", "Home Improvement Loan", "3/2019", "B"]
+  ]
+ },
+ "9115587": {
+  "assets": [
+   ["", "Congressional FCU", "C"],
+   ["", "Generations FCU", "C"],
+   ["", "TX State Legislative Pension", "U"]
+  ],
+  "debts": [
+   ["", "U.S. Department of Education", "Law School Loans", "6/00", "B"],
+   ["", "Congressional FCU", "Personal Residence Mort.", "3/13", "D"],
+   ["", "Congressional FCU", "Credit", "9/20", "B"]
+  ]
+ },
+ "9116275": {
+  "assets": [
+   ["", "Congressional FCU", "C"],
+   ["", "Generations FCU", "C"],
+   ["", "TX Legislative Pension", "U"]
+  ],
+  "debts": [
+   ["", "US Dept. of Education", "Law School Loans", "6/00", "A"],
+   ["", "Congressional FCU", "Personal Residence Mort.", "3/13", "D"]
+  ]
+ },
+ "9115612": {
+  "assets": [
+   ["SP", "Maryland Retirement & Pension System", "A"],
+   ["SP", "McCormick Law Firm LLC", "E"],
+   ["SP", "CMC Strategies, LLC", "C"],
+   ["", "Truist Bank", "C"],
+   ["SP", "State Farm Universal Life", "D"]
+  ],
+  "debts": [
+   ["", "Department of Education", "Student Loans", "August 1997", "D"],
+   ["SP", "Navient", "Student Loan", "November 2004", "C"],
+   ["", "Navy Federal Credit Union", "Credit Card", "December 2023", "A"]
+  ]
+ },
+ "8221125": {
+  "assets": [
+   ["", "LPL Financial", ""]
+  ],
+  "debts": [
+   ["", "Wells Fargo", "MTG Primary Residence", "8/20/12", "D"]
+  ]
+ },
+ "9116156": {
+  "assets": [
+   ["", "LPL Financial", "F"]
+  ],
+  "debts": [
+   ["", "Wells Fargo", "Mtg Primary Residence", "8/20/12", "D"]
+  ]
+ },
+ "8221134": {
+  "assets": [
+   ["SP", "Fundamental Investors (SEP) (ANCFX)", "E", "American Funds IRA"],
+   ["SP", "Fundamental Investors [Roth] (ANCFX)", "F", "American Funds IRA"],
+   ["SP", "Fundamental Investors [IRA] (ANCFX)", "F", "American Funds IRA"],
+   ["", "Franklin Convertible Sec (FISCX)", "F", "Osaic Wealth IRA [NFS] (fmr Securities America)"],
+   ["", "Franklin Growth Opps (FGRAX)", "F", "Osaic Wealth IRA [NFS] (fmr Securities America)"],
+   ["", "Franklin US Gov't Sec (FKFSX)", "F", "Osaic Wealth IRA [NFS] (fmr Securities America)"],
+   ["", "Inter. Bond of Amer. (AIBAX)", "G", "Osaic Wealth IRA [NFS] (fmr Securities America)"],
+   ["", "Bank Deposit Sweep (QACCQ)", "C", "Osaic Wealth IRA [NFS] (fmr Securities America)"],
+   ["JT", "Franklin Biotech Discovery (FBDIX)", "E", "Franklin Templeton"],
+   ["JT", "Franklin Equity Income (FISEX)", "F", "Franklin Templeton"],
+   ["JT", "Franklin Growth Fund (FKGRX)", "F", "Franklin Templeton"],
+   ["JT", "Franklin Growth Opps (FGRAX)", "F", "Franklin Templeton"],
+   ["JT", "Franklin MN Tax Free Income (FMINX)", "G", "Franklin Templeton"],
+   ["JT", "Franklin Rising Dividends (FRDPX)", "G", "Franklin Templeton"],
+   ["JT", "Franklin Small Cap Growth (FSGRX)", "E", "Franklin Templeton"],
+   ["JT", "Franklin US Gov't Money Fund (FMFXX)", "F", "Franklin Templeton"],
+   ["JT", "AMCAP (AMCPX)", "F", "American Funds"],
+   ["JT", "American Balanced (ABALX)", "G", "American Funds"],
+   ["JT", "Bond Fund of America (ABNDX)", "F", "American Funds"],
+   ["JT", "Corporate Bond Fund (BFCAX)", "F", "American Funds"],
+   ["JT", "New Economy Fund (ANEFX)", "E", "American Funds"],
+   ["JT", "New Perspective Fund (ANWPX)", "G", "American Funds"],
+   ["JT", "Growth Fund of America (AGTHX)", "G", "American Funds"],
+   ["JT", "US Gov't Money Market (AFAXX)", "G", "American Funds"],
+   ["JT", "Washington Mut. Investors (AWSHX)", "G", "American Funds"],
+   ["", "Vanguard US Growth (VWUAX)", "D", "Smith & Nephew, Inc. [Exec Plus]"],
+   ["", "Hartford Mid Cap (HMVUX)", "D", "Smith & Nephew, Inc. [Exec Plus]"],
+   ["", "Vanguard Ext. Mkt (VIEIX)", "D", "Smith & Nephew, Inc. [Exec Plus]"],
+   ["", "Vang Target Ret 2035 (VTTHX)", "D", "Smith & Nephew, Inc. [Exec Plus]"],
+   ["", "AMG GW&K Sm/Mid Cap (GWGZX)", "D", "Abbott Laboratories (fmr St. Jude) Deferred Comp"],
+   ["", "Europacific Growth (RERGX)", "C", "Abbott Laboratories (fmr St. Jude) Deferred Comp"],
+   ["", "GMO Global Asset Alloc (GMWRX)", "C", "Abbott Laboratories (fmr St. Jude) Deferred Comp"],
+   ["", "Growth Fund of America (RGAGX)", "C", "Abbott Laboratories (fmr St. Jude) Deferred Comp"],
+   ["", "Washington Mut. Investors (RWMGX)", "C", "Abbott Laboratories (fmr St. Jude) Deferred Comp"],
+   ["JT", "American Express Savings", "G", "Bank Accounts"],
+   ["JT", "Personal Real Estate LLC[1]", "H", "LLC Ownership"],
+   ["JT", "Playa de Carmen Condo", "G", "Real Estate"]
+  ],
+  "debts": [
+   ["", "Mr. Cooper Mortgage", "Mortgage co-signer for non-dependent child personal residence", "3/21", "E"]
+  ]
+ },
+ "9116157": {
+  "assets": [
+   ["SP", "T Rowe Price Rtmt 2030 (TRRCX)", "E", "Human Rights Campaign"],
+   ["SP", "Teacher's Retirement Assn a Pension Trust Fund of the State of Minnesota Defined Benefit Plan", "E", "Teacher's Retirement Association"],
+   ["SP", "Fundamental Investors [SEP] (ANCFX)", "A", "American Funds IRA"],
+   ["SP", "US Gov Money Market [SEP] (AFAXX)", "E", "American Funds IRA"],
+   ["SP", "Fundamental Investors [Roth] (ANCFX)", "A", "American Funds IRA"],
+   ["SP", "US Gov Money Market (Roth) (AFAXX)", "F", "American Funds IRA"],
+   ["SP", "Fundamental Investors [IRA] (ANCFX)", "A", "American Funds IRA"],
+   ["SP", "US Gov Money Market [IRA] (AFAXX)", "G", "American Funds IRA"],
+   ["", "Franklin Convertible Sec (FISCX)", "A", "Osaic Wealth [NFS] IRA"],
+   ["", "Franklin Growth Opps (FGRAX)", "A", "Osaic Wealth [NFS] IRA"],
+   ["", "Franklin US Govt Sec (FKFSX)", "A", "Osaic Wealth [NFS] IRA"],
+   ["", "Amer Inter Bond Fund of Amer (AIBAX)", "G", "Osaic Wealth [NFS] IRA"],
+   ["", "Fidelity Treasury Money Market (FDUXX)", "H", "Osaic Wealth [NFS] IRA"],
+   ["", "Osaic Bank Deposit Sweep (QACCQ)", "B", "Osaic Wealth [NFS] IRA"],
+   ["JT", "Franklin Biotech Discovery (FBDIX)", "F", "Franklin Templeton"],
+   ["JT", "Franklin Equity Income (FISEX)", "G", "Franklin Templeton"],
+   ["JT", "Franklin Growth Fd (FKGRX)", "A", "Franklin Templeton"],
+   ["JT", "Franklin Growth Opps (FGRAX)", "A", "Franklin Templeton"],
+   ["JT", "Franklin MN Tax Free Income (FMINX)", "G", "Franklin Templeton"],
+   ["JT", "Franklin Rising Dividends (FRDPX)", "G", "Franklin Templeton"],
+   ["JT", "Franklin Small Cap Growth (FSGRX)", "E", "Franklin Templeton"],
+   ["JT", "Franklin US Gov't Money Fund (FMFXX)", "G", "Franklin Templeton"],
+   ["JT", "AMCAP (AMCPX)", "G", "American Funds"],
+   ["JT", "American Balanced (ABALX)", "G", "American Funds"],
+   ["JT", "Bond Fund of America (ABNDX)", "F", "American Funds"],
+   ["JT", "Corporate Bond Fund (BFCAX)", "F", "American Funds"],
+   ["JT", "Growth Fund of America (AGTHX)", "G", "American Funds"],
+   ["JT", "New Economy Fund (ANEFX)", "G", "American Funds"],
+   ["JT", "New Perspective Fund (ANWPX)", "G", "American Funds"],
+   ["JT", "US Gov't Money Market (AFAXX)", "F", "American Funds"],
+   ["JT", "Washington Mutual Investors (AWSHX)", "G", "American Funds"],
+   ["", "Vanguard US Growth (VWUAX)", "A", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "Vanguard Institutional Index (VIIIX)", "D", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "Hartford Mid Cap (HMVUX)", "A", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "PGIM Jennison Small Co (PSCZX)", "D", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "Vanguard Extended Market (VIEIX)", "D", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "Vanguard Target Retirement 2035 (VTTHX)", "D", "Smith & Nephew, Inc [Exec Plus]"],
+   ["", "AMG GW&K Sm/Md Cap (GWGZX)", "D", "Abbott Laboratories (fmr St Jude) Deferred Comp"],
+   ["", "Europacific Growth (RERGX)", "C", "Abbott Laboratories (fmr St Jude) Deferred Comp"],
+   ["", "GMO Global Asset Alloc (GMWRX)", "C", "Abbott Laboratories (fmr St Jude) Deferred Comp"],
+   ["", "Growth Fund of America (RGAGX)", "C", "Abbott Laboratories (fmr St Jude) Deferred Comp"],
+   ["", "Washington Mut. Investors (RWMGX)", "C", "Abbott Laboratories (fmr St Jude) Deferred Comp"],
+   ["JT", "American Express Savings", "G", "Bank Accounts"],
+   ["JT", "Playa de Carmen Condo", "A", "Real Estate"]
+  ]
+ },
+ "9116220": {
+  "assets": [
+   ["SP", "AIG ST", "B"],
+   ["SP", "AIG VALIC", "B"],
+   ["SP", "AIG VALIC", "F"],
+   ["JT", "My Stock Fund", "C"],
+   ["JT", "My Stock Fund", "C"],
+   ["JT", "Mr Bond", "C"],
+   ["JT", "Southside Credit Union", "B"],
+   ["JT", "VALIC", "F"],
+   ["JT", "VALIC", "B"],
+   ["JT", "VALIC", "B"]
+  ]
+ },
+ "8220216": {
+  "assets": [
+   ["", "Curio Technologies", "E"],
+   ["", "MariMed Inc.", "E"],
+   ["", "Abby Diehl's Produce (Annapolis, MD)", "F"],
+   ["", "Sunny C's LLC, Health & Wellness (Annapolis, MD)", "C"]
+  ]
+ },
+ "8221126": {
+  "assets": [
+   ["JT", "CITI BANK IRA", "C"]
+  ],
+  "debts": [
+   ["", "1st NATIONAL BANK VICTORIA", "Mtg PRIMARY RES.", "", "D"],
+   ["SP", "AMERICAN EXPRESS", "CREDIT CARD", "", "A"]
+  ]
+ },
+ "9116158": {
+  "assets": [
+   ["JT", "CITIBANK IRA", "D"]
+  ],
+  "debts": [
+   ["", "1st National Bank Victoria", "Mortgage Primary Res", "", "D"]
+  ]
+ },
+ "8221130": {
+  "assets": [
+   ["JT", "Benjamin F. Edwards & Co.", "I"],
+   ["JT", "First Horizon Bank", "G"],
+   ["JT", "First Bank", "H"],
+   ["JT", "Millenium Bank", "F"],
+   ["JT", "Pinnacle Bank", "H"],
+   ["JT", "Regions Bank", "F"],
+   ["JT", "Rockpoint Bank", "G"],
+   ["JT", "Smartbank", "G"],
+   ["JT", "Congressional Federal", "C"],
+   ["SP", "Millenium Bank", "G"],
+   ["SP", "Regions Bank", "G"],
+   ["SP", "Rockpoint Bank", "G"],
+   ["SP", "Cadence Bank", "G"],
+   ["SP", "Truist Bank", "G"],
+   ["SP", "Citizens Tri-County Bank", "G"],
+   ["SP", "South East Bank", "F"]
+  ]
+ },
+ "9116159": {
+  "assets": [
+   ["JT", "Benjamin F Edwards & Co", "I"],
+   ["JT", "First Horizon Bank", "G"],
+   ["JT", "First Bank", "H"],
+   ["SP", "Millenium Bank", "G"],
+   ["JT", "Pinnacle Bank", "H"],
+   ["JT", "Regions Bank", "F"],
+   ["SP", "Regions Bank", "G"],
+   ["JT", "Rockpoint Bank", "F"],
+   ["SP", "Rockpoint Bank", "G"],
+   ["JT", "Smartbank", "G"],
+   ["SP", "Cadence Bank", "G"],
+   ["SP", "Truist Bank", "G"],
+   ["SP", "Citizens Tr-County Bank", "G"],
+   ["SP", "South East Bank", "G"],
+   ["JT", "Congressional Federal", "C"]
+  ]
+ },
+ "9116230": {
+  "assets": [
+   ["", "EVERBANK", "F"],
+   ["", "ROYAL BANK OF CANADA", "F"],
+   ["", "EDWARD JONES (1)", "H"],
+   ["", "MERRILL LYNCH (1)", "H"],
+   ["", "IBC", "I"],
+   ["", "BANORTE", "D"],
+   ["", "FROST BANK", "C"],
+   ["", "LONESTAR NATIONAL", "H"],
+   ["", "TD BANK", "F"],
+   ["", "650 HSBC SHARES", "D"],
+   ["", "JP MORGAN (2)", "G"],
+   ["", "CHARLES SCHWAB (3)", "G"],
+   ["", "CAIXA BANK", "F"],
+   ["", "CONGRESSIONAL FCU", "H"],
+   ["SP", "Everbank (personal cash savings)", "E"],
+   ["", "V. GONZALEZ LAW", "E"],
+   ["", "COIN COLLECTION", "G"],
+   ["", "RENTAL PROPERTY (4)", "J"],
+   ["SP", "RENTAL PROPERTY (5)", "G"],
+   ["JT", "OLGA + VICENTE GONZALEZ TRUST (6)", "G"],
+   ["", "FREEDOM BANK", "H"]
+  ],
+  "debts": [
+   ["", "MASTERCARD", "REVOLVING CREDIT", "12/25", "B"]
+  ]
+ },
+ "8221135": {
+  "assets": [
+   ["JT", "Aunt Maude's Store, Flagstaff, AZ", "G"],
+   ["JT", "Rain Valley Road, Flagstaff, AZ", "I"]
+  ],
+  "debts": [
+   ["JT", "New Residence Mortgage", "", "", "E"]
+  ]
+ },
+ "9116160": {
+  "assets": [
+   ["JT", "Aunt Maude's Store Flagstaff AZ", "G"],
+   ["JT", "Raine Valley Rd Flagstaff AZ", "I"],
+   ["JT", "222 E Cedar Ave Flagstaff AZ", "I"]
+  ],
+  "debts": [
+   ["JT", "New Residence Mortgage", "Mortgage", "", "E"]
+  ]
+ },
+ "8221136": {
+  "assets": [
+   ["", "401K Retirement Fidelity Freedom Index 2030", "G"],
+   ["JT", "Checking", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Savings", "E", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Deferred Compensation Trace Die Cast Metlife Lexington, KY", "E", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Mutual Fund AMCAP A AMCPX", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Invesco DSVC MidCap A Mutual Fund OEGAX", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Mutual Fund AllianceBernstein Natl AFB Municipal Income Fund", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Mutual Fund Fed Hrm Kaufman SmCp A FKASK", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["SP", "Whole Life New England Financial 700 Quaker Ln Warwick, RI", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["DC", "Whole Life American Life", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Lowell Guthrie Irrevocable Trust BGKY, w/ 3 Brothers 100% Trace Die Cast Stock Value reflects my 25% share", "J", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "BRETT GUTHRIE GIFT TRUST 100% INVESTED in TRACE DIE CAST STOCK", "I", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "EQUITY in TRACE DIE CAST; 140 N. GRAHAM AVE BG KY", "H", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "KY Employment RETIREMENT SYSTEM KERS", "U", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Carolyn Guthrie Irrevocable Trust share w/ 3 brothers", "G", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "2015 Guthrie Family Irrevocable Trust", "G", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Stifel Cash Account WG Investment Group 1131 Fairview Ave Bgky", "D", "US Bank Account 500 State St Bowling Green Kentucky"]
+  ],
+  "debts": [
+   ["JT", "US Bank 4810 Fredica St, Owensboro KY", "Co-sign on Daughter's Primary Residence", "6/16", "D"]
+  ]
+ },
+ "9116161": {
+  "assets": [
+   ["", "401K Retirement Fidelity Freedom Index 2030", "H"],
+   ["JT", "Checking", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Savings", "E", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Deferred Compensation Trace Die Cast MetLife Lexington, KY", "E", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Mutual Fund AMCAP A AMCPX", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "INVESCO DSVC MIDCAP A Mutual Fund OEGAX", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Mutual FUND ALLIANCEBERNSTEIN NATL AFB MUNICIPAL INCOME FUND", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "MUTUAL FUND FED HRM KAUFMAN SMCP A FKASK", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["SP", "Whole Life New England Finacial 700 Quakerln Warick RI", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["DC", "Whole Life American Life", "C", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Lowell Guthrie Irrevocable Trust BGKY, w/ 3 Brothers 100% Trace Die Cast Stock Value reflects May 25% share", "J", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "BRETT GUTHRIE GIFT TRUST 100% INVESTED in TRACE DIE CAST STOCK", "I", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "EQUITY in TRACE DIE CAST; 140 N GRAHAM AVE BG KY", "H", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "KY Employment RETIREMENT SYSTEM KERS", "U", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Carolyn Guthrie Irrevocable Trust Share w/ 3 Brothers", "G", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "2015 Guthrie Family Irrevocable Trust", "G", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Stifel Cash Account w/ W&G Investment Group 1131 Fairview Ave Bgky", "B", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "ProShares S&P 500 Dividends Aristocrat Mutual Fund", "D", "US Bank Account 500 State St Bowling Green Kentucky"],
+   ["JT", "Agency Bond AG 2 iShare Agency Bond Fund", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Core MSCI EAFE IEFA", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Core MSCI Emerging Markets IEMG", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "MSCI USA Quality Factor QUAL", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Core US Aggregate Bond AGG", "B", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Broad US Investment Grade Corp Bond USIG", "B", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "High Yield Corp Bond HYG", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Core S&P Small Cap IJR", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "S&P Value IVE", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "S&P Growth IVW", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Dividend Growth DGRO", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "MSCI Japan EWJ", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Emerging Markets Except China (excepted) EMXC", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Schwab Intermediate Term US Treasury SCHR", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Schwab Short Term US Treasury SCHO", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "State Street Spider Long Term Treasury SPTL", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Vanguard Russell 2000 VTWO", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Vanguard Mortgage Backed Securities VMBS", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Vanguard mid Cap Growth VOT", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Vanguard mid Cap Value VOE", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "Vanguard S&P 500 VOO", "C", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "First Trust NASDAQ 100 Tech Sector Index Fund (QTEC)", "A", "iShares Mutual Fund consisting of the following Funds"],
+   ["SP", "Property 1240 County Road 74 Florence, AL inherited property w/ wifes sister", "D", "iShares Mutual Fund consisting of the following Funds"],
+   ["SP", "money MRKT Franklin Bank 389 Loves Lane Bowling Green Ky", "F", "iShares Mutual Fund consisting of the following Funds"],
+   ["JT", "money MRKT Franklin Bank see above For address", "F", "iShares Mutual Fund consisting of the following Funds"]
+  ],
+  "debts": [
+   ["JT", "US BANK 4810 FREDICA ST, OWENSBORO KY", "Co-sign on Daughter's Primary Residence", "6/16", "D"]
+  ]
+ },
+ "8221127": {
+  "assets": [
+   ["", "Legislative Pension-State of Wisconsin", "U"]
+  ],
+  "debts": [
+   ["", "Congressional Federal Credit Union, VA", "Mortgage on Personal Residence, Milwaukee, WI", "3/2019", "C"]
+  ]
+ },
+ "9116164": {
+  "assets": [
+   ["", "Legislative Pension- State of Wisconsin", "U"]
+  ],
+  "debts": [
+   ["", "Congressional Federal Credit Union, NS", "Mortgage on Personal Residence, Milwaukee, WI", "3/2019", "C"]
+  ]
+ },
+ "8221139": {
+  "assets": [
+   ["", "Citizens Bank", "C"],
+   ["", "Cong. Fed Credit Union", "C"],
+   ["", "NYS Employees Retirement System", "U"],
+   ["SP", "JP Morgan Chase", "D"],
+   ["SP", "NYC Employees Retirement System", "U"],
+   ["JT", "Bungalow rental", "C"]
+  ],
+  "debts": [
+   ["JT", "WELLS FARGO BAN", "Mortgage on Personal Residence", "12/13", "E"],
+   ["SP", "CHASE CREDIT CARD SERVICE", "", "12/10", "A"]
+  ]
+ },
+ "8221138": {
+  "assets": [
+   ["", "Citizens Bank", "C"],
+   ["", "Cong. Fed Credit Union", "C"],
+   ["", "NYS Employee Retirement System", "U"],
+   ["SP", "JP Morgan Chase", "D"],
+   ["SP", "NYC Employee Retirement System", "U"]
+  ],
+  "debts": [
+   ["JT", "WELLS FARGO BANK", "Mortgage on Personal Residence", "12/13", "E"],
+   ["SP", "CHASE CREDIT CARD SERVICE", "", "12/10", "A"]
+  ]
+ },
+ "9116165": {
+  "assets": [
+   ["", "CITIZENS BANK", "C"],
+   ["", "Cong. Fed Credit Union", "C"],
+   ["", "NYS Employee Retirement System", "U"],
+   ["SP", "JP Morgan Chase", "C"],
+   ["SP", "NYS Employee Retirement System", "U"]
+  ],
+  "debts": [
+   ["JT", "WELLS FARGO BANK", "Mortgage on Personal Residence", "12/13", "E"],
+   ["SP", "Chase Credit Card Service", "", "12/10", "A"]
+  ]
+ },
+ "9116274": {
+  "assets": [
+   ["", "Post Hill Press Book Royalties", "U"],
+   ["", "Chase Bank Account", "A"],
+   ["", "HNO Green Fuels", "A"],
+   ["", "Mountain American Credit Union", "A"],
+   ["", "National Football League Pension", "U"]
+  ],
+  "debts": [
+   ["", "Ed Financial Services", "Student loan for daughter, Syracuse University", "Fall 2001", "D"]
+  ]
+ },
+ "8221140": {
+  "assets": [
+   ["", "Cook County Pension (Not Self-Directed)", "D"]
+  ],
+  "debts": [
+   ["JT", "Congressional Federal Credit Union", "Mortgage on Residence", "09/2023", "E"]
+  ]
+ },
+ "9116166": {
+  "assets": [
+   ["", "Cook County Pension (Not Self-Directed)", "D"]
+  ],
+  "debts": [
+   ["JT", "Congressional FCU", "Mortgage on Residence", "09/2023", "E"],
+   ["SP", "American Express", "Credit Card", "12/2016", "B"],
+   ["SP", "Bank of America", "Credit Card", "12/2017", "B"],
+   ["JT", "Congressional FCU", "Reserve Line of Credit", "12/2016", "B"]
+  ]
+ },
+ "9115661": {
+  "debts": [
+   ["", "Hughes Federal Credit", "Auto loan", "", "A"]
+  ]
+ },
+ "8221131": {
+  "assets": [
+   ["", "1304 Quintard Ave, Anniston, AL", "G", "Venture Properties, LLC 41% owner"],
+   ["", "1310 Quintard Ave, Anniston, AL", "E", "Venture Properties, LLC 41% owner"],
+   ["", "123 E 13th St, Anniston, AL", "D", "Venture Properties, LLC 41% owner"],
+   ["SP", "Retirement System Acct", "U", "Venture Properties, LLC 41% owner"],
+   ["SP", "Noble Bank Stock", "F", "Venture Properties, LLC 41% owner"],
+   ["SP", "So. Company Stock", "D", "Venture Properties, LLC 41% owner"],
+   ["", "Capital Dev. LLC 20% Owner", "G", "Venture Properties, LLC 41% owner"],
+   ["", "1126 Snow St, Oxford AL", "E", "Initial Investment LLC 50% Owner"],
+   ["", "12 McCullars St, Oxford, AL", "D", "Initial Investment LLC 50% Owner"],
+   ["", "Alabama Prepaid Tuition", "A", "Initial Investment LLC 50% Owner"],
+   ["", "ALFA Life Ins (whole)", "D", "Initial Investment LLC 50% Owner"],
+   ["SP", "ALFA Life Ins. (whole)", "D", "Initial Investment LLC 50% Owner"]
+  ],
+  "debts": [
+   ["JT", "Shellpoint Mtg. Co.", "Mtg on the Primary Residence", "Dec. 2011", "F"],
+   ["JT", "Congressional Fed. CU", "Mtg on D.C. 2nd Residence", "Jan 2016", "D"],
+   ["", "Fifth Third Bank", "Auto Loan", "Sept 2021", "A"]
+  ]
+ },
+ "9115593": {
+  "assets": [
+   ["", "Citizens Bancshares", "I"],
+   ["", "Congressional Federal Credit Union", "C"],
+   ["", "Citizens National Bank", "C"],
+   ["", "Edward Jones brokerage, Harold D Rogers Rev Liv Trust", "$519,749"],
+   ["", "Edward Jones IRA", "$92,044"]
+  ],
+  "debts": [
+   ["", "Citizens National Bank, Somerset, KY", "Mortgage for Somerset, KY home", "4/15", "D"],
+   ["SP", "Citizens National Bank", "Personal Loan", "5/18", "C"],
+   ["", "Central Bank + Trust Credit card", "Credit Card", "12/24", "B"],
+   ["", "Citizens National Bank Credit card", "Credit card", "12/24", "A"]
+  ]
+ },
+ "9116167": {
+  "assets": [
+   ["", "1304 Quintard Ave, Anniston, AL", "G", "Venture Properties, LLC 41% Owner"],
+   ["", "1310 Quintard Ave, Anniston, AL", "E", "Venture Properties, LLC 41% Owner"],
+   ["", "123 E 13th St, Anniston, AL", "D", "Venture Properties, LLC 41% Owner"],
+   ["SP", "Retirement System Ala", "U", "Venture Properties, LLC 41% Owner"],
+   ["SP", "Noble Bank Stock", "F", "Venture Properties, LLC 41% Owner"],
+   ["SP", "So. Company stock", "D", "Venture Properties, LLC 41% Owner"],
+   ["", "Capital Dev LLC 20% owner", "E", "Venture Properties, LLC 41% Owner"],
+   ["", "Initial Investment, LLC 50% owner", "A", "Venture Properties, LLC 41% Owner"],
+   ["", "1126 Snow St Oxford AL", "A", "Venture Properties, LLC 41% Owner"],
+   ["", "12 McCullars St, Oxford, AL", "A", "Venture Properties, LLC 41% Owner"],
+   ["", "ALFA Life Ins. (whole)", "D", "Venture Properties, LLC 41% Owner"],
+   ["SP", "ALFA Life Ins. (whole)", "D", "Venture Properties, LLC 41% Owner"]
+  ],
+  "debts": [
+   ["JT", "Shellpoint Mtg. Co", "Mtg. on the Primary Residence", "Dec 2021", "F"],
+   ["JT", "Congressional Fed. CU.", "Mtg on D.C. 2nd Residence (sold in March 2025)", "Jan 2016", "D"],
+   ["", "Fifth Third Bank", "Auto Loan", "Sept. 2024", "A"]
+  ]
+ },
+ "9116232": {
+  "assets": [
+   ["", "Citizens Bancshares", "G"],
+   ["", "Congressional Federal Credit Union", "C"],
+   ["", "Citizens National Bank", "D"],
+   ["", "Edward Jones brokerage, Harold D Rogers Rev Liv Trust", "$497,034"],
+   ["", "Edward Jones IRA", "$32,315"]
+  ],
+  "debts": [
+   ["", "Citizens National Bank, Somerset, KY", "Mortgage for Somerset,KY home", "4/15", "D"],
+   ["SP", "Chase Credit Card (Southwest Airlines)", "Credit Card", "12/25", "A"],
+   ["", "Central Bank + Trust, Lexington, KY", "Credit Card", "12/25", "B"]
+  ]
+ },
+ "8221149": {
+  "assets": [
+   ["SP", "Merck + Co, INC", "C"],
+   ["SP", "Chevron Corp", "C"],
+   ["SP", "AT+T", "C"],
+   ["SP", "Exxon Mobile Corp", "C"],
+   ["SP", "IBM", "C"],
+   ["SP", "Warner Bros-discovery", "B"],
+   ["SP", "Organon + Co", "B"],
+   ["SP", "Kyndryl Holdings Inc", "B"],
+   ["", "Science Applications Intl Corp", "B"],
+   ["", "Leidos Holdings Inc", "C"],
+   ["", "Vanguard Balanced Index Fund", "E"],
+   ["SP", "Vanguard Strategic Equity Fund", "H"],
+   ["SP", "Vanguard Dividend Growth Fund", "D"],
+   ["SP", "Vanguard Large Cap Index Fund", "F"],
+   ["", "metals", "F"],
+   ["SP", "FDIC Insured Deposit Account", "D"],
+   ["JT", "USAA Bank Accounts", "F"],
+   ["", "Texas County District Retirement System", "D"],
+   ["", "Defense Finance and Accounting System", "E"]
+  ]
+ },
+ "9116401": {
+  "assets": [
+   ["SP", "Merck & Co Inc", "C"],
+   ["SP", "Chevron Corp", "C"],
+   ["SP", "AT&T", "C"],
+   ["SP", "Exxon Mobile Corp", "C"],
+   ["SP", "IBM", "C"],
+   ["SP", "Warner Bros - Discovery", "B"],
+   ["SP", "Organon & Co", "B"],
+   ["SP", "Kyndryl Holdings Inc", "B"],
+   ["", "Science Applications Intl Corp", "B"],
+   ["", "Leidos Holdings Inc", "C"],
+   ["SP", "Vanguard Strategic Equity Fund", "H"],
+   ["", "Vanguard Balanced Index Fund", "E"],
+   ["SP", "Vanguard Dividend Growth Fund", "D"],
+   ["SP", "Vanguard Large Cap Index Fund", "F"],
+   ["", "metals", "F"],
+   ["SP", "FDIC Insured Deposit Account", "D"],
+   ["JT", "USAA Bank Acct", "F"],
+   ["", "Texas County District Retirement System", "D"],
+   ["", "Defense Finance and Accounting", "E"]
+  ]
+ },
+ "9116196": {
+  "assets": [
+   ["SP", "Merck & Co, Inc", "C"],
+   ["SP", "Chevron Corp", "C"],
+   ["SP", "AT&T", "C"],
+   ["SP", "Exxon Mobil Corp", "C"],
+   ["SP", "IBM", "C"],
+   ["SP", "Warner Bros-Discovery", "B"],
+   ["SP", "Organon & Co", "B"],
+   ["SP", "Kyndryl Holdings Inc", "B"],
+   ["SP", "Genuine Parts Co", "C"],
+   ["SP", "NVIDIA Corp", "C"],
+   ["SP", "Pepsico Inc", "C"],
+   ["", "Leidos Holdings Inc", "C"],
+   ["", "Science Applications Intl Corp", "B"],
+   ["", "Vanguard Balanced Index Fund", "E"],
+   ["SP", "Vanguard Strategic Equity Fund", "H"],
+   ["SP", "Vanguard Dividend Growth Fund", "D"],
+   ["SP", "Vanguard Large Cap Index Fund", "F"],
+   ["", "metals", "G"],
+   ["JT", "USAA Bank Accounts", "F"],
+   ["SP", "FDIC Insured deposit account", "D"],
+   ["", "Texas County District Retirement", "D"],
+   ["", "Defense Finance and Accounting System", "E"]
+  ]
+ },
+ "8221129": {
+  "assets": [
+   ["", "BANK OF AMERICA BANK ACCOUNT", "C"],
+   ["", "CA STATE LEGISLATORS RETIREMENT PENSION FROM SERVICE ON CA BOARD OF EQUALIZATION VALUE ESTIMATED SACRAMENTO, CA (GROSS BEFORE TAX DEDUCTIONS) (DEFINED BENEFIT PENSION)", "F"],
+   ["", "U.S. SAVINGS BONDS (TIPS) (INTEREST EARNED, NOT RECEIVED)", "G"],
+   ["", "VALUE OF CPA PRACTICE EQUIPMENT INCLUDING FURNITURE", "B"],
+   ["", "Congressional Federal Credit Union, Rayburn Building", "D"],
+   ["", "US BANK - FORMERLY UNION BANK OF CALIFORNIA, LOS ANGELES, CA", "D"],
+   ["", "VANGUARD TIPS FUND (IRA) PO BOX 105433 ATLANTA, GA 30348 (VANGUARD INFLATION PROTECTED SECURITIES FUND-ADMIRAL SHARES) (SAME ADDRESS FOR ALL VANGUARD FUNDS)", "F"],
+   ["", "VANGUARD FED MM FUND", "A"],
+   ["", "VANGUARD TOTAL STOCK MARKET INDEX ADMIRAL", "H"],
+   ["", "Wescom Credit Union (First Account) 5000 Van Nuys Blvd Sherman Oaks, CA 91403", "D"],
+   ["", "Wescom Credit Union (Second Account) 5000 Van Nuys Blvd Sherman Oaks, CA 91403", "D"],
+   ["", "Wescom Credit Union (Third Account) 5000 Van Nuys Blvd Sherman Oaks, CA 91403", "C"],
+   ["", "WESCOM CREDIT UNION (FOURTH ACCOUNT) 5000 VAN NUYS BLVD SHERMAN OAKS, CA 91403", "C"],
+   ["", "CHASE BANK ACCOUNT", "A", "LISTED BELOW ARE ASSETS HELD IN LANE M. SHERMAN FAMILY TRUST PARTLY DISTRIBUTABLE TO FILER (SEE NOTE 4-3)"],
+   ["", "GABBELLI DIVIDEND AND INCOME TRUST", "D"],
+   ["", "MERRILL LYNCH BANK OF AMERICA CASH AND MONEY MARKET ACCOUNT", "G"],
+   ["", "WALT DISNEY COMPANY STOCK", "F"],
+   ["", "Procter + Gamble Corporation Stock", "F"],
+   ["", "Verizon Communications Inc. Stock", "D"],
+   ["", "Vanguard Mid Cap Growth ETF", "H"],
+   ["", "Vanguard 500 Index Fund", "G"],
+   ["", "CD at JP Morgan", "A"],
+   ["", "CD at Citizens Bank", "A"],
+   ["", "CD at Wells Fargo", "A"],
+   ["", "I Shares 0-5 Year TIPS ETF", "G"],
+   ["", "Vanguard Growth ETF", "G"],
+   ["DC", "MOLLY: ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN:"],
+   ["DC", "LUCY: ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN:"],
+   ["DC", "NAOMI: ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN:"]
+  ]
+ },
+ "9116209": {
+  "assets": [
+   ["", "BANK OF AMERICA BANK ACCOUNT", "C"],
+   ["", "CA STATE LEGISLATURES RETIREMENT PENSION FROM SERVICE ON CA BOARD OF EQUALIZATION VALUE ESTIMATED SACRAMENTO, CA (GROSS BEFORE TAX DEDUCTIONS) DEFINED BENEFIT PENSION)", "F"],
+   ["", "US SAVINGS BONDS (TIPS AND I-SERIES) INTEREST EARNED, NOT RECEIVED)", "G"],
+   ["", "VALUE OF CPA PRACTICE EQUIPMENT INCLUDING FURNITURE", "B"],
+   ["", "Congressional Federal Credit Union, Rayburn Building", "C"],
+   ["", "U.S. BANK LOS ANGELES, CA", "D"],
+   ["", "VANGUARD TIPS FUND (IRA) PO BOX 105433 ATLANTA, GA 30348 (VANGUARD INFLATION PROTECTED SECURITIES FUND-ADMIRAL SHARES) (SAME ADDRESS FOR ALL VANGUARD FUNDS)", "F"],
+   ["", "VANGUARD TOTAL STOCK MARKET INDEX ADMIRAL", "H"],
+   ["", "WESCOM CREDIT UNION (FIRST ACCOUNT) 5000 VAN NUYS BLVD SHERMAN OAKS, CA 91403", "D"],
+   ["", "WESCOM CREDIT UNION (SECOND ACCOUNT) 5000 VAN NUYS BLVD SHERMAN OAKS CA 91403", "D"],
+   ["", "WESCOM CREDIT UNION (THIRD ACCOUNT) 5000 VAN NUYS BLVD SHERMAN OAKS CA 91403", "C"],
+   ["", "WESCOM CREDIT UNION (FOURTH ACCOUNT) 5000 VAN NUYS BLVD SHERMAN OAKS, CA 91403", "C"],
+   ["", "GABBELLI DIVIDEND AND INCOME TRUST", "D"],
+   ["", "Merrill Lynch Bank of America cash and money market account", "G"],
+   ["", "WALT DISNEY COMPANY STOCK", "F"],
+   ["", "PROCTOR & GAMBLE CORPORATION STOCK", "F"],
+   ["", "Verizon Communications Inc Stock", "D"],
+   ["", "VANGUARD MID CAP GROWTH ETF", "H"],
+   ["", "VANGUARD 500 INDEX FUND", "G"],
+   ["", "I SHARES 0-5 YEAR TIPS ETF", "G"],
+   ["", "VANGUARD GROWTH ETF", "H"],
+   ["DC", "MOLLY ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN"],
+   ["DC", "LUCY ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN"],
+   ["DC", "NAOMI ISHARES 0-5 YEAR TIPS ETF", "F", "529 ACCOUNTS FOR DEPENDENT CHILDREN"]
+  ]
+ },
+ "9115582": {
+  "assets": [
+   ["JT", "Adirondack Trust Checking Acct", "C"],
+   ["", "Goldman Sachs Marcus Online Savings Acct", "C"],
+   ["", "Residential Rental Property (Washington, DC)", "G", "EMS DC Properties (Asset Below)"],
+   ["DC", "Vanguard New York Target Enrollment 2041", "C", "NY 529 Account (Asset below)"],
+   ["DC", "Ballston Spa National Bank Savings Account", "C"],
+   ["SP", "Newtown Bank Health Savings Account", "C"],
+   ["SP", "American Funds 2045 Target Retirement (AAHTX)", "E", "Empower Retirement 401(k) (Asset Below)"]
+  ],
+  "debts": [
+   ["", "Adirondack Trust", "Business Loan to EMS DC Properties (Personally liable)", "06/16", "D"],
+   ["JT", "Adirondack Trust", "Mortgage on personal residence (Schuylerville, NY)", "11/18", "D"],
+   ["", "American Express", "Personal Credit Card", "12/24", "B"]
+  ]
+ },
+ "9116231": {
+  "assets": [
+   ["JT", "Adirondack Trust Checking Acct", "C"],
+   ["", "Goldman Sachs Marcus Online Savings Acct", "C"],
+   ["", "Residential Rental Property (Washington DC)", "G", "EMS DC Properties (Asset Below)"],
+   ["DC", "Vanguard New York Target Enrollment 2041", "D", "NY 529 Account (Asset below)"],
+   ["DC", "Ballston Spa National Bank Savings Account", "C"],
+   ["SP", "Newtown Bank Health Savings Account", "C"],
+   ["SP", "American Funds 2045 Target Retirement (AAHTX)", "E", "Empower Retirement 401(k) (asset below)"]
+  ],
+  "debts": [
+   ["JT", "Adirondack Trust", "Mortgage on personal residence (Schuylerville, NY)", "11/18", "D"],
+   ["", "American Express", "Personal Credit Card", "12/25", "B"]
+  ]
+ },
+ "8221141": {
+  "assets": [
+   ["JT", "Bank of America", "H"],
+   ["JT", "Chase Bank", "G"],
+   ["JT", "Half Ownership 1435/1439 Kearney Street, St. Helena", "H"],
+   ["JT", "Wells Fargo Bank", "H"],
+   ["JT", "Ownership of 2140 Finley Road East Finley, CA", "H"],
+   ["JT", "Silverado Credit Union", "H"],
+   ["JT", "Washington Mutual Fund (AWSHX)", "D"],
+   ["SP", "Comerica SDA US Equity Market", "C", "Adventist Health Care Retirement Plan -401(a) plan"],
+   ["SP", "Black Rock LifePath Ret", "F", "Adventist Health Care Retirement Plan -401(a) plan"],
+   ["SP", "Comerica SDA US Equity Market", "D", "Adventist Health Care Retirement Plan -403(b) plan"],
+   ["SP", "Black Rock Lifepath Index Retirement", "G", "Adventist Healthcare Retirement Plan 403(b) plan cont'd"],
+   ["JT", "Chase Bank", "F"],
+   ["JT", "Redwood Credit Union", "F"]
+  ]
+ },
+ "9116168": {
+  "assets": [
+   ["JT", "Bank of America", "H"],
+   ["JT", "Chase Bank", "F"],
+   ["JT", "Half Ownership 1435/1439 Kearney Street, St Helena", "H"],
+   ["JT", "Wells Fargo Bank", "H"],
+   ["JT", "Ownership of 2140 Finley Road East, Finley, CA", "H"],
+   ["JT", "Silverado Credit Union", "H"],
+   ["JT", "Washington Mutual Fund (AWSHX)", "E"],
+   ["SP", "Comerica SDA US Equity Market", "C", "Adventist Health Care Retirement Plan - 401(a) plan"],
+   ["SP", "BlackRock LifePath Ret", "E", "Adventist Health Care Retirement Plan - 401(a) plan"],
+   ["SP", "Comerica SDA US Equity Market", "D", "Adventist Health Care Retirement Plan - 403(b) plan"],
+   ["SP", "BlackRock LifePath Index Retirement", "H", "Adventist Health Care Retirement Plan - 403(b) plan cont'd"],
+   ["JT", "Chase Bank", "F"],
+   ["JT", "Redwood Credit Union", "H"]
+  ],
+  "debts": [
+   ["JT", "Chase Bank", "Revolving Charge Account", "12/25", "A"]
+  ]
+ },
+ "9115617": {
+  "assets": [
+   ["", "TIAACREF RET QUAL", "G"],
+   ["SP", "TIAA CREF RET QUAL", "I"],
+   ["", "PRUDENTIAL WHOLE LIFE INSURANCE", "C"],
+   ["SP", "PRUDENTIAL WHOLE LIFE INSURANCE", "C"],
+   ["", "AMER MEMORIAL INSURE IRA", "D"],
+   ["SP", "EQUITY WHOLE LIFE INS", "C"],
+   ["", "Money Fund", "B", "Morgan Stanley IRA"],
+   ["", "MFS Interned", "C", "Morgan Stanley IRA"],
+   ["", "Bank Deposit", "B", "Morgan Stanley IRA"],
+   ["SP", "Money Fund", "B", "Morgan Stanley IRA"],
+   ["SP", "Bank Deposit", "B", "Morgan Stanley IRA"],
+   ["SP", "MFS Interned", "C", "Morgan Stanley IRA"],
+   ["SP", "Franklin Govt", "D", "Morgan Stanley IRA"],
+   ["JT", "Bank Deposit", "C", "Morgan Stanley IRA"],
+   ["JT", "Franklin Income Fund", "D", "Morgan Stanley IRA"],
+   ["JT", "Franklin NCT Fund", "C", "Morgan Stanley IRA"],
+   ["JT", "Morgan Stanley Growth Mutual Fund", "C", "Morgan Stanley IRA"],
+   ["", "AMERIN", "D", "COMMON STOCK"],
+   ["", "AMER ELECT", "C", "COMMON STOCK"],
+   ["", "NATL GRID PLC", "C", "COMMON STOCK"],
+   ["", "PINNACLE WEST", "C", "COMMON STOCK"],
+   ["", "SEMPRA ENERGY", "C", "COMMON STOCK"],
+   ["", "AO SMITH", "C", "COMMON STOCK"],
+   ["", "SOUTHERN", "D", "COMMON STOCK"],
+   ["", "DOM RESOURCE", "D", "COMMON STOCK"],
+   ["", "KRAFT", "C", "COMMON STOCK"],
+   ["", "PROCTOR & GAMBLE", "C", "COMMON STOCK"],
+   ["", "MICROSOFT", "C", "COMMON STOCK"],
+   ["", "PUBLIC STORAGE", "D", "COMMON STOCK"],
+   ["", "VERIZON", "C", "COMMON STOCK"],
+   ["", "CAPITAL ONE", "C", "COMMON STOCK"],
+   ["", "MORGAN STANLEY", "D", "COMMON STOCK"],
+   ["", "BOSTON PROP", "C", "COMMON STOCK"],
+   ["", "GLAXO-SMITH-KLINE", "C", "COMMON STOCK"],
+   ["", "E-TRADE FIN CORP", "D", "COMMON STOCK"],
+   ["", "AB T CORP", "C", "COMMON STOCK"],
+   ["", "HONEYWELL", "C", "COMMON STOCK"],
+   ["", "OLD SAYBROOK", "D", "BONDS:"],
+   ["", "MASS COMMON", "D", "BONDS:"],
+   ["", "JCH - FLA", "D", "BONDS:"],
+   ["", "BIRMINGHAM-ACA", "D", "BONDS:"],
+   ["", "WASH STATE", "C", "BONDS:"],
+   ["", "LAS VEGAS", "D", "BONDS:"],
+   ["", "NY SYS HIGH EDU", "D", "BONDS:"],
+   ["", "ILL FIN AUTH", "D", "BONDS:"],
+   ["", "MASS STATE", "D", "BONDS:"],
+   ["", "NATIONWIDE", "D", "BONDS:"],
+   ["", "TIAA CREF PORT NONQUAL", ""],
+   ["", "WISDOM TREE", "C", "CONSOL END FUNDS"],
+   ["", "ISHARES FTSE", "C", "CONSOL END FUNDS"],
+   ["", "COMMON BANK-ALA", "D", "CERT OF DEPOSIT"],
+   ["", "MONEY BANK-UTAH", "D", "CERT OF DEPOSIT"],
+   ["", "MERIT ENERGY", "C", "LEASES"],
+   ["", "JMA ENERGY", "C", "LEASES"],
+   ["", "MAJSER PLAN", "C", "LEASES"]
+  ]
+ },
+ "9116312": {
+  "assets": [
+   ["JT", "BANK DEP", "C", "Morgan Stanley Brokerage Acct"],
+   ["JT", "FRANKLIN INC", "D", "Morgan Stanley Brokerage Acct"],
+   ["JT", "FRANKLIN NET", "C", "Morgan Stanley Brokerage Acct"],
+   ["JT", "Morgan Stanley Growth Mutual Fund", "C", "Morgan Stanley Brokerage Acct"],
+   ["JT", "AMERIP", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "AMER ELEC", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "NATL GRID PLC", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "PINNACLE WES", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "SEMPRA ENER", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "AO SMITH", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "SOUTHERN", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "DOM RESOURCE", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "KRAFT", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "PROCTOR & GAMBLE", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "MICROSOFT", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "PUBLIC STORAGE", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "VERIZON", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "CAPITAL ONE", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "MORGAN STANLEY", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "BOSTON PROP", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "GLAXO SMITHKLINE", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "ETRADE", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "AB T CORP", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "HONEYWELL", "C", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "NATIONWIDE", "D", "Morgan Stanley Brokerage Acct: stocks"],
+   ["JT", "OLD SAYBROOK, CONN", "D", "Bonds, muni"],
+   ["JT", "MASS STATE HOUSING BOARD", "D", "Bonds, muni"],
+   ["JT", "FLA STATE BD OF EDUC", "D", "Bonds, muni"],
+   ["JT", "BIRMINGHAM, ALA - ACA", "D", "Bonds, muni"],
+   ["JT", "SPOKANE CO - WASH STATE SCHOOL BD", "C", "Bonds, muni"],
+   ["JT", "LAS VEGAS WATER DISTRICT", "D", "Bonds, muni"],
+   ["JT", "NY SYSTEM OF HIGHER EDUC", "D", "Bonds, muni"],
+   ["JT", "ILLINOIS FINANCE AUTHORITY", "D", "Bonds, muni"]
+  ],
+  "base": "9116309"
+ },
+ "9116309": {
+  "assets": [
+   ["", "TIAA CREF Ret Qual", "G"],
+   ["SP", "TIAA CREF Ret Qual", "I"],
+   ["", "Prudential Whole Life Insur", "C"],
+   ["SP", "Prudential Whole Life Insur", "C"],
+   ["", "Amer Mem Insur IRA", "D"],
+   ["SP", "Equity Whole Life Insur", "C"],
+   ["", "Morgan Stanley Fiduciary Acct", "H"],
+   ["SP", "Morgan Stanley Fiduciary Acct", "I"],
+   ["SP", "Merit Energy", "C", "Leases"],
+   ["SP", "JMA Energy", "C", "Leases"]
+  ]
+ },
+ "8221142": {
+  "assets": [
+   ["", "Aberdeen Standard Shares", "G"],
+   ["", "Greyscale Investment Trust", "F"],
+   ["", "Vanguard Wellington", "G"],
+   ["", "Vanguard Intermediate", "F"],
+   ["", "Rental - Old Goshen Rd", "G"],
+   ["", "OceanFirst Passbook", "C"],
+   ["", "TD Passbook Savings", "C"],
+   ["", "TD Passbook", "D"]
+  ]
+ },
+ "9116169": {
+  "assets": [
+   ["", "Aberdeen Standard Shares", "G"],
+   ["", "Greyscale Investment Trust", "F"],
+   ["", "Vanguard Wellington", "G"],
+   ["", "Vanguard Intermediate", "F"],
+   ["", "Rental Old Goshen Rd", "G"],
+   ["", "OceanFirst Passbook", "C"],
+   ["", "TD Passbook Savings", "C"],
+   ["", "TD Passbook", "D"],
+   ["", "NJ State Pension", ""]
+  ]
+ },
+ "9116304": {
+  "assets": [
+   ["JT", "Bank of America Checking", "E"],
+   ["JT", "E*Trade Checking", "E"],
+   ["", "Money Market Fund", "D"],
+   ["SP", "Money Market fund", "C"],
+   ["", "Money Market Fund", "C"],
+   ["", "Money Market Fund", "D"],
+   ["", "Money Market Fund", "G"],
+   ["", "Redwood Credit Union Checking", "F"],
+   ["", "Federated Treasury Obligations", "A"],
+   ["", "JPM Ultra-Short Muni", "G"],
+   ["", "JPM Ultra-Short Muni", "H"],
+   ["", "529 American funds 2027", "D"],
+   ["", "529 American funds 2027 F2", "G"],
+   ["", "529 American funds 2030", "D"],
+   ["", "529 American funds 2030 F2", "G"],
+   ["", "Capital Group Growth ETF", "F"],
+   ["", "Invesco QQQ ETF", "H"],
+   ["", "Invesco S&P Equal Weight ETF", "G"],
+   ["", "Industrial Sector ETF", "E"],
+   ["", "S&P500 High Dividend ETF", "A"],
+   ["", "Technology Sector ETF", "H"],
+   ["", "Vaneck Semiconductor ETF", "G"],
+   ["", "Vanguard Div Appreciation ETF", "E"],
+   ["", "ESG US stock ETF", "H"],
+   ["", "Vanguard S&P 500 ETF", "H"],
+   ["SP", "FTSE All-World ex Small Cap ETF", "A"],
+   ["SP", "FTSE Emerging Mkt ETF", "A"],
+   ["SP", "Mid-Cap Growth ETF", "A"],
+   ["SP", "Mid Cap Value ETF", "A"],
+   ["SP", "Small Cap Growth ETF", "A"],
+   ["SP", "Small Cap Value ETF", "A"],
+   ["", "iShares Mid Cap ETF", "E"],
+   ["", "iShares Tech Software ETF", "A"],
+   ["", "MSCI USA Quality ETF", "G"],
+   ["", "Russell 1000 Value ETF", "F"],
+   ["", "Financial Select Sector ETF", "F"],
+   ["", "Technology Sector ETF", "G"],
+   ["", "Vaneck Semiconductor ETF", "F"],
+   ["SP", "S&P 500 Equal Weight ETF", "G"],
+   ["SP", "S&P 500 Quality ETF", "H"],
+   ["SP", "Invesco QQQ ETF", "G"],
+   ["SP", "S&P Mid Cap ETF", "A"],
+   ["SP", "S&P Small Cap ETF", "A"],
+   ["SP", "MSCI USA Quality ETF", "G"],
+   ["SP", "FTSE All-World Ex US ETF", "H"],
+   ["SP", "Vanguard Growth ETF", "H"],
+   ["SP", "Vanguard High Div ETF", "G"],
+   ["SP", "Mega Cap Growth ETF", "H"],
+   ["SP", "Mega Cap Value ETF", "G"],
+   ["SP", "Vanguard S&P 500 ETF", "H"],
+   ["SP", "Vanguard Value ETF", "G"],
+   ["", "iShares Biotech ETF", "A"],
+   ["", "S&P 500 High Div ETF", "A"],
+   ["", "Invesco QQQ Trust ETF", "F"],
+   ["", "S&P Equal Weight ETF", "E"],
+   ["", "S&P 500 Quality ETF", "F"],
+   ["", "MSCI USA Quality ETF", "E"],
+   ["", "Russell 1000 Value ETF", "D"],
+   ["", "Financial Sector ETF", "D"],
+   ["", "Industrial Sector ETF", "C"],
+   ["", "Technology Sector ETF", "E"],
+   ["", "S&P 500 ETF", "G"],
+   ["", "Capital Group Growth ETF", "G"],
+   ["", "Invesco QQQ Trust ETF", "I"],
+   ["", "S&P 500 Equal Weight ETF", "G"],
+   ["", "S&P 500 Quality ETF", "G"],
+   ["", "S&P 500 Mid-Cap ETF", "A"],
+   ["", "S&P Small-Cap ETF", "A"],
+   ["", "iShares Tech-Software ETF", "A"],
+   ["", "MSCI USA Quality ETF", "H"],
+   ["", "Russell 1000 Value ETF", "G"],
+   ["", "Financial Sector ETF", "F"],
+   ["", "Health Care Sector ETF", "A"],
+   ["", "Growth of America Fund (MF)", "I"],
+   ["", "Washington Mutual Investors (MF)", "I"],
+   ["", "WCM Focused Intl Growth (MF)", "F"],
+   ["", "MFS Intl Growth Fund (MF)", "G"],
+   ["", "Growth of America Fund (MF)", "I"],
+   ["", "Washington Mutual Investors (MF)", "I"],
+   ["", "Franklin Rising Dividend (MF)", "A"],
+   ["", "Vanguard Target 2045 (MF)", "A"],
+   ["", "Washington Mutual Investors (MF)", "A"],
+   ["", "MFS Intl Growth Fund (MF)", "E"],
+   ["", "MFS Intl Growth Fund (MF)", "G"],
+   ["SP", "Space Forge", "E"],
+   ["", "Atreides Foundation Fund", "I"],
+   ["", "Bridge Investment Group", "G"],
+   ["", "Celestial Citizen", "D"],
+   ["", "Foresite Capital Mgmt", "F"],
+   ["", "Hawk Ridge Partners", "H"],
+   ["", "NB Secondary Opportunities", "G"],
+   ["", "Pomona Investment Fund", "H"],
+   ["SP", "Free Wilbur LLC", "F"],
+   ["SP", "Nikola Venus", "F"],
+   ["", "Summit Partners", "H"],
+   ["SP", "Innoviva, Inc", "A", "Divested Assets"],
+   ["", "American Electric Power", "A", "Divested Assets"],
+   ["", "Bank of America", "A", "Divested Assets"],
+   ["", "Chubb Limited", "A", "Divested Assets"],
+   ["", "Citigroup, Inc", "A", "Divested Assets"],
+   ["", "Coca-Cola Co", "A", "Divested Assets"],
+   ["", "Comcast Corp", "A", "Divested Assets"],
+   ["", "Home Depot", "A", "Divested Assets"],
+   ["", "Innoviva, Inc", "A", "Divested Assets"],
+   ["", "Johnson & Johnson", "A", "Divested Assets"],
+   ["", "JPM Chase", "A", "Divested Assets"],
+   ["", "Linde PLC", "A", "Divested Assets"],
+   ["", "Lockheed Martin", "A", "Divested Assets"],
+   ["", "Marsh & McLennan", "A", "Divested Assets"],
+   ["", "McDonalds Corp", "A", "Divested Assets"],
+   ["", "Medtronic Plc", "A", "Divested Assets"],
+   ["", "Microsoft Corp", "A", "Divested Assets"],
+   ["", "Nextera Energy", "A", "Divested Assets"],
+   ["", "Novartis AG", "A", "Divested Assets"],
+   ["", "Procter & Gamble", "A", "Divested Assets"],
+   ["", "Republic Services", "A", "Divested Assets"],
+   ["", "Rockwell Automation", "A", "Divested Assets"],
+   ["", "Royal Caribbean", "A", "Divested Assets"],
+   ["", "RTX Corp", "A", "Divested Assets"],
+   ["", "Sandoz Group AG", "A", "Divested Assets"],
+   ["", "Texas Instruments", "A", "Divested Assets"],
+   ["", "Union Pacific", "A", "Divested Assets"],
+   ["", "Visa, Inc", "A", "Divested Assets"],
+   ["", "Netflix, Inc", "A", "Divested Assets"]
+  ],
+  "debts": [
+   ["JT", "UBS", "Mortgage", "5/20", "G"],
+   ["JT", "UBS", "Mortgage", "5/22", "G"]
+  ]
+ },
+ "9115594": {
+  "fix": []
+ },
+ "9116296": {
+  "fix": []
+ },
+ "9115596": {
+  "fix": [
+   {"page": 61, "asset": "Rilu Declaration of Trust", "name": "Ritu Declaration of Trust"},
+   {"page": 67, "asset": "THE BANK OF NOVA SCOTIA LINKED TO S&P 500 INDEX BUFFERED CAPPED BE", "value": "E"},
+   {"page": 67, "asset": "THE BANK OF NOVA SCOTIA LINKED TO S&P 500 INDEX CNTNGNT CPN W BUFF", "value": "E"},
+   {"page": 67, "asset": "THE BANK OF NOVA SCOTIA LINKED TO S&P 500 INDEX CNTNGNT CPN W BUFF", "value": "E"},
+   {"page": 67, "asset": "THE BANK OF NOVA SCOTIA LINKED TO S&P 500 INDEX UPSIDE LEVERED CAPP", "value": "E"},
+   {"page": 76, "asset": "CANADIAN IMPERIAL BANK OF COMM LINKED TO BASKET OF INDICES UPSIDE L", "value": "E"},
+   {"page": 108, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 109, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 110, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 111, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 112, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 113, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 116, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 121, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 126, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 130, "asset": "- Ritu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 131, "asset": "- Ritu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 135, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"},
+   {"page": 138, "asset": "- 2020 Trust FBO Khanna Children", "name": "2020 Trust FBO Khanna Children"}
+  ]
+ },
+ "9116272": {
+  "fix": [
+   {"page": 12, "asset": "CALL/MRVL FLEX EURO PM 86 EXP 05/02/2025"},
+   {"page": 15, "asset": "CALL/ODFL FLEX EURO PM 160 EXP 01/02/2026", "value": "A"},
+   {"page": 15, "asset": "CALL/ODFL FLEX EURO PM 180 EXP 07/03/2025", "value": "A"},
+   {"page": 24, "asset": "THERMO FISHER SCIENTIFIC INC CMN", "value": "D"},
+   {"page": 27, "asset": "Ahuja Grandchildren s Education Trust", "name": "Ahuja Grandchildren's Education Trust"},
+   {"page": 57, "asset": "Rtu Ahuja Declaration of Trust", "name": "Ritu Ahuja Declaration of Trust"},
+   {"page": 61, "asset": "Rtu Ahuja Declaration of Trust", "name": "Ritu Ahuja Declaration of Trust"},
+   {"page": 62, "asset": "MICROSOFT CORPORATION CMN"},
+   {"page": 64, "asset": "OWENS CORNING CMN"},
+   {"page": 64, "asset": "Rutu Ahuja Declaration of Trust", "name": "Ritu Ahuja Declaration of Trust"},
+   {"page": 67, "asset": "TOPBUILD CORP CMN"},
+   {"page": 68, "asset": "Rutu Ahuja Declaration of Trust", "name": "Ritu Ahuja Declaration of Trust"},
+   {"page": 71, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 72, "asset": "Ratu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 77, "asset": "CALL/HSBC FLEX EURO PM 49 EXP 01/10/2025"},
+   {"page": 77, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 78, "asset": "Rtu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 81, "asset": "Rtu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 84, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 90, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 91, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 93, "asset": "HUBBELL INCORPORATED CMN"},
+   {"page": 93, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 99, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 100, "asset": "Rtu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 101, "asset": "Rtu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 104, "asset": "Rutu Ahuja 1994 Trust", "name": "Ritu Ahuja 1994 Trust"},
+   {"page": 108, "asset": "ZIMMER BIOMET HOLDINGS INC"},
+   {"page": 111, "asset": "Ratu Ahuja 1995 Trust", "value": "", "heading": true, "name": "Ritu Ahuja 1995 Trust"},
+   {"page": 113, "asset": "Rutu Ahuja 1995 Trust", "name": "Ritu Ahuja 1995 Trust"},
+   {"page": 116, "asset": "Rtu Ahuja 1995 Trust", "name": "Ritu Ahuja 1995 Trust"},
+   {"page": 117, "asset": "Rutu Ahuja 1995 Trust", "value": "", "heading": true, "name": "Ritu Ahuja 1995 Trust"},
+   {"page": 134, "asset": "Monte and Usha Ahuja 2010 Irrev Trust FBO Grandchildren", "value": "", "heading": true}
+  ]
+ },
+ "8221137": {
+  "fix": [
+   {"page": 2, "asset": "Vanguard Real Index", "name": "Vanguard Reit Index"},
+   {"page": 3, "asset": "Schwab Money Market Fund", "value": ""}
+  ]
+ },
+ "8221255": {
+  "fix": [
+   {"page": 3, "asset": "Trust Bright Checking Matsui Revocable Trust", "name": "Truist Bright Checking Matsui Revocable Trust"},
+   {"page": 3, "asset": "Vanguard Real Index", "name": "Vanguard Reit Index"},
+   {"page": 3, "asset": "Northern Trust - Portsmouth Tree Farm Checking", "name": "Northern Trust - Persimmon Tree Farm Checking"},
+   {"page": 4, "asset": "Schwab Money Market Fund", "value": ""}
+  ]
+ },
+ "9116163": {
+  "fix": [
+   {"page": 2, "asset": "Trust Bright Checking Matsui Revocable Trust", "name": "Truist Bright Checking Matsui Revocable Trust"},
+   {"page": 2, "asset": "Vanguard Real Index", "name": "Vanguard Reit Index"},
+   {"page": 3, "asset": "N Holdings, Ltd", "name": "Nu Holdings, Ltd"},
+   {"page": 4, "asset": "Centerbridge Credit Partners Offshore, Ltd", "owner": "SP"},
+   {"page": 4, "asset": "Tocon Offshore Fund S, Ltd", "name": "Taconic Offshore Fund 1.5, Ltd"},
+   {"page": 4, "asset": "Parsimmon Charitable Remainder Trust", "name": "Persimmon Charitable Remainder Trust"},
+   {"page": 4, "asset": "The Overbrook Partners Fund LP", "name": "The Overlook Partners Fund LP"}
+  ]
+ },
+ "9115586": {
+  "fix": [
+   {"page": 3, "asset": "See Attached Schedule", "skip": true}
+  ]
+ }
+}

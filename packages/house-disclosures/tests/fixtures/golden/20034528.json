@@ -1,0 +1,37 @@
+{
+ "doc_id": "20034528",
+ "kind": "ptr",
+ "reason": "Amended filing status",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20034528",
+  "filer_name": "Hon. Chip Roy",
+  "state_district": "TX21",
+  "filing_date": "2026-05-11",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "Atlas Energy Solutions Inc. Common Stock (AESI)",
+   "asset_type": "RS",
+   "ticker": "AESI",
+   "transaction_type": "purchase",
+   "trade_date": "2026-03-30",
+   "notification_date": "2026-04-30",
+   "amount_min": 100001,
+   "amount_max": 250000,
+   "filing_status": "Amended",
+   "subholding_of": null,
+   "description": "Spouse awarded RSUs as part of total comp package",
+   "comments": null,
+   "location": null
+  }
+ ]
+}

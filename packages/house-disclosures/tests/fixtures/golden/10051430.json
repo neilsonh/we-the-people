@@ -1,0 +1,721 @@
+{
+ "doc_id": "10051430",
+ "kind": "annual",
+ "reason": "liability bracket $10,000 - $15,000",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10051430",
+  "filer_name": "Hon. Gerald E. Connolly",
+  "state_district": "VA11",
+  "filing_date": "2023-05-12",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 73,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Congressional Federal Credit Union",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "Fairfax County Retirement Fund Employee Plan BG - not self-directed",
+   "asset_type": "DB",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "Met Life Insurance Policy Cash Value",
+   "asset_type": "WU",
+   "ticker": null,
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "owner": "self",
+   "asset": "Calvert Bond Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Self",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "self",
+   "asset": "DFA Emerging Markets Social Core Equity Portfolio",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Self",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 22,
+   "page": 2,
+   "owner": "self",
+   "asset": "Vanguard Small Cap ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Self",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 23,
+   "page": 3,
+   "owner": "spouse",
+   "asset": "AMG Trust IV River Road Small Cap I",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Spouse",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 36,
+   "page": 3,
+   "owner": "spouse",
+   "asset": "TIAA-CREF Core Impact Bond Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Spouse",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 37,
+   "page": 4,
+   "owner": "spouse",
+   "asset": "TIAA-CREF High Yield Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA IRA - Spouse",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 50,
+   "page": 4,
+   "owner": "joint",
+   "asset": "iShares Trust iShares ESG Aware MSCI EAFE ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "TIAA Joint",
+   "location": null,
+   "description": null,
+   "comments": "Purchase amount below $1,000 reporting threshold."
+  },
+  {
+   "index": 51,
+   "page": 5,
+   "owner": "joint",
+   "asset": "Leidos Holdings, Inc. (LDOS)",
+   "asset_type": "ST",
+   "ticker": "LDOS",
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": "TIAA Joint",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 64,
+   "page": 5,
+   "owner": "joint",
+   "asset": "TIAA Cash Deposit Accounts",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "TIAA Joint",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 65,
+   "page": 6,
+   "owner": "joint",
+   "asset": "Walt Disney Company (DIS)",
+   "asset_type": "ST",
+   "ticker": "DIS",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "TIAA Joint",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 72,
+   "page": 6,
+   "owner": "self",
+   "asset": "US Senate Federal Credit Union Savings Accounts",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 6,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ AMG Trust IV River Road Small Cap I [MF]",
+     "Date": "08/4/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 6,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Calvert Bond Fund [MF]",
+     "Date": "08/30/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 6,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Calvert Bond Fund [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 6,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ DFA Emerging Markets Social Core Equity Portfolio [MF]",
+     "Date": "09/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 6,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ DFA International Social Core Equity Portfolio [MF]",
+     "Date": "08/30/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ DFA International Social Core Equity Portfolio [MF]",
+     "Date": "09/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ DFA International Social Core Equity Portfolio [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ MFS International New Discovery Fund [MF]",
+     "Date": "09/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Nushares Etf Trust [MF]",
+     "Date": "02/7/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Parnassus Core Equity Fund [MF]",
+     "Date": "09/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Parnassus Core Equity Fund [MF]",
+     "Date": "12/15/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Parnassus Core Equity Fund [MF]",
+     "Date": "12/21/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Core Impact Bond Fund [MF]",
+     "Date": "08/30/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Core Impact Bond Fund [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Social Choice Equity Fund [MF]",
+     "Date": "02/7/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Social Choice Equity Fund [MF]",
+     "Date": "09/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Social Choice Equity Fund [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ TIAA-CREF Social Choice Equity Fund [MF]",
+     "Date": "12/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 18,
+    "page": 7,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Vanguard Small Cap ETF [MF]",
+     "Date": "08/4/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 19,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Self ⇒ Vanguard Small Cap ETF [MF]",
+     "Date": "08/30/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 20,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ AMG Trust IV River Road Small Cap I [MF]",
+     "Owner": "SP",
+     "Date": "08/4/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 21,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ Calvert Bond Fund [MF]",
+     "Owner": "SP",
+     "Date": "08/30/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 22,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ DFA International Social Core Equity Portfolio [MF]",
+     "Owner": "SP",
+     "Date": "12/2/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 23,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ Nushares Etf Trust [MF]",
+     "Owner": "SP",
+     "Date": "02/7/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 24,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ TIAA-CREF Core Impact Bond Fund [MF]",
+     "Owner": "SP",
+     "Date": "08/2/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 25,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA IRA - Spouse ⇒ Vanguard Small Cap ETF [EF]",
+     "Owner": "SP",
+     "Date": "08/4/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 26,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA Joint ⇒ AB High Income Municipal Bond Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "10/22/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 27,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA Joint ⇒ AllianceBernstein High Income Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "10/13/2022",
+     "Tx. Type": "E",
+     "Amount": "$15,001 - $50,000",
+     "description": "Alliance Bernstein High Income Municipal Portfolio shares exchanged for AB High Income Municipal Bond Portfolio Shares"
+    }
+   },
+   {
+    "index": 28,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA Joint ⇒ Allspring Municipal Bond Fund [MF]",
+     "Owner": "JT",
+     "Date": "08/30/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 29,
+    "page": 8,
+    "cells": {
+     "Asset": "TIAA Joint ⇒ Allspring Municipal Bond Fund [MF]",
+     "Owner": "JT",
+     "Date": "12/2/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 10,
+    "cells": {
+     "Source": "Long and Foster",
+     "Type": "Spouse Commissions",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 1,
+    "page": 10,
+    "cells": {
+     "Source": "USPJ 12Z INC",
+     "Type": "Spouse Commissions",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 2,
+    "page": 10,
+    "cells": {
+     "Source": "Fairfax County Retirement Fund",
+     "Type": "Required Defined Benefit Distribution",
+     "Amount": "$17,225.34"
+    }
+   },
+   {
+    "index": 3,
+    "page": 10,
+    "cells": {
+     "Source": "TIAA IRA SEP",
+     "Type": "Required Minimum Distribution - Self",
+     "Amount": "$5,911.19"
+    }
+   },
+   {
+    "index": 4,
+    "page": 10,
+    "cells": {
+     "Source": "TIAA Retirement Trust",
+     "Type": "Required Minimum Distribution - Self",
+     "Amount": "$67,916.00"
+    }
+   },
+   {
+    "index": 5,
+    "page": 10,
+    "cells": {
+     "Source": "TIAA Retirement Trust",
+     "Type": "Required Minimum Distribution - Spouse",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 10,
+    "cells": {
+     "Creditor": "Bank of America",
+     "Date Incurred": "Spring 2006",
+     "Type": "Mortgage on Primary Residence",
+     "Amount of Liability": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 10,
+    "cells": {
+     "Creditor": "Nelnet",
+     "Date Incurred": "2010",
+     "Type": "Student Loan",
+     "Amount of Liability": "$10,000 - $15,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 10,
+    "cells": {
+     "Creditor": "Nelnet",
+     "Date Incurred": "2011",
+     "Type": "Student Loan",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 10,
+    "cells": {
+     "Creditor": "Nelnet",
+     "Date Incurred": "2012",
+     "Type": "Student Loan",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 11,
+    "cells": {
+     "Date": "1995",
+     "Parties To": "Fairfax County Retirement Fund Employee Plan B",
+     "Terms of Agreement": "Defined benefit plan managed entirely by the county"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 73,
+  "transactions": 51,
+  "earned_income": 6,
+  "liabilities": 4,
+  "positions": 0,
+  "agreements": 1,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

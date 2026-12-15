@@ -1,0 +1,562 @@
+{
+ "doc_id": "10052085",
+ "kind": "annual",
+ "reason": "alternate footnote ('Asset class details available')",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10052085",
+  "filer_name": "Hon. Debbie Wasserman Schultz",
+  "state_district": "FL25",
+  "filing_date": "2023-08-11",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 58,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "\"For The Next Generation\" Published by St. Martin's Press",
+   "asset_type": "IP",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Royalties"
+   ],
+   "income_min": 0,
+   "income_max": 0,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "dependent",
+   "asset": "Alamos Gold Inc. Class A Common Shares (AGI)",
+   "asset_type": "ST",
+   "ticker": "AGI",
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child A As of 1/1/22 this child is no longer a dependent",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "dependent",
+   "asset": "Alamos Gold Inc. Class A Common Shares (AGI)",
+   "asset_type": "ST",
+   "ticker": "AGI",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child B",
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "owner": "dependent",
+   "asset": "Berry Corporation (BRY)",
+   "asset_type": "ST",
+   "ticker": "BRY",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child B",
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "dependent",
+   "asset": "Berry Corporation (BRY)",
+   "asset_type": "ST",
+   "ticker": "BRY",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child C",
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 2,
+   "owner": "dependent",
+   "asset": "EMCORE Corporation (EMKR)",
+   "asset_type": "ST",
+   "ticker": "EMKR",
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child B",
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 3,
+   "owner": "dependent",
+   "asset": "EMCORE Corporation (EMKR)",
+   "asset_type": "ST",
+   "ticker": "EMKR",
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child C",
+   "comments": null
+  },
+  {
+   "index": 30,
+   "page": 3,
+   "owner": "dependent",
+   "asset": "Matrix Service Company (MTRX)",
+   "asset_type": "ST",
+   "ticker": "MTRX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child B",
+   "comments": null
+  },
+  {
+   "index": 31,
+   "page": 4,
+   "owner": "dependent",
+   "asset": "Matrix Service Company (MTRX)",
+   "asset_type": "ST",
+   "ticker": "MTRX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent child C",
+   "comments": null
+  },
+  {
+   "index": 43,
+   "page": 4,
+   "owner": "dependent",
+   "asset": "Quantum Corporation (QTM)",
+   "asset_type": "ST",
+   "ticker": "QTM",
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent Child A A As of 1/1/22 this child was no longer a dependent",
+   "comments": null
+  },
+  {
+   "index": 44,
+   "page": 5,
+   "owner": "dependent",
+   "asset": "Quantum Corporation (QTM)",
+   "asset_type": "ST",
+   "ticker": "QTM",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Dependent Child C",
+   "comments": null
+  },
+  {
+   "index": 57,
+   "page": 5,
+   "owner": "joint",
+   "asset": "Wells Fargo Checking account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 6,
+    "cells": {
+     "Asset": "Adams Resources & Energy, Inc. (AE) [ST]",
+     "Owner": "DC",
+     "Date": "10/27/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 6,
+    "cells": {
+     "Asset": "Adams Resources & Energy, Inc. (AE) [ST]",
+     "Owner": "DC",
+     "Date": "10/27/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000",
+     "description": "Dependent child B"
+    }
+   },
+   {
+    "index": 2,
+    "page": 6,
+    "cells": {
+     "Asset": "Alamos Gold Inc. Class A Common Shares (AGI) [ST]",
+     "Date": "06/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 6,
+    "cells": {
+     "Asset": "Alamos Gold Inc. Class A Common Shares (AGI) [ST]",
+     "Date": "06/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 6,
+    "cells": {
+     "Asset": "Hill International, Inc. (HIL) [ST]",
+     "Owner": "DC",
+     "Date": "08/17/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 6,
+    "cells": {
+     "Asset": "Hill International, Inc. (HIL) [ST]",
+     "Owner": "DC",
+     "Date": "08/17/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 6,
+    "cells": {
+     "Asset": "Hill International, Inc. (HIL) [ST]",
+     "Date": "08/17/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 6,
+    "cells": {
+     "Asset": "Lions Gate Entertainment Corporation Class B Non-Voting Shares (LGF.B) [ST]",
+     "Owner": "DC",
+     "Date": "09/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 6,
+    "cells": {
+     "Asset": "Lions Gate Entertainment Corporation Class B Non-Voting Shares (LGF.B) [ST]",
+     "Owner": "DC",
+     "Date": "09/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Owner": "DC",
+     "Date": "01/20/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Owner": "DC",
+     "Date": "01/20/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Owner": "DC",
+     "Date": "01/20/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Date": "05/20/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Date": "05/20/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 6,
+    "cells": {
+     "Asset": "Patterson-UTI Energy, Inc. (PTEN) [ST]",
+     "Date": "05/20/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 7,
+    "cells": {
+     "Asset": "SPDR Select Sector Fund - Energy Select Sector (XLE) [ST]",
+     "Owner": "DC",
+     "Date": "08/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 7,
+    "cells": {
+     "Asset": "SPDR Select Sector Fund - Energy Select Sector (XLE) [ST]",
+     "Owner": "DC",
+     "Date": "08/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 7,
+    "cells": {
+     "Asset": "SPDR Select Sector Fund - Energy Select Sector (XLE) [ST]",
+     "Date": "08/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 7,
+    "cells": {
+     "Source": "Caremi Partners Ltd",
+     "Type": "Spouse salary",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 1,
+    "page": 7,
+    "cells": {
+     "Source": "CCHC Partners LLC",
+     "Type": "Spouse Self employment income",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 2,
+    "page": 7,
+    "cells": {
+     "Source": "Community Capital Holdings Corp",
+     "Type": "Spouse Self Employment income",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 3,
+    "page": 7,
+    "cells": {
+     "Source": "Community Capital Holdings Corp",
+     "Type": "Spouse salary",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 7,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Trust Bank F/K/A Suntrust Mortgage Inc.",
+     "Date Incurred": "December 2005",
+     "Type": "Mortgage on personal residence Weston FL",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 7,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Trust Bank F/K/A Suntrust Bank",
+     "Date Incurred": "March 2005",
+     "Type": "Home Equity line of credit on personal residence Weston FL",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 7,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Claremont Savings Bank",
+     "Date Incurred": "Septmeber 2021",
+     "Type": "Mortgage on persnal residence Newbury NH",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 7,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Interfirst",
+     "Date Incurred": "January 2022",
+     "Type": "Mortgage on personal residence in Weston FL",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Date": "December 2004",
+     "Parties To": "Myself and the State of Florida",
+     "Terms of Agreement": "Defined Benefit Pension Plan.. Monthly retirement benefit at age 62 to be determined"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Source": "American Israel Education Foundation",
+     "Start Date": "02/19/2022",
+     "End Date": "02/27/2022",
+     "Itinerary": "Fort Lauderdale (FLL) - Tel Aviv (TLV) - Washington, DC (DCA)",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 58,
+  "transactions": 18,
+  "earned_income": 4,
+  "liabilities": 4,
+  "positions": 0,
+  "agreements": 1,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

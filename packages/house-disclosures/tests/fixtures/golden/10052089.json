@@ -1,0 +1,661 @@
+{
+ "doc_id": "10052089",
+ "kind": "annual",
+ "reason": "Schedule B date given as 'Monthly'",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10052089",
+  "filer_name": "Hon. Michael Waltz",
+  "state_district": "FL06",
+  "filing_date": "2023-08-13",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 49,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Bitcoin",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Cryptocurrency",
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "BoodleAI",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": null,
+   "location": null,
+   "description": "Simple Agreement For Future Equity (SAFE)",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "Cresset-Diversified QOZ Fund II LP",
+   "asset_type": "HE",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Cresset Investment Account",
+   "location": null,
+   "description": "Excepted investment fund",
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "owner": "self",
+   "asset": "Virtus Asset Trust - Virtus Seix Floating Rate High Income Fund (SAMBX)",
+   "asset_type": "MF",
+   "ticker": "SAMBX",
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "Cresset Investment Account",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 2,
+   "owner": "self",
+   "asset": "Wise Origin Bitcoin Index Fund I, LP",
+   "asset_type": "HE",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Cresset Investment Account",
+   "location": null,
+   "description": "Excepted Investment Fund",
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 2,
+   "owner": "self",
+   "asset": "SPDR S&P 500 ETF Trust (SPY)",
+   "asset_type": "OP",
+   "ticker": "SPY",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Fidelity Brokerage",
+   "location": null,
+   "description": "SPDR S&P 500 ETF Trust (SPY), Jun. 16, 2023, $335, Put",
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 3,
+   "owner": "self",
+   "asset": "SPDR S&P 500 ETF Trust (SPY)",
+   "asset_type": "OP",
+   "ticker": "SPY",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Fidelity Brokerage",
+   "location": null,
+   "description": "SPDR S&P 500 ETF Trust (SPY), Dec. 5, 2023, $355, Put",
+   "comments": null
+  },
+  {
+   "index": 33,
+   "page": 3,
+   "owner": "self",
+   "asset": "Fidelity Sweep Account",
+   "asset_type": "IH",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Fidelity IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 34,
+   "page": 4,
+   "owner": "self",
+   "asset": "iShares Core S&P Mid-Cap ETF (IJH)",
+   "asset_type": "EF",
+   "ticker": "IJH",
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Fidelity IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 47,
+   "page": 4,
+   "owner": "self",
+   "asset": "Publishing Agreement with Potomac Books for \"Warrior Diplomat: A Green Beret's Battles from Washingt",
+   "asset_type": "IP",
+   "ticker": null,
+   "value_min": null,
+   "value_max": null,
+   "income_types": [
+    "Royalties"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": null,
+   "location": null,
+   "description": "Royalties are paid to filer directly via University of Nebraska Press",
+   "comments": null
+  },
+  {
+   "index": 48,
+   "page": 5,
+   "owner": "spouse",
+   "asset": "USAA Savings Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": null,
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 5,
+    "cells": {
+     "Asset": "Cresset Investment Account ⇒ iShares National Muni Bond ETF (MUB) [MF]",
+     "Date": "12/5/2022",
+     "Tx. Type": "P",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 5,
+    "cells": {
+     "Asset": "Cresset Investment Account ⇒ MainStay MacKay High Yield Municipal Bond Fund (MMHIX) [MF]",
+     "Date": "02/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 5,
+    "cells": {
+     "Asset": "Cresset Investment Account ⇒ Starwood Real Estate Investment Trust Class I [HE]",
+     "Date": "Monthly",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 5,
+    "cells": {
+     "Asset": "Cresset Investment Account ⇒ Virtus Asset Trust - Virtus Seix Floating Rate High Income Fund (SAMBX) [MF]",
+     "Date": "05/18/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 5,
+    "cells": {
+     "Asset": "Cresset Investment Account ⇒ Wise Origin Bitcoin Index Fund I, LP [HE]",
+     "Date": "01/19/2022",
+     "Tx. Type": "P",
+     "Amount": "$50,001 - $100,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Akre Focus Fund (AKRIX) [MF]",
+     "Date": "10/4/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Akre Focus Fund (AKRIX) [MF]",
+     "Date": "11/17/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Cliffwater Corporate Lending Fund (CCLFX) [MF]",
+     "Date": "05/17/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Cliffwater Corporate Lending Fund (CCLFX) [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ iShares Core S&P Mid-Cap ETF (IJH) [EF]",
+     "Date": "10/5/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 5,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ iShares Russell 1000 Growth ETF (IWF) [EF]",
+     "Date": "11/18/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ JP Morgan Equity Income Fund Cl A (OIEIX) [MF]",
+     "Date": "10/4/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Nuveen All-American Municipal Bond Fund Class I (FAARX) [MF]",
+     "Date": "06/3/2022",
+     "Tx. Type": "P",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Nuveen All-American Municipal Bond Fund Class I (FAARX) [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Nuveen Preferred Securities & Income Fund Class I (NPSRX) [MF]",
+     "Date": "02/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Nuveen Preferred Securities & Income Fund Class I (NPSRX) [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Schwab U.S. Large-Cap Value ETF (SCHV) [EF]",
+     "Date": "12/12/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "04/28/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Jun. 16, 2023, $470, Call"
+    }
+   },
+   {
+    "index": 18,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "04/28/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Jun. 16, 2023, $335, Put"
+    }
+   },
+   {
+    "index": 19,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "04/28/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Jun. 16, 2023, $395, Put"
+    }
+   },
+   {
+    "index": 20,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "10/6/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Dec. 15, 2023, $440, Call"
+    }
+   },
+   {
+    "index": 21,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "10/6/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Dec. 15, 2023, $355, Put"
+    }
+   },
+   {
+    "index": 22,
+    "page": 6,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 (SPY) [OP]",
+     "Date": "10/6/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000",
+     "description": "SPDR S&P 500 ETF Trust (SPY), Dec. 15, 2023, $300, Put"
+    }
+   },
+   {
+    "index": 23,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ SPDR S&P 500 ETF Trust (SPY) [EF]",
+     "Date": "Quarterly",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 24,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Intermediate Term Tax Exempt (VWIUX) [MF]",
+     "Date": "02/16/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 25,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Intermediate Term Tax Exempt (VWIUX) [MF]",
+     "Date": "04/11/2023",
+     "Tx. Type": "S (partial)",
+     "Amount": "$50,001 - $100,000"
+    }
+   },
+   {
+    "index": 26,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Intermediate Term Tax Exempt (VWIUX) [MF]",
+     "Date": "12/2/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 27,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Mega Cap Growth Index Fund (MGK) [EF]",
+     "Date": "10/5/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 28,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Short Term Tax Exempt Admiral (VWSUX) [MF]",
+     "Date": "02/2/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 29,
+    "page": 7,
+    "cells": {
+     "Asset": "Fidelity Brokerage ⇒ Vanguard Short Term Tax Exempt Admiral (VWSUX) [MF]",
+     "Date": "04/11/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$50,001 - $100,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Source": "BRAVE BOOKS, LLC",
+     "Type": "Royalties",
+     "Amount": "$11,000.00"
+    }
+   },
+   {
+    "index": 1,
+    "page": 8,
+    "cells": {
+     "Source": "Julia Nesheiwat LLC",
+     "Type": "Spouse consulting fees",
+     "Amount": "N/A"
+    }
+   },
+   {
+    "index": 2,
+    "page": 8,
+    "cells": {
+     "Source": "TC Energy",
+     "Type": "Spouse salary",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Creditor": "Village Capital",
+     "Date Incurred": "August 2020",
+     "Type": "Mortgage",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 8,
+    "cells": {
+     "Owner": "SP",
+     "Creditor": "Nelnet",
+     "Date Incurred": "May 1998",
+     "Type": "Student loans",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 8,
+    "cells": {
+     "Owner": "SP",
+     "Creditor": "USAA",
+     "Date Incurred": "January 2015",
+     "Type": "Credit card",
+     "Amount of Liability": "$10,000 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 8,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Fidelity",
+     "Date Incurred": "June 2022",
+     "Type": "Margin loan",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   }
+  ],
+  "positions": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Position": "Directors",
+     "Name of Organization": "Arms Wide Open Foundation"
+    }
+   },
+   {
+    "index": 1,
+    "page": 8,
+    "cells": {
+     "Position": "Member",
+     "Name of Organization": "Warrior Diplomat, LLC"
+    }
+   }
+  ],
+  "agreements": [
+   {
+    "index": 0,
+    "page": 9,
+    "cells": {
+     "Date": "June 2012",
+     "Parties To": "Potomac Books; Filer",
+     "Terms of Agreement": "Publishing agreement to earn royalties from sales of \"Warrior Diplomat\" - also described on Schedule A"
+    }
+   },
+   {
+    "index": 1,
+    "page": 9,
+    "cells": {
+     "Date": "January 2022",
+     "Parties To": "Brave Books, LLC; Filer",
+     "Terms of Agreement": "Publishing agreement to earn royalties from book sales - also described on Schedule A"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 49,
+  "transactions": 40,
+  "earned_income": 3,
+  "liabilities": 4,
+  "positions": 2,
+  "agreements": 2,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

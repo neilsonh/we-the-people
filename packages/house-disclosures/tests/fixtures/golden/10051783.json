@@ -1,0 +1,490 @@
+{
+ "doc_id": "10051783",
+ "kind": "annual",
+ "reason": "income 'Not Applicable'",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10051783",
+  "filer_name": "Hon. Blake Moore",
+  "state_district": "UT01",
+  "filing_date": "2023-08-11",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 91,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Cash Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Capital Gains",
+    "Interest"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Blue Crimson, LLC",
+   "location": null,
+   "description": "Real estate property investment firm.",
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "Medica Santa Carmen Impact Investment",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "Cicero Impact Capital - Impact Investment Fund",
+   "location": "Queretaro, MX",
+   "description": "Impact Investment Fund invested in the Medica Santa Carmen medical facility in Mexico City, MX.",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "R&S Boyer Family, L.C.",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": null,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": "H. Roger Boyer Family Partnership, LTD.",
+   "location": "Salt Lake City, UT, US",
+   "description": "Commercial investments",
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "AAPL - Apple Inc.",
+   "asset_type": "OP",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio",
+   "location": null,
+   "description": "Strike: $105.00 Expiration: 3/17/2023 Call",
+   "comments": "Transferred to the Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 5,
+   "page": 2,
+   "owner": "self",
+   "asset": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share (BABA)",
+   "asset_type": "ST",
+   "ticker": "BABA",
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio",
+   "location": null,
+   "description": null,
+   "comments": "Transferred to the Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 15,
+   "page": 2,
+   "owner": "self",
+   "asset": "iShares Ultra Short-Term Bond ETF (ICSH)",
+   "asset_type": "EQ",
+   "ticker": "ICSH",
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio",
+   "location": null,
+   "description": null,
+   "comments": "Transferred to the Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 16,
+   "page": 3,
+   "owner": "self",
+   "asset": "IWM - iShares Russell 2000 ETF",
+   "asset_type": "OP",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio",
+   "location": null,
+   "description": "Strike: $115.00 Expiration: 12/16/2022 Call",
+   "comments": "Transferred to the Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 26,
+   "page": 3,
+   "owner": "self",
+   "asset": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share (BABA)",
+   "asset_type": "ST",
+   "ticker": "BABA",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA IRA (BM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 27,
+   "page": 4,
+   "owner": "self",
+   "asset": "Alphabet Inc. - Class C Capital Stock (GOOG)",
+   "asset_type": "ST",
+   "ticker": "GOOG",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA IRA (BM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 40,
+   "page": 4,
+   "owner": "self",
+   "asset": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share (BABA)",
+   "asset_type": "ST",
+   "ticker": "BABA",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA ROTH IRA (BM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 41,
+   "page": 5,
+   "owner": "self",
+   "asset": "Amazon.com, Inc. (AMZN)",
+   "asset_type": "ST",
+   "ticker": "AMZN",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA ROTH IRA (BM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 51,
+   "page": 5,
+   "owner": "self",
+   "asset": "Walt Disney Company (DIS)",
+   "asset_type": "ST",
+   "ticker": "DIS",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA ROTH IRA (BM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 52,
+   "page": 6,
+   "owner": "self",
+   "asset": "Apple Inc. (AAPL)",
+   "asset_type": "ST",
+   "ticker": "AAPL",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Iron Gate GA Brokerage Portfolio ⇒ IGGA ROTH IRA (JM)",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 62,
+   "page": 6,
+   "owner": "self",
+   "asset": "Residential Rental Property",
+   "asset_type": "RP",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Rent"
+   ],
+   "income_min": 15001,
+   "income_max": 50000,
+   "subholding_of": null,
+   "location": "South Jordan / Salt Lake County, UT, US",
+   "description": "Residential rental property (single family home).",
+   "comments": null
+  },
+  {
+   "index": 63,
+   "page": 7,
+   "owner": "self",
+   "asset": "ARTMX - ARTISAN MID CAP",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Soltis Brokerage Portfolio",
+   "location": null,
+   "description": null,
+   "comments": "Transferred to The Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 73,
+   "page": 7,
+   "owner": "self",
+   "asset": "JP Morgan Ultra-Short Income Exchange-Traded Fund (JPST)",
+   "asset_type": "EF",
+   "ticker": "JPST",
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Soltis Brokerage Portfolio",
+   "location": null,
+   "description": null,
+   "comments": "Transferred to The Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 74,
+   "page": 8,
+   "owner": "self",
+   "asset": "MWTTX - METROPOLITAN WEST TOT RETURN BOND CL I-2",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Soltis Brokerage Portfolio",
+   "location": null,
+   "description": null,
+   "comments": "Transferred to The Blake D. Moore Blind Trust"
+  },
+  {
+   "index": 83,
+   "page": 8,
+   "owner": "self",
+   "asset": "FDRXX - FIDELITY GOVERNMENT CASH RESERVES",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Soltis IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 84,
+   "page": 9,
+   "owner": "self",
+   "asset": "First Trust Lunt U.S. Factor Rotation ETF (FCTR)",
+   "asset_type": "EF",
+   "ticker": "FCTR",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Soltis IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 90,
+   "page": 9,
+   "owner": "self",
+   "asset": "Wells Fargo Personal Savings Account",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 0,
+   "income_max": 0,
+   "subholding_of": null,
+   "location": null,
+   "description": "Savings Account",
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 9,
+    "cells": {
+     "Asset": "Iron Gate GA Brokerage Portfolio ⇒ Apple Inc. (AAPL) [ST]",
+     "Date": "01/21/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 9,
+    "cells": {
+     "Asset": "my529 ⇒ 529 Account - DC4 ⇒ UTANX - Target Enrollment 2040/2041 [5P]",
+     "Date": "03/15/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000",
+     "location": "UT"
+    }
+   },
+   {
+    "index": 2,
+    "page": 9,
+    "cells": {
+     "Asset": "my529 ⇒ 529 Account - DC4 ⇒ UTANX - Target Enrollment 2040/2041 [5P]",
+     "Date": "01/3/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000",
+     "location": "UT"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 10,
+    "cells": {
+     "Creditor": "Specialized Loan Servicing",
+     "Date Incurred": "January 2022",
+     "Type": "Mortgage on Residential Property",
+     "Amount of Liability": "$50,001 - $100,000"
+    }
+   }
+  ],
+  "positions": [
+   {
+    "index": 0,
+    "page": 10,
+    "cells": {
+     "Position": "Board member (uncompensated)",
+     "Name of Organization": "Raise the Future"
+    }
+   },
+   {
+    "index": 1,
+    "page": 10,
+    "cells": {
+     "Position": "Board member (uncompensated)",
+     "Name of Organization": "Utah Sports Commission"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 10,
+    "cells": {
+     "Source": "American Israel Education Foundation (AIEF)",
+     "Start Date": "02/18/2022",
+     "End Date": "02/26/2022",
+     "Itinerary": "Salt Lake City - Tel Aviv - Salt Lake City",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 91,
+  "transactions": 3,
+  "earned_income": 0,
+  "liabilities": 1,
+  "positions": 2,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

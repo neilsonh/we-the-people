@@ -1,0 +1,13 @@
+{"updated": "2025-03-04T03:45:00+00:00", "reports": [
+ {"id": "aaaaaaaa-1111-2222-3333-444444444444", "name": "Sue Q Sen", "first": "Sue Q", "last": "Sen", "filed": "2025-02-14",
+  "url": "https://efdsearch.senate.gov/search/view/ptr/aaaaaaaa-1111-2222-3333-444444444444/", "title": "Periodic Transaction Report for 02/14/2025",
+  "trades": [
+   {"date": "2025-01-30", "owner": "Self", "ticker": null, "asset": "AAPL - Apple Inc. - Common Stock", "asset_type": "Stock", "type": "Sale (Partial)", "lo": 50001.0, "hi": 100000.0},
+   {"date": "2025-01-31", "owner": "Spouse", "ticker": "MSFT", "asset": "Microsoft Corp", "asset_type": "Stock", "type": "Purchase", "lo": 1001.0, "hi": 15000.0},
+   {"date": "2025-02-03", "owner": "Joint", "ticker": null, "asset": "PENNSYLVANIA ST GO\n            ", "asset_type": "Municipal Security", "type": "Purchase", "lo": 1000001.0, "hi": 1000001.0}]},
+ {"id": "bbbbbbbb-1111-2222-3333-444444444444", "name": "Timothy E Scott", "first": "Timothy E", "last": "Scott", "filed": "2025-02-20",
+  "url": "https://efdsearch.senate.gov/search/view/paper/bbbbbbbb-1111-2222-3333-444444444444/", "title": "Periodic Transaction Report (paper)", "trades": []},
+ {"id": "cccccccc-1111-2222-3333-444444444444", "name": "Pat Nobody", "first": "Pat", "last": "Nobody", "filed": "2025-03-01",
+  "url": "https://efdsearch.senate.gov/search/view/ptr/cccccccc-1111-2222-3333-444444444444/", "title": "Periodic Transaction Report for 03/01/2025",
+  "trades": [{"date": "2025-02-25", "owner": "Child", "ticker": "NVDA", "asset": "NVIDIA Corp", "asset_type": "Stock Option", "type": "Exchange", "lo": 15001.0, "hi": 50000.0}]}
+]}

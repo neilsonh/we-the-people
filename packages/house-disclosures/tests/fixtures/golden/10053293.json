@@ -1,0 +1,468 @@
+{
+ "doc_id": "10053293",
+ "kind": "annual",
+ "reason": "tickers written in square brackets",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10053293",
+  "filer_name": "Hon. Ashley Hinson Arenholz",
+  "state_district": "IA02",
+  "filing_date": "2023-08-13",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 77,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "AMER FUNDS CAPITAL WORLD GROWTH & INCOME FUND CL A [CWGIX]",
+   "asset_type": "MF",
+   "ticker": "CWGIX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Ashley E Hinson Revocable Trust",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "SPDR INDEX SHARES EMERG MARKT [SPEM]",
+   "asset_type": "EF",
+   "ticker": "SPEM",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [1]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "SPDR PORTFOLIO DVLPD WRLD EX-US [SPDW]",
+   "asset_type": "EF",
+   "ticker": "SPDW",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [1]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "VANGUARD SMALL CAP [VB]",
+   "asset_type": "EF",
+   "ticker": "VB",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [1]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "ARK INNOVATION [ARKK]",
+   "asset_type": "EF",
+   "ticker": "ARKK",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [2]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 21,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "VANGUARD CONSUMER STAPLES [VDC]",
+   "asset_type": "EF",
+   "ticker": "VDC",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [2]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 22,
+   "page": 3,
+   "owner": "spouse",
+   "asset": "VANGUARD FINANCIALS [VFH]",
+   "asset_type": "EF",
+   "ticker": "VFH",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "CHARLES SCHWAB BROKERAGE ACCOUNT [2]",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 35,
+   "page": 3,
+   "owner": "self",
+   "asset": "MFS NEW DISCOVERY FUND CLASS A [MNDAX]",
+   "asset_type": "EF",
+   "ticker": "MNDAX",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Roth IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 36,
+   "page": 4,
+   "owner": "spouse",
+   "asset": "VANGUARD EXTENDED MARKET [VXF]",
+   "asset_type": "EF",
+   "ticker": "VXF",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Roth IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 49,
+   "page": 4,
+   "owner": "self",
+   "asset": "ISHARES U.S. HEALTHCARE ETF [IYH]",
+   "asset_type": "EF",
+   "ticker": "IYH",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Traditional IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 50,
+   "page": 5,
+   "owner": "self",
+   "asset": "PROSHARES S&P 500 ARISTOCRATS [NOBL]",
+   "asset_type": "EF",
+   "ticker": "NOBL",
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Traditional IRA",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 63,
+   "page": 5,
+   "owner": "dependent",
+   "asset": "STATE STREET S&P 500 INDEX N [SVSPX]",
+   "asset_type": "MF",
+   "ticker": "SVSPX",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Uniform Transfer to Minors - Jax",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 64,
+   "page": 6,
+   "owner": "dependent",
+   "asset": "VANGUARD S&P 500 ETF [VOO]",
+   "asset_type": "EF",
+   "ticker": "VOO",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Uniform Transfer to Minors - Jax",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 76,
+   "page": 6,
+   "owner": "dependent",
+   "asset": "VANGUARD TOTAL STOCK MARKET [VTI]",
+   "asset_type": "MF",
+   "ticker": "VTI",
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Uniform Transfer to Minors - Max",
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ FPA CRESCENT [FPACX] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ INVESCO DEVELOPING MARKETS Y [ODVYX] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ MATTHEWS ASIA DIVIDEND INVESTOR [MAPIX] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ MFS INTERNATIONAL INTRINSIC VALUE I [MINIX] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ STATE STREET S&P 500 INDEX N [SVSPX] [EF]",
+     "Owner": "SP",
+     "Date": "03/17/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD EXTENDED MARKET [VXF] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD FTSE DEVELOPED [VEA] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD S&P 500 ETF [VOO] [EF]",
+     "Owner": "SP",
+     "Date": "03/18/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD S&P 500 ETF [VOO] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD SMALL CAP VALUE [VBR] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VANGUARD VALUE [VTV] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 7,
+    "cells": {
+     "Asset": "Roth IRA ⇒ VGRD FTSE ALL WRLD EX US SML CAP ETF [VSS] [EF]",
+     "Owner": "SP",
+     "Date": "03/16/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Source": "TRANSPORTATION RISK SPECIALIST · ELLIOT-HARTMAN AGENCY",
+     "Type": "SALARY (SPOUSE)",
+     "Amount": "N/A"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Creditor": "IOWA BANKERS MORTGAGE CORP.",
+     "Date Incurred": "MAY 2017",
+     "Type": "MORTGAGE",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 8,
+    "cells": {
+     "Source": "AMERICAN ISRAEL EDUCATION FOUNDATION",
+     "Start Date": "02/18/2022",
+     "End Date": "02/26/2022",
+     "Itinerary": "CEDAR RAPIDS, IA - NEWARK, NJ - TEL AVIV, ISRAEL - CEDAR RAPIDS, IA",
+     "Days at Own Exp.": "0"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 77,
+  "transactions": 12,
+  "earned_income": 1,
+  "liabilities": 1,
+  "positions": 0,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>we-the-people.daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{REPO}}/collector/.venv/bin/python</string>
+        <string>-u</string>
+        <string>run.py</string>
+        <string>daily</string>
+        <string>--minutes</string>
+        <string>240</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>{{REPO}}/collector</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>WE_THE_PEOPLE_DATA</key>
+        <string>{{DATA}}</string>
+    </dict>
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key>
+            <integer>4</integer>
+            <key>Minute</key>
+            <integer>30</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>19</integer>
+            <key>Minute</key>
+            <integer>30</integer>
+        </dict>
+    </array>
+    <key>StandardOutPath</key>
+    <string>{{DATA}}/logs/daily.log</string>
+    <key>StandardErrorPath</key>
+    <string>{{DATA}}/logs/daily.log</string>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>LowPriorityIO</key>
+    <true/>
+</dict>
+</plist>

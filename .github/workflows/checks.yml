@@ -1,0 +1,52 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff format --check --diff
+      - run: uvx ruff check --output-format=github
+
+  python-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: collector, root: collector, install: "-r requirements.txt", top: "" }
+          - { name: scraper, root: packages/scraper, install: "-e .", top: "" }
+          - { name: house-disclosures, root: packages/house-disclosures, install: "-e .", top: "-t ." }
+    name: tests (${{ matrix.name }})
+    defaults:
+      run:
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv -p 3.13 .venv
+      - run: uv pip install -p .venv/bin/python ${{ matrix.install }}
+      - run: .venv/bin/python -m unittest discover -s tests ${{ matrix.top }}
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test

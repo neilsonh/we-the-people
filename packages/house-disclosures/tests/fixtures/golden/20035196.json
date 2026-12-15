@@ -1,0 +1,55 @@
+{
+ "doc_id": "20035196",
+ "kind": "ptr",
+ "reason": "Deleted filing status",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20035196",
+  "filer_name": "Hon. Kevin Hern",
+  "state_district": "OK01",
+  "filing_date": "2026-08-12",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 2,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "joint",
+   "asset": "Organon & Co. Common Stock (OGN)",
+   "asset_type": "ST",
+   "ticker": "OGN",
+   "transaction_type": "sale",
+   "trade_date": "2026-08-05",
+   "notification_date": "2026-08-05",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "Amended",
+   "subholding_of": "Hern Family Revocable Trust",
+   "description": null,
+   "comments": null,
+   "location": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "joint",
+   "asset": "Versant Media Group, Inc. - Class A Common Stock (VSNT)",
+   "asset_type": "ST",
+   "ticker": "VSNT",
+   "transaction_type": "sale",
+   "trade_date": "2026-08-05",
+   "notification_date": "2026-08-05",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "Deleted",
+   "subholding_of": "Hern Family Foundation",
+   "description": null,
+   "comments": null,
+   "location": null
+  }
+ ]
+}

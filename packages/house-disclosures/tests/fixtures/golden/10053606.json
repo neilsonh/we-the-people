@@ -1,0 +1,874 @@
+{
+ "doc_id": "10053606",
+ "kind": "annual",
+ "reason": "Schedule B '(partial)' on its own line",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10053606",
+  "filer_name": "Hon. Chrissy Houlahan",
+  "state_district": "PA06",
+  "filing_date": "2023-05-14",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 23,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "joint",
+   "asset": "Ardent Credit Union",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Bank Accounts",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "joint",
+   "asset": "Wells Fargo",
+   "asset_type": "BA",
+   "ticker": null,
+   "value_min": 1,
+   "value_max": 1000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Bank Accounts",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Discovery Growth Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 3,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Discovery Value Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Emerging Markets Portfolio",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Intl Strategic Equities",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 6,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Small Cap Core Portfolio",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 7,
+   "page": 1,
+   "owner": "joint",
+   "asset": "AB Sustain Global Theme",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 8,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Bernstein Diversified Municipal Portfolio",
+   "asset_type": "GS",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 2501,
+   "income_max": 5000,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 9,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Ishares Core Intl Stock ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 10,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Tax Aware Overlay A",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Dividends",
+    "Interest"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 11,
+   "page": 2,
+   "owner": "joint",
+   "asset": "Tax Aware Overlay B",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Bart and Christina Houlahan 03694",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 12,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Wealth Appreciation Strategy",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Barton W Houlahan IRA Rollover",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 13,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AllianceBernstein All Market R Class",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 2501,
+   "income_max": 5000,
+   "subholding_of": "Barton W Houlahan IRA Rollover",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 14,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Discovery Growth Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 15,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Discovery Value Fund",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 16,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Emerging Markets Portfolio",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 17,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Intl Strategic Equities",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 18,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Small Cap Core Portfolio",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 19,
+   "page": 2,
+   "owner": "spouse",
+   "asset": "AB Sustain Global Theme",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Capital Gains"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Barton W. Houlahan Irrevocable Trust 33482",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 20,
+   "page": 2,
+   "owner": "self",
+   "asset": "AB All Market Class",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 2501,
+   "income_max": 5000,
+   "subholding_of": "Christina J Houlahan IRA 13743",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 21,
+   "page": 2,
+   "owner": "self",
+   "asset": "AB Wealth Appreciation Strategy",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 100001,
+   "value_max": 250000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "Christina J Houlahan IRA 13743",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 22,
+   "page": 2,
+   "owner": "self",
+   "asset": "Bernstein Diversified Municipal Portfolio",
+   "asset_type": "GS",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1,
+   "income_max": 200,
+   "subholding_of": "Christina J Houlahan Trust 50974",
+   "location": null,
+   "description": null,
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Discovery Growth Fund [MF]",
+     "Owner": "JT",
+     "Date": "10/28/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Discovery Value Fund [MF]",
+     "Owner": "JT",
+     "Date": "10/28/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Emerging Markets Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "12/19/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Intl Strategic Equities [MF]",
+     "Owner": "JT",
+     "Date": "12/9/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Intl Strategic Equities [MF]",
+     "Owner": "JT",
+     "Date": "12/19/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Intl Strategic Equities [MF]",
+     "Owner": "JT",
+     "Date": "01/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Intl Strategic Equities [MF]",
+     "Owner": "JT",
+     "Date": "10/24/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Sustain Global Theme [MF]",
+     "Owner": "JT",
+     "Date": "12/8/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ AB Sustain Global Theme [MF]",
+     "Owner": "JT",
+     "Date": "12/8/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "04/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 3,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Bernstein Diversified Municipal Portfolio [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$50,001 - $100,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Ishares Core Intl Stock ETF [MF]",
+     "Owner": "JT",
+     "Date": "10/24/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay A [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay A [MF]",
+     "Owner": "JT",
+     "Date": "12/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 18,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay A [MF]",
+     "Owner": "JT",
+     "Date": "04/19/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 19,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay B [MF]",
+     "Owner": "JT",
+     "Date": "04/19/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 20,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay B [MF]",
+     "Owner": "JT",
+     "Date": "04/19/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 21,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay B [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 22,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay B [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 23,
+    "page": 4,
+    "cells": {
+     "Asset": "Bart and Christina Houlahan 03694 ⇒ Tax Aware Overlay B [MF]",
+     "Owner": "JT",
+     "Date": "09/12/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$50,001 - $100,000"
+    }
+   },
+   {
+    "index": 24,
+    "page": 4,
+    "cells": {
+     "Asset": "Barton W Houlahan IRA Rollover ⇒ AB All Market Class [MF]",
+     "Owner": "SP",
+     "Date": "12/7/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 25,
+    "page": 4,
+    "cells": {
+     "Asset": "Barton W Houlahan IRA Rollover ⇒ AB Wealth Appreciation Strategy [MF]",
+     "Owner": "SP",
+     "Date": "12/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 26,
+    "page": 5,
+    "cells": {
+     "Asset": "Barton W. Houlahan Irrevocable Trust 33482 ⇒ AB Discovery Growth Fund [MF]",
+     "Owner": "SP",
+     "Date": "10/10/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 27,
+    "page": 5,
+    "cells": {
+     "Asset": "Barton W. Houlahan Irrevocable Trust 33482 ⇒ AB Discovery Value Fund [MF]",
+     "Owner": "SP",
+     "Date": "10/10/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 28,
+    "page": 5,
+    "cells": {
+     "Asset": "Barton W. Houlahan Irrevocable Trust 33482 ⇒ AB Intl Strategic Equities [MF]",
+     "Owner": "SP",
+     "Date": "12/12/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 29,
+    "page": 5,
+    "cells": {
+     "Asset": "Barton W. Houlahan Irrevocable Trust 33482 ⇒ AB Sustain Global Theme [MF]",
+     "Owner": "SP",
+     "Date": "12/8/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   }
+  ],
+  "earned_income": [
+   {
+    "index": 0,
+    "page": 5,
+    "cells": {
+     "Source": "B Lab",
+     "Type": "Spouse Salary",
+     "Amount": "$205,471.00"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 5,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Ardent Credit Union",
+     "Date Incurred": "September 2020",
+     "Type": "Mortgage of Primary Residence",
+     "Amount of Liability": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 5,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Ardent Credit Union",
+     "Date Incurred": "September 2022",
+     "Type": "Mortgage on Second Home",
+     "Amount of Liability": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 5,
+    "cells": {
+     "Owner": "JT",
+     "Creditor": "Barclays Bank Mastercard",
+     "Date Incurred": "December 2022",
+     "Type": "Credit Card Debt for new Boiler and Water Heater",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   }
+  ],
+  "travel": [
+   {
+    "index": 0,
+    "page": 6,
+    "cells": {
+     "Source": "Climate Solutions Foundation",
+     "Start Date": "11/9/2022",
+     "End Date": "11/13/2022",
+     "Itinerary": "Newark, NJ - Sharm El- Shiekh, Egypt - Newark, NJ",
+     "Days at Own Exp.": "0",
+     "comments": "Trip to COP 27 as the co-chair of the bi-partisan Climate Solutions Caucus"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 23,
+  "transactions": 34,
+  "earned_income": 1,
+  "liabilities": 3,
+  "positions": 0,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 1,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}

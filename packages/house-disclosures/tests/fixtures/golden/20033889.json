@@ -1,0 +1,37 @@
+{
+ "doc_id": "20033889",
+ "kind": "ptr",
+ "reason": "trade date after notification (typo)",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": true,
+ "header": {
+  "kind": "ptr",
+  "filing_id": "20033889",
+  "filer_name": "Hon. Steve Cohen",
+  "state_district": "TN09",
+  "filing_date": "2026-02-09",
+  "filing_type": null,
+  "filing_year": null
+ },
+ "row_count": 1,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "self",
+   "asset": "Sony Group Corporation American Depositary Shares (SONY)",
+   "asset_type": "ST",
+   "ticker": "SONY",
+   "transaction_type": "purchase",
+   "trade_date": "2026-12-26",
+   "notification_date": "2026-01-21",
+   "amount_min": 1001,
+   "amount_max": 15000,
+   "filing_status": "New",
+   "subholding_of": "Stephens SEP IRA",
+   "description": null,
+   "comments": null,
+   "location": null
+  }
+ ]
+}

@@ -1,0 +1,939 @@
+{
+ "doc_id": "10052228",
+ "kind": "annual",
+ "reason": "Schedule B rows split across pages",
+ "verified": "visual: values checked against rendered pages by independent reviewers (2 passes)",
+ "pdf_in_repo": false,
+ "header": {
+  "kind": "annual",
+  "filing_id": "10052228",
+  "filer_name": "Hon. David Trone",
+  "state_district": "MD06",
+  "filing_date": "2023-05-15",
+  "filing_type": "Annual Report",
+  "filing_year": 2022
+ },
+ "row_count": 114,
+ "rows": [
+  {
+   "index": 0,
+   "page": 1,
+   "owner": "spouse",
+   "asset": "Fidelity Government Money Market",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "A.M. Trust",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 1,
+   "page": 1,
+   "owner": "self",
+   "asset": "Arizona Fine Wine and Spirits LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 1000001,
+   "income_max": 5000000,
+   "subholding_of": null,
+   "location": "Tucson, AZ, US",
+   "description": "alcoholic beverage retailer; Arizona",
+   "comments": null
+  },
+  {
+   "index": 2,
+   "page": 1,
+   "owner": "self",
+   "asset": "California Fine Wine & Spirits LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 1000001,
+   "income_max": 5000000,
+   "subholding_of": null,
+   "location": "San Jose, CA, US",
+   "description": "alcoholic beverage retailer; California",
+   "comments": "Zero value based on end-of-year book value of non-publicly traded company"
+  },
+  {
+   "index": 4,
+   "page": 1,
+   "owner": "self",
+   "asset": "Colorado Fine Wines & Spirits, LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "S Corporation Income"
+   ],
+   "income_min": 1000001,
+   "income_max": 5000000,
+   "subholding_of": null,
+   "location": "Denver, CO, US",
+   "description": "underlying investment in H & N Enterprise, Inc.",
+   "comments": null
+  },
+  {
+   "index": 5,
+   "page": 2,
+   "owner": "self",
+   "asset": "Connecticut Fine Wine and Spirits, LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 1000001,
+   "value_max": 5000000,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Norwalk, CT, US",
+   "description": "alcoholic beverage retailer; Connecticut",
+   "comments": null
+  },
+  {
+   "index": 14,
+   "page": 2,
+   "owner": "self",
+   "asset": "GFWS Holdings, Inc.",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Bethesda, MD, US",
+   "description": "underlying investment in Georgia Fine Wine, LLC",
+   "comments": null
+  },
+  {
+   "index": 15,
+   "page": 3,
+   "owner": "self",
+   "asset": "GFWS Holdings, Inc.",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Interest"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": null,
+   "location": "Bethesda, MD, US",
+   "description": "underlying loan receivable from Retail Services & Systems, Inc.",
+   "comments": null
+  },
+  {
+   "index": 27,
+   "page": 3,
+   "owner": "joint",
+   "asset": "Citigroup Inc. Variable Rate Note",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "JP Morgan Investment Account",
+   "location": null,
+   "description": "Fixed Income",
+   "comments": null
+  },
+  {
+   "index": 28,
+   "page": 4,
+   "owner": "joint",
+   "asset": "Citigroup Inc. Variable Rate Note",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 2501,
+   "income_max": 5000,
+   "subholding_of": "JP Morgan Investment Account",
+   "location": null,
+   "description": "Fixed Income",
+   "comments": null
+  },
+  {
+   "index": 38,
+   "page": 4,
+   "owner": "joint",
+   "asset": "FIDELITY 500 INDEX-INST PRM",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "JP Morgan Investment Account 2",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 39,
+   "page": 5,
+   "owner": "joint",
+   "asset": "FIDELITY INTL INDX-INST PRM",
+   "asset_type": "MF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "JP Morgan Investment Account 2",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 53,
+   "page": 5,
+   "owner": "joint",
+   "asset": "JPMORGAN BETABUILDERS EUROPE ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "JP Morgan Investment Account 2",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 54,
+   "page": 6,
+   "owner": "joint",
+   "asset": "JPMORGAN BETABUILDERS JAPAN ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 500001,
+   "value_max": 1000000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 5001,
+   "income_max": 15000,
+   "subholding_of": "JP Morgan Investment Account 2",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 66,
+   "page": 6,
+   "owner": "joint",
+   "asset": "Cash",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "None"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "JP Morgan Parametric Investment Account",
+   "location": null,
+   "description": "Cash",
+   "comments": "Publicly available investment fund. Investors do not have the ability to exercise control over the financial interests held by the fund."
+  },
+  {
+   "index": 67,
+   "page": 7,
+   "owner": "joint",
+   "asset": "US Large Cap Equity",
+   "asset_type": "HE",
+   "ticker": null,
+   "value_min": 5000001,
+   "value_max": 25000000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends",
+    "Interest"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": "JP Morgan Parametric Investment Account",
+   "location": null,
+   "description": null,
+   "comments": "Publicly available investment fund. Investors do not have the ability to exercise control over the financial interests held by the fund."
+  },
+  {
+   "index": 80,
+   "page": 7,
+   "owner": "spouse",
+   "asset": "JP Morgan BetaBuilders Europe ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 15001,
+   "value_max": 50000,
+   "income_types": [
+    "Capital Gains",
+    "Dividends"
+   ],
+   "income_min": 1001,
+   "income_max": 2500,
+   "subholding_of": "JP Morgan Revocable Trust 3",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 81,
+   "page": 8,
+   "owner": "spouse",
+   "asset": "JP Morgan BetaBuilders Japan ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 50001,
+   "value_max": 100000,
+   "income_types": [
+    "Dividends"
+   ],
+   "income_min": 201,
+   "income_max": 1000,
+   "subholding_of": "JP Morgan Revocable Trust 3",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 94,
+   "page": 8,
+   "owner": "spouse",
+   "asset": "ARK NEXT GENERATION INTERNET ETF",
+   "asset_type": "EF",
+   "ticker": null,
+   "value_min": 0,
+   "value_max": 0,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "JPM Roth IRA 2",
+   "location": null,
+   "description": null,
+   "comments": null
+  },
+  {
+   "index": 95,
+   "page": 9,
+   "owner": "spouse",
+   "asset": "CASH",
+   "asset_type": "OT",
+   "ticker": null,
+   "value_min": 1001,
+   "value_max": 15000,
+   "income_types": [
+    "Tax-Deferred"
+   ],
+   "income_min": null,
+   "income_max": null,
+   "subholding_of": "JPM Roth IRA 2",
+   "location": null,
+   "description": "Cash",
+   "comments": null
+  },
+  {
+   "index": 105,
+   "page": 9,
+   "owner": "self",
+   "asset": "Nevada Fine Wine & Spirits LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Las Vegas, NV, US",
+   "description": "alcoholic beverage retailer; Nevada",
+   "comments": null
+  },
+  {
+   "index": 106,
+   "page": 10,
+   "owner": "self",
+   "asset": "New York Fine Wines & Spirits, LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 5000001,
+   "value_max": 25000000,
+   "income_types": [
+    "Proprietorship Income"
+   ],
+   "income_min": 5000001,
+   "income_max": null,
+   "subholding_of": null,
+   "location": "Westbury, NY, US",
+   "description": "alcoholic beverage retailer; New York",
+   "comments": null
+  },
+  {
+   "index": 113,
+   "page": 10,
+   "owner": "self",
+   "asset": "Wisconsin Fine Wines & Spirits, LLC",
+   "asset_type": "OL",
+   "ticker": null,
+   "value_min": 250001,
+   "value_max": 500000,
+   "income_types": [
+    "Partnership Income"
+   ],
+   "income_min": 100001,
+   "income_max": 1000000,
+   "subholding_of": null,
+   "location": "Brookfield, WI, US",
+   "description": "alcoholic beverage retailer; Wisconsin",
+   "comments": null
+  }
+ ],
+ "schedules": {
+  "transactions": [
+   {
+    "index": 0,
+    "page": 11,
+    "cells": {
+     "Asset": "Focused International Growth Fund ⇒ EAFE Equity [HE]",
+     "Owner": "JT",
+     "Date": "09/29/2022",
+     "Tx. Type": "S",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 11,
+    "cells": {
+     "Asset": "Insurance Trust 1 ⇒ JPM Strat Inc Opp Fd [MF]",
+     "Owner": "SP",
+     "Date": "04/8/2022",
+     "Tx. Type": "S",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account ⇒ ISHARES S&P 500 GROWTH ETF [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,000,001 - $5,000,000"
+    }
+   },
+   {
+    "index": 3,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account ⇒ ISHARES S&P 500 GROWTH ETF [EF]",
+     "Owner": "JT",
+     "Date": "07/25/2022",
+     "Tx. Type": "S",
+     "Amount": "$1,000,001 - $5,000,000"
+    }
+   },
+   {
+    "index": 4,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account ⇒ ISHARES S&P 500 VALUE ETF [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "P",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 5,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account ⇒ ISHARES S&P 500 VALUE ETF [EF]",
+     "Owner": "JT",
+     "Date": "07/25/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 6,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FIDELITY 500 INDEX-INST PRM [MF]",
+     "Owner": "JT",
+     "Date": "01/26/2022",
+     "Tx. Type": "P",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 7,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FIDELITY 500 INDEX-INST PRM [MF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 8,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FIDELITY 500 INDEX-INST PRM [MF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 9,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FIDELITY INTL INDX-INST PRM [MF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 10,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FIDELITY INTL INDX-INST PRM [MF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 11,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ FINANCIAL SELECT SECTOR SPDR [EF]",
+     "Owner": "JT",
+     "Date": "08/2/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 12,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ INDUSTRIAL SELECT SECT SPDR [EF]",
+     "Owner": "JT",
+     "Date": "08/2/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 13,
+    "page": 11,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ INVESCO S&P 500 EQUAL WEIGHT [EF]",
+     "Owner": "JT",
+     "Date": "08/4/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 14,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ INVESCO S&P 500 EQUAL WEIGHT [EF]",
+     "Owner": "JT",
+     "Date": "11/14/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 15,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 16,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 17,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 18,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "01/26/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$50,001 - $100,000"
+    }
+   },
+   {
+    "index": 19,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 20,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$1,001 - $15,000"
+    }
+   },
+   {
+    "index": 21,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 3-7 YEAR TREASURY BO [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 22,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 7-10 YEAR TREASURY B [EF]",
+     "Owner": "JT",
+     "Date": "01/26/2022",
+     "Tx. Type": "S",
+     "Amount": "$100,001 - $250,000"
+    }
+   },
+   {
+    "index": 23,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 7-10 YEAR TREASURY B [EF]",
+     "Owner": "JT",
+     "Date": "03/1/2022",
+     "Tx. Type": "P",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 24,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES 7-10 YEAR TREASURY B [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 25,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES CORE MSCI EAFE ETF [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 26,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES CORE S&P MIDCAP ETF [EF]",
+     "Owner": "JT",
+     "Date": "11/14/2022",
+     "Tx. Type": "P",
+     "Amount": "$250,001 - $500,000"
+    }
+   },
+   {
+    "index": 27,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES NATIONAL MUNI BOND ETF [EF]",
+     "Owner": "JT",
+     "Date": "04/29/2022",
+     "Tx. Type": "P",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 28,
+    "page": 12,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES NATIONAL MUNI BOND ETF [EF]",
+     "Owner": "JT",
+     "Date": "06/9/2022",
+     "Tx. Type": "S",
+     "Amount": "$500,001 - $1,000,000"
+    }
+   },
+   {
+    "index": 29,
+    "page": 13,
+    "cells": {
+     "Asset": "JP Morgan Investment Account 2 ⇒ ISHARES S&P 500 GROWTH ETF [EF]",
+     "Owner": "JT",
+     "Date": "06/23/2022",
+     "Tx. Type": "S (partial)",
+     "Amount": "$100,001 - $250,000"
+    }
+   }
+  ],
+  "liabilities": [
+   {
+    "index": 0,
+    "page": 19,
+    "cells": {
+     "Creditor": "PNC Bank, N.A.",
+     "Date Incurred": "June 2017",
+     "Type": "Business loan",
+     "Amount of Liability": "$1,000,001 - $5,000,000"
+    }
+   },
+   {
+    "index": 1,
+    "page": 19,
+    "cells": {
+     "Creditor": "JP Morgan",
+     "Date Incurred": "December 2022",
+     "Type": "Revolving charge account",
+     "Amount of Liability": "$15,001 - $50,000"
+    }
+   },
+   {
+    "index": 2,
+    "page": 19,
+    "cells": {
+     "Creditor": "JP Morgan",
+     "Date Incurred": "March 2022",
+     "Type": "Line of credit",
+     "Amount of Liability": "$5,000,001 - $25,000,000"
+    }
+   }
+  ],
+  "positions": [
+   {
+    "index": 0,
+    "page": 19,
+    "cells": {
+     "Position": "Director/President/Secretary/Treasurer (uncompensated)",
+     "Name of Organization": "Cherry Hill Wine & Spirits, Inc.",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 1,
+    "page": 19,
+    "cells": {
+     "Position": "Co-Manager/Co-President (uncompensated)",
+     "Name of Organization": "Fine Wines & Spirits of North Texas, LLC",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 2,
+    "page": 19,
+    "cells": {
+     "Position": "President (uncompensated)",
+     "Name of Organization": "Massachusetts Fine Wines & Spirits, LLC",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 3,
+    "page": 19,
+    "cells": {
+     "Position": "Manager/President/Secretary/Treasurer (uncompensated)",
+     "Name of Organization": "New York Fine Wine & Spirits, LLC",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 4,
+    "page": 19,
+    "cells": {
+     "Position": "Manager/President/Secretary/Treasurer (uncompensated)",
+     "Name of Organization": "Taste of New York Beer & Grocery, LLC",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 5,
+    "page": 20,
+    "cells": {
+     "Position": "Director/President/Secretary/Treasurer (uncompensated)",
+     "Name of Organization": "TFWS, Inc.",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 6,
+    "page": 20,
+    "cells": {
+     "Position": "Director (uncompensated)",
+     "Name of Organization": "Retail Services & Systems, Inc.",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 7,
+    "page": 20,
+    "cells": {
+     "Position": "Co-Manager (uncompensated)",
+     "Name of Organization": "Colorado Fine Wines & Spirits LLC",
+     "comments": "Unpaid position in family-owned business"
+    }
+   },
+   {
+    "index": 8,
+    "page": 20,
+    "cells": {
+     "Position": "Board Member (uncompensated)",
+     "Name of Organization": "Graduate Executive Board, the Wharton School of the University of Pennsylvania"
+    }
+   },
+   {
+    "index": 9,
+    "page": 20,
+    "cells": {
+     "Position": "Trustee (uncompensated)",
+     "Name of Organization": "American University"
+    }
+   },
+   {
+    "index": 10,
+    "page": 20,
+    "cells": {
+     "Position": "Trustee (uncompensated)",
+     "Name of Organization": "Furman University"
+    }
+   },
+   {
+    "index": 11,
+    "page": 20,
+    "cells": {
+     "Position": "Trustee (uncompensated)",
+     "Name of Organization": "Qualified Personal Residence Trust - Potomac"
+    }
+   },
+   {
+    "index": 12,
+    "page": 20,
+    "cells": {
+     "Position": "Trustee (uncompensated)",
+     "Name of Organization": "Qualified Personal Residence Trust - Meade"
+    }
+   },
+   {
+    "index": 13,
+    "page": 20,
+    "cells": {
+     "Position": "Trustee (uncompensated)",
+     "Name of Organization": "The David and June Trone Family Foundation Trust"
+    }
+   }
+  ]
+ },
+ "schedule_counts": {
+  "assets_and_unearned_income": 114,
+  "transactions": 114,
+  "earned_income": 0,
+  "liabilities": 3,
+  "positions": 14,
+  "agreements": 0,
+  "gifts": 0,
+  "travel": 0,
+  "charity_in_lieu_of_honoraria": 0
+ }
+}
