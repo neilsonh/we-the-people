@@ -1,0 +1,8 @@
+HOUSE_DISCLOSURE_INDEX = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}FD.zip"
+HOUSE_ANNUAL_PDF = "https://disclosures-clerk.house.gov/public_disc/financial-pdfs/{year}/{doc_id}.pdf"
+HOUSE_PTR_PDF = "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/{year}/{doc_id}.pdf"
+OPENROUTER_CHAT = "https://openrouter.ai/api/v1/chat/completions"
+SENATE_PTR_DATASET = "https://raw.githubusercontent.com/matr-co/senate-ptr/main/senate_ptrs.json"
+SENATE_EFD = "https://efdsearch.senate.gov"
+SENATE_EFD_HOME = f"{SENATE_EFD}/search/home/"
+YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?period1={start}&period2={end}&interval=1d"

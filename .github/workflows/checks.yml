@@ -20,9 +20,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: collector, root: collector, install: "-r requirements.txt", top: "" }
-          - { name: scraper, root: packages/scraper, install: "-e .", top: "" }
-          - { name: house-disclosures, root: packages/house-disclosures, install: "-e .", top: "-t ." }
+          - { name: collector, root: collector, install: "-r requirements.txt", tests: "-s . -t ." }
+          - { name: scraper, root: packages/scraper, install: "-e .", tests: "-s tests" }
+          - { name: house-disclosures, root: packages/house-disclosures, install: "-e .", tests: "-s tests -t ." }
     name: tests (${{ matrix.name }})
     services:
       postgres:
@@ -44,7 +44,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv venv -p 3.13 .venv
       - run: uv pip install -p .venv/bin/python ${{ matrix.install }}
-      - run: .venv/bin/python -m unittest discover -s tests ${{ matrix.top }}
+      - run: .venv/bin/python -m unittest discover ${{ matrix.tests }}
 
   web:
     runs-on: ubuntu-latest
