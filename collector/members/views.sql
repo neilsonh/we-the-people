@@ -21,11 +21,3 @@ FROM members m
 LEFT JOIN member_vote_stats vs ON vs.bioguide_id = m.bioguide_id
 LEFT JOIN member_bill_stats bs ON bs.bioguide_id = m.bioguide_id
 WHERE m.in_office = 1;
-DROP VIEW IF EXISTS seat_changes CASCADE;
-CREATE VIEW seat_changes AS
-SELECT h.*,
-    LAG(h.party) OVER seat AS previous_party,
-    LAG(h.name) OVER seat AS previous_holder,
-    h.party IS DISTINCT FROM LAG(h.party) OVER seat AND LAG(h.party) OVER seat IS NOT NULL AS party_changed
-FROM seat_history h
-WINDOW seat AS (PARTITION BY h.chamber, h.state, COALESCE(h.district, -2), COALESCE(h.senate_class, 0) ORDER BY h.start_date);

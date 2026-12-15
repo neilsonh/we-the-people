@@ -52,6 +52,7 @@ LAYERS = json.dumps(
         "layers": [
             {"id": 0, "name": "120th Congressional Districts"},
             {"id": 8, "name": "119th Congressional Districts"},
+            {"id": 12, "name": "116th Congressional Districts"},
             {"id": 9, "name": "2024 State Legislative Districts - Upper"},
         ]
     }
@@ -97,7 +98,7 @@ class DistrictTests(Case):
         self.assertEqual(jobs.districts_job(conn, today=date(2026, 12, 15)), {"up_to_date": 2025})
 
     def test_layers_are_found_by_name_not_number(self):
-        self.assertEqual(shapes.layers(LAYERS), {120: 0, 119: 8})
+        self.assertEqual(shapes.layers(LAYERS), {120: 0, 119: 8, 116: 12})
 
     def test_an_incomplete_page_is_refused(self):
         with self.assertRaises(ValueError):
@@ -105,23 +106,28 @@ class DistrictTests(Case):
 
     def test_outlines_load_per_congress_and_reload_only_when_census_updates_them(self):
         conn = self.seeded()
+        conn.execute(
+            "INSERT INTO district_shapes (congress, state, district, loaded_at, geom)"
+            " VALUES (116, 'UT', 1, 'old', ST_Multi(ST_GeomFromText('POLYGON((0 0,1 0,1 1,0 0))', 4326)))"
+        )
         self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
         jobs.fetch = lambda conn, source, url, **k: map_answer(url)
-        self.assertEqual(jobs.shapes_job(conn), {119: 1, 120: 1})
+        self.assertEqual(jobs.shapes_job(conn, today=date(2026, 12, 15)), {119: 1, 120: 1})
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM district_shapes WHERE congress = 116").fetchone()[0], 0)
         row = conn.execute(
             "SELECT congress, district, ST_GeometryType(geom), round(ST_Area(geom)::numeric, 1) FROM district_shapes"
             " WHERE congress = 119"
         ).fetchone()
         self.assertEqual(tuple(row), (119, 1, "ST_MultiPolygon", 1.0))
-        self.assertEqual(jobs.shapes_job(conn), {119: "up to date", 120: "up to date"})
+        self.assertEqual(jobs.shapes_job(conn, today=date(2026, 12, 15)), {119: "up to date", 120: "up to date"})
         jobs.fetch = lambda conn, source, url, **k: map_answer(url, "January 1, 2026 vintage")
-        self.assertEqual(jobs.shapes_job(conn), {119: 1, 120: 1})
+        self.assertEqual(jobs.shapes_job(conn, today=date(2026, 12, 15)), {119: 1, 120: 1})
 
     def test_members_get_this_congress_outline(self):
         conn = self.seeded()
         self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
         jobs.fetch = lambda conn, source, url, **k: map_answer(url)
-        jobs.shapes_job(conn)
+        jobs.shapes_job(conn, today=date(2026, 12, 15))
         congress = conn.execute("SELECT congress_on(CURRENT_DATE)").fetchone()[0]
         found = conn.execute("SELECT bioguide_id, congress FROM member_district_shapes ORDER BY 1").fetchall()
         expected = [(b, congress) for b in ("A1", "B1", "C1", "D1", "E1")] if congress in (119, 120) else []

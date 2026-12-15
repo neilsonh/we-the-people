@@ -2,6 +2,7 @@ import json
 from datetime import date
 from urllib.parse import quote
 
+from core.congress import congress_for_year
 from core.db import now, upsert
 from core.fetch import fetch
 from core.settings import setting
@@ -97,12 +98,16 @@ def load_shapes(conn, congress, layer, label):
     return len(rows)
 
 
-def shapes_job(conn):
+def shapes_job(conn, today=None):
+    current = congress_for_year((today or date.today()).year)
     found = shapes.layers(fetch(conn, MAP_SOURCE, ep.TIGERWEB_LAYERS, delay=DELAY))
-    if not found:
-        raise ValueError("TIGERweb lists no congressional district layers")
+    wanted = {c: layer for c, layer in found.items() if c in (current, current + 1)}
+    if current not in wanted:
+        raise ValueError(f"TIGERweb has no outlines for the {current}th Congress")
+    conn.execute("DELETE FROM district_shapes WHERE congress < ?", (current,))
+    conn.commit()
     result = {}
-    for congress, layer in sorted(found.items()):
+    for congress, layer in sorted(wanted.items()):
         label = shapes.vintage(fetch(conn, MAP_SOURCE, f"{ep.TIGERWEB_LEGISLATIVE}/{layer}?f=json", delay=DELAY))
         if label and label == stored_vintage(conn, congress):
             result[congress] = "up to date"

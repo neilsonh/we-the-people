@@ -113,39 +113,6 @@ def committee_rows(committees, membership):
     return out, links
 
 
-def seat_rows(people):
-    rows = []
-    for p in people:
-        name = p["name"].get("official_full") or " ".join(
-            x for x in (p["name"].get("first"), p["name"].get("last")) if x
-        )
-        for t in p.get("terms", []):
-            spans = t.get("party_affiliations") or [{"start": t["start"], "end": t["end"], "party": t.get("party")}]
-            for span in spans:
-                rows.append(
-                    {
-                        "bioguide_id": p["id"]["bioguide"],
-                        "name": name,
-                        "chamber": "senate" if t["type"] == "sen" else "house",
-                        "state": t["state"],
-                        "district": t.get("district"),
-                        "senate_class": t.get("class"),
-                        "party": span.get("party"),
-                        "start_date": span["start"],
-                        "end_date": span["end"],
-                        "how": t.get("how"),
-                        "end_type": t.get("end-type"),
-                    }
-                )
-    return rows
-
-
-def save_seat_history(conn, current_json, historical_json):
-    rows = seat_rows(json.loads(historical_json) + json.loads(current_json))
-    upsert(conn, "seat_history", rows, ["bioguide_id", "chamber", "start_date"])
-    return len(rows)
-
-
 def save_members(conn, current_json, historical_json=None):
     rows, terms = member_rows(json.loads(current_json), True)
     current = {r["bioguide_id"] for r in rows}
