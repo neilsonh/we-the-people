@@ -16,6 +16,7 @@ collector/            pulls the data into Postgres
   disclosures/        stock trades, annual financial reports, prices
   lobbying/           lobbying reports, the bills they name, lobbyists' donations
   campaigns/          campaign money: totals, PACs, PAC gifts to candidates (FEC)
+  districts/          Census facts for every House district and state
 packages/scraper/     the only code that makes web requests
 packages/house-disclosures/  reads House disclosure PDFs
 web/                  the website, reads Postgres

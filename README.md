@@ -28,6 +28,7 @@ This collects public records on everyone serving in Congress right now: their vo
 | [OpenRouter](https://openrouter.ai) | An AI model that reads disclosure reports filed on paper and scanned |
 | [Lobbying Disclosure (lda.gov)](https://lda.gov/api/) | Every lobbying report this Congress: who lobbied, for which client, how much they were paid, the issues and the bills they named, which offices they contacted, and lobbyists' former government jobs. Plus lobbyists' reported campaign donations, linked to the member they went to when the name matches exactly one |
 | [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Campaign money for this election cycle and the last: each candidate's money raised, spent, cash on hand and debt, split by individuals, PACs, party and their own money; every PAC's totals; and every gift from a PAC or committee to a candidate. Linked to members by their FEC candidate IDs |
+| [Census Data API](https://www.census.gov/data/developers/data-sets/acs-5year.html) | The American Community Survey 5-year profile for every House district and state: population, age, race and ethnicity, income, poverty, jobs, education, veterans, housing and health insurance (1,084 figures each), matched to each member's district or, for senators, their state |
 
 ## License
 
