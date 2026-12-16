@@ -50,17 +50,27 @@ def save_executives(conn, state, key, seen_at):
 
 
 def states_job(conn):
-    seen_at, legislators, officials, missing = now(), 0, 0, []
+    seen_at, legislators, officials, missing, failed = now(), 0, 0, [], []
     for state in openstates.JURISDICTIONS:
-        legislators += save_state(
-            conn, state, fetch(conn, SOURCE, ep.OPENSTATES_PEOPLE.format(state=state), delay=DELAY), seen_at
-        )
+        try:
+            text = fetch(conn, SOURCE, ep.OPENSTATES_PEOPLE.format(state=state), delay=DELAY)
+        except IOError as e:
+            failed.append(f"{state} legislators: {str(e)[:120]}")
+            continue
+        legislators += save_state(conn, state, text, seen_at)
     key = setting("OPENSTATES_API_KEY")
     if key:
         for state in openstates.JURISDICTIONS:
-            found = save_executives(conn, state, key, seen_at)
+            try:
+                found = save_executives(conn, state, key, seen_at)
+            except IOError as e:
+                conn.rollback()
+                failed.append(f"{state} officials: {str(e)[:120]}")
+                continue
             officials += found
             missing += [] if found else [state]
+    if failed:
+        raise IOError(f"{len(failed)} of the Open States downloads failed, the rest were saved: " + "; ".join(failed))
     result = {"states": len(openstates.JURISDICTIONS), "legislators": legislators}
     if not key:
         return result | {"statewide_officials": "skipped: no OPENSTATES_API_KEY"}
