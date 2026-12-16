@@ -2,7 +2,7 @@ import json
 import unittest
 
 from core.db import connect
-from members import legislators
+from federal.members import legislators
 
 
 def person(bioguide, first, last, party, kind="rep", end="2027-01-03", lis=None, state="UT", district=1):

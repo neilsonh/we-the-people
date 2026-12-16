@@ -1,22 +1,21 @@
 import os
 import re
-import sys
 import tempfile
 import unittest
 import uuid
 from datetime import date
 from pathlib import Path
+from unittest import mock
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 os.environ.pop("CONGRESS_API_KEY", None)
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import psycopg
 
-from bills import billstatus
 from core import db, fetch, jobs, settings
 from core.db import connect
-from members import legislators
+from federal.bills import billstatus
+from federal.members import legislators
 from testing import Case
 
 
@@ -136,18 +135,38 @@ def drop_role(conn, role):
 
 
 class LayoutTests(unittest.TestCase):
+    def subject_folders(self):
+        return {
+            str(path.parent.relative_to(settings.COLLECTOR))
+            for level in ("federal", "state")
+            for path in (settings.COLLECTOR / level).glob("*/jobs.py")
+        }
+
     def test_core_imports_no_subject(self):
-        subjects = set(db.TOPICS) - {"core"} | {"health"}
         for path in (settings.COLLECTOR / "core").glob("*.py"):
             if path.name.startswith("test_"):
                 continue
             imported = set(re.findall(r"(?m)^(?:from|import) (\w+)", path.read_text()))
-            self.assertFalse(imported & subjects, path.name)
+            self.assertFalse(imported & {"federal", "state", "health"}, path.name)
 
     def test_every_subject_has_its_files(self):
         for topic in set(db.TOPICS) - {"core"}:
-            for name in ("endpoints.py", "jobs.py", "schema.sql"):
+            for name in ("__init__.py", "endpoints.py", "jobs.py", "schema.sql"):
                 self.assertTrue((settings.COLLECTOR / topic / name).exists(), f"{topic}/{name}")
+
+    def test_every_subject_folder_is_a_topic(self):
+        self.assertEqual(self.subject_folders(), set(db.TOPICS) - {"core"})
+
+    def test_federal_and_state_code_stay_apart(self):
+        for level, other in (("federal", "state"), ("state", "federal")):
+            for path in (settings.COLLECTOR / level).rglob("*.py"):
+                imported = set(re.findall(r"(?m)^(?:from|import) (\w+)", path.read_text()))
+                self.assertNotIn(other, imported, str(path.relative_to(settings.COLLECTOR)))
+
+    def test_a_missing_topic_folder_stops_setup(self):
+        with mock.patch.object(db, "TOPICS", db.TOPICS + ("federal/nowhere",)):
+            with self.assertRaises(FileNotFoundError):
+                db.sql_files("schema.sql")
 
 
 if __name__ == "__main__":
