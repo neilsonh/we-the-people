@@ -7,17 +7,19 @@ collector/            pulls the data into Postgres
   run.py              the commands; only calls each subject's jobs.py
   core/               shared plumbing (database, downloads, settings, backup); no subject code
   health/             data checks and the status report
-  members/            people, terms, committees
-  votes/              roll calls and each member's vote
-  bills/              bills, actions, cosponsors, amendments
-  why/                why a bill exists: findings, committee reports, floor statements
-  hearings/           committee hearings, witnesses, documents
-  floor/              floor schedule, Senate sittings, nominations
-  disclosures/        stock trades, annual financial reports, prices
-  lobbying/           lobbying reports, the bills they name, lobbyists' donations
-  campaigns/          campaign money: totals, PACs, PAC gifts to candidates (FEC)
-  districts/          Census facts and map outlines for every House district and state
-  states/             state legislators and statewide officials, all 50 states, DC and Puerto Rico
+  federal/            Congress
+    members/          people, terms, committees
+    votes/            roll calls and each member's vote
+    bills/            bills, actions, cosponsors, amendments
+    why/              why a bill exists: findings, committee reports, floor statements
+    hearings/         committee hearings, witnesses, documents
+    floor/            floor schedule, Senate sittings, nominations
+    disclosures/      stock trades, annual financial reports, prices
+    lobbying/         lobbying reports, the bills they name, lobbyists' donations
+    campaigns/        campaign money: totals, PACs, PAC gifts to candidates (FEC)
+    districts/        Census facts and map outlines for every House district and state
+  state/              state governments, all 50 states, DC and Puerto Rico
+    people/           state legislators and statewide officials
 packages/scraper/     the only code that makes web requests
 packages/house-disclosures/  reads House disclosure PDFs
 web/                  the website, reads Postgres
@@ -34,14 +36,23 @@ Every subject folder has the same files:
 - `views.sql`: its summary views
 - `test_*.py`: its tests, beside the code
 
-New data goes in the subject it describes. A new subject is a new folder with those files, added to `TOPICS` in `core/db.py` and to the README table. `core` never imports a subject.
+New data goes in the subject it describes. A new subject is a new folder under `federal/` or `state/` with those files, added to `TOPICS` in `core/db.py` and to the README table; the layout tests fail until it is. `core` never imports a subject, and `federal/` and `state/` never import each other.
+
+## Backfill once, then only what's new
+
+Every source has two parts, decided when it is added:
+
+- the backfill: a command run by hand once (or the first run on an empty database) that loads what already exists;
+- the ongoing part: what the nightly run fetches, which is only what is new or changed (by date, change stamp or version), never history already stored.
+
+Once a record is stored, the database is the record. A nightly job that downloads history it already has is a bug. Sources that publish a full current list (who is in office now) are read in full, since that is the only way to see changes.
 
 ## Rules
 
 - Python runs in `collector/.venv`, never the system Python. Tests: `.venv/bin/python -m unittest discover -s . -t .` from `collector/`.
 - The database is Postgres in Docker (`compose.yaml`, port 5435). Only the database runs in Docker.
 - The website reads through the read-only `congress_web` login (`run.py web-login` sets it up); only the collector writes.
-- Every person is keyed by their Bioguide ID.
+- Every member of Congress is keyed by their Bioguide ID, every state official by their Open States ID.
 - Files (downloads, logs, PDFs, backups) live in `~/.we-the-people`, never in the repo.
 - The collector runs on the Mac, never in CI. CI only runs tests and format checks.
 - No secrets in git. Keys go in `collector/.env`, the database password in the root `.env`.

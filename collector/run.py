@@ -1,19 +1,18 @@
 import argparse
 import sys
 import time
-from datetime import date
 
-import bills.jobs
-import campaigns.jobs
-import disclosures.jobs
-import districts.jobs
-import floor.jobs
-import hearings.jobs
-import lobbying.jobs
-import members.jobs
-import states.jobs
-import votes.jobs
-import why.jobs
+import federal.bills.jobs
+import federal.campaigns.jobs
+import federal.disclosures.jobs
+import federal.districts.jobs
+import federal.floor.jobs
+import federal.hearings.jobs
+import federal.lobbying.jobs
+import federal.members.jobs
+import federal.votes.jobs
+import federal.why.jobs
+import state.people.jobs
 from core import backup
 from core.db import WEB_READER, connect, grant_reader, now
 from core.jobs import job
@@ -64,7 +63,7 @@ def main(argv=None):
     v.add_argument(
         "--senate-max",
         type=int,
-        default=votes.jobs.SENATE_PER_RUN,
+        default=federal.votes.jobs.SENATE_PER_RUN,
         help="most Senate votes to fetch this run (default %(default)s)",
     )
     im = sub.add_parser("import-votes", help="load archived roll-call XML (data/raw/...) without fetching")
@@ -90,21 +89,21 @@ def main(argv=None):
         checks.report(conn, print)
         return 0
     if args.cmd == "members":
-        return job(conn, "members", lambda: members.jobs.sync_members(conn, with_history=True))
+        return job(conn, "members", lambda: federal.members.jobs.sync_members(conn, with_history=True))
     if args.cmd == "floor":
-        return job(conn, "floor", lambda: floor.jobs.floor_job(conn))
+        return job(conn, "floor", lambda: federal.floor.jobs.floor_job(conn))
     if args.cmd == "hearings":
-        return job(conn, "hearings", lambda: hearings.jobs.hearings_job(conn, time.time() + args.minutes * 60))
+        return job(conn, "hearings", lambda: federal.hearings.jobs.hearings_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "lobbying":
-        return job(conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, time.time() + args.minutes * 60))
+        return job(conn, "lobbying", lambda: federal.lobbying.jobs.lobbying_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "campaigns":
-        return job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
+        return job(conn, "campaigns", lambda: federal.campaigns.jobs.campaigns_job(conn))
     if args.cmd == "districts":
-        return job(conn, "districts", lambda: districts.jobs.districts_job(conn))
+        return job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
     if args.cmd == "states":
-        return job(conn, "states", lambda: states.jobs.states_job(conn))
+        return job(conn, "states", lambda: state.people.jobs.states_job(conn))
     if args.cmd == "district-shapes":
-        return job(conn, "district-shapes", lambda: districts.jobs.shapes_job(conn))
+        return job(conn, "district-shapes", lambda: federal.districts.jobs.shapes_job(conn))
     if args.cmd == "web-login":
         password = env_file().get("WEB_DB_PASSWORD")
         if not password:
@@ -116,39 +115,43 @@ def main(argv=None):
     if args.cmd == "backup":
         return job(conn, "backup", backup.run)
     if args.cmd == "why":
-        return job(conn, "why", lambda: why.jobs.why_job(conn, time.time() + args.minutes * 60))
+        return job(conn, "why", lambda: federal.why.jobs.why_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "import-bills":
-        return job(conn, "import-bills", lambda: bills.jobs.import_archived_bills(conn, DATA / "raw" / "govinfo.gov"))
+        return job(
+            conn, "import-bills", lambda: federal.bills.jobs.import_archived_bills(conn, DATA / "raw" / "govinfo.gov")
+        )
     if args.cmd == "bills":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "bills", lambda: bills.jobs.bills_job(conn, deadline, args.budget))
+        return job(conn, "bills", lambda: federal.bills.jobs.bills_job(conn, deadline, args.budget))
     if args.cmd == "trades":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "trades", lambda: disclosures.jobs.trades_job(conn, deadline, args.budget))
+        return job(conn, "trades", lambda: federal.disclosures.jobs.trades_job(conn, deadline, args.budget))
     if args.cmd == "prices":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "prices", lambda: disclosures.jobs.prices_job(conn, deadline, args.budget))
+        return job(conn, "prices", lambda: federal.disclosures.jobs.prices_job(conn, deadline, args.budget))
     if args.cmd == "networth":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "networth", lambda: disclosures.jobs.networth_job(conn, deadline, args.budget))
+        return job(conn, "networth", lambda: federal.disclosures.jobs.networth_job(conn, deadline, args.budget))
     if args.cmd == "senate-efd":
         deadline = time.time() + args.minutes * 60
         return job(
             conn,
             "senate-efd",
-            lambda: disclosures.jobs.senate_efd_job(conn, deadline, args.budget, trades_too=not args.no_trades),
+            lambda: federal.disclosures.jobs.senate_efd_job(conn, deadline, args.budget, trades_too=not args.no_trades),
         )
     if args.cmd == "scans":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "scans", lambda: disclosures.jobs.scans_job(conn, deadline, args.budget))
+        return job(conn, "scans", lambda: federal.disclosures.jobs.scans_job(conn, deadline, args.budget))
     if args.cmd == "networth-scans":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "networth-scans", lambda: disclosures.jobs.networth_scans_job(conn, deadline, args.budget))
+        return job(
+            conn, "networth-scans", lambda: federal.disclosures.jobs.networth_scans_job(conn, deadline, args.budget)
+        )
     if args.cmd == "votes":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "votes", lambda: votes.jobs.sync_votes(conn, deadline, senate_max=args.senate_max))
+        return job(conn, "votes", lambda: federal.votes.jobs.sync_votes(conn, deadline, senate_max=args.senate_max))
     if args.cmd == "import-votes":
-        return job(conn, "votes", lambda: votes.jobs.import_archived(conn, args.folder))
+        return job(conn, "votes", lambda: federal.votes.jobs.import_archived(conn, args.folder))
     return daily(conn, args.minutes, args.bills)
 
 
@@ -156,38 +159,46 @@ def daily(conn, minutes, bill_budget):
     deadline = time.time() + minutes * 60
     first_run = conn.execute("SELECT COUNT(*) FROM members").fetchone()[0] == 0
     status = job(
-        conn, "members", lambda: members.jobs.sync_members(conn, with_history=first_run or date.today().weekday() == 6)
+        conn,
+        "members",
+        lambda: federal.members.jobs.sync_members(conn, with_history=first_run),
     )
-    status |= job(conn, "votes", lambda: votes.jobs.sync_votes(conn, deadline))
-    status |= job(conn, "floor", lambda: floor.jobs.floor_job(conn))
-    status |= job(conn, "trades", lambda: disclosures.jobs.trades_job(conn, time.time() + 1800, 300))
-    status |= job(conn, "scans", lambda: disclosures.jobs.scans_job(conn, time.time() + 1800, SCAN_BUDGET))
-    status |= job(conn, "prices", lambda: disclosures.jobs.prices_job(conn, time.time() + 1800, PRICE_BUDGET))
+    status |= job(conn, "votes", lambda: federal.votes.jobs.sync_votes(conn, deadline))
+    status |= job(conn, "floor", lambda: federal.floor.jobs.floor_job(conn))
+    status |= job(conn, "trades", lambda: federal.disclosures.jobs.trades_job(conn, time.time() + 1800, 300))
+    status |= job(conn, "scans", lambda: federal.disclosures.jobs.scans_job(conn, time.time() + 1800, SCAN_BUDGET))
+    status |= job(conn, "prices", lambda: federal.disclosures.jobs.prices_job(conn, time.time() + 1800, PRICE_BUDGET))
     status |= job(
         conn,
         "networth",
-        lambda: disclosures.jobs.networth_job(conn, time.time() + 1200, ANNUAL_BUDGET),
+        lambda: federal.disclosures.jobs.networth_job(conn, time.time() + 1200, ANNUAL_BUDGET),
     )
     status |= job(
         conn,
         "senate-efd",
-        lambda: disclosures.jobs.senate_efd_job(conn, time.time() + 1200, ANNUAL_BUDGET),
+        lambda: federal.disclosures.jobs.senate_efd_job(conn, time.time() + 1200, ANNUAL_BUDGET),
     )
     status |= job(
-        conn, "networth-scans", lambda: disclosures.jobs.networth_scans_job(conn, time.time() + 1800, SCAN_BUDGET)
+        conn,
+        "networth-scans",
+        lambda: federal.disclosures.jobs.networth_scans_job(conn, time.time() + 1800, SCAN_BUDGET),
     )
-    status |= job(conn, "bills", lambda: bills.jobs.bills_job(conn, deadline, bill_budget))
+    status |= job(conn, "bills", lambda: federal.bills.jobs.bills_job(conn, deadline, bill_budget))
     status |= job(
-        conn, "hearings", lambda: hearings.jobs.hearings_job(conn, min(deadline, time.time() + HEARING_MINUTES * 60))
+        conn,
+        "hearings",
+        lambda: federal.hearings.jobs.hearings_job(conn, min(deadline, time.time() + HEARING_MINUTES * 60)),
     )
     status |= job(
-        conn, "lobbying", lambda: lobbying.jobs.lobbying_job(conn, min(deadline, time.time() + LOBBYING_MINUTES * 60))
+        conn,
+        "lobbying",
+        lambda: federal.lobbying.jobs.lobbying_job(conn, min(deadline, time.time() + LOBBYING_MINUTES * 60)),
     )
-    status |= job(conn, "campaigns", lambda: campaigns.jobs.campaigns_job(conn))
-    status |= job(conn, "districts", lambda: districts.jobs.districts_job(conn))
-    status |= job(conn, "district-shapes", lambda: districts.jobs.shapes_job(conn))
-    status |= job(conn, "states", lambda: states.jobs.states_job(conn))
-    status |= job(conn, "why", lambda: why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
+    status |= job(conn, "campaigns", lambda: federal.campaigns.jobs.campaigns_job(conn))
+    status |= job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
+    status |= job(conn, "district-shapes", lambda: federal.districts.jobs.shapes_job(conn))
+    status |= job(conn, "states", lambda: state.people.jobs.states_job(conn))
+    status |= job(conn, "why", lambda: federal.why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)
     checks.report(conn, lambda line: print(f"[{now()}] {line}", flush=True))
     return status

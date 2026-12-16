@@ -13,17 +13,17 @@ from core.settings import COLLECTOR, env_file
 
 TOPICS = (
     "core",
-    "votes",
-    "bills",
-    "why",
-    "hearings",
-    "floor",
-    "disclosures",
-    "lobbying",
-    "campaigns",
-    "districts",
-    "states",
-    "members",
+    "federal/votes",
+    "federal/bills",
+    "federal/why",
+    "federal/hearings",
+    "federal/floor",
+    "federal/disclosures",
+    "federal/lobbying",
+    "federal/campaigns",
+    "federal/districts",
+    "state/people",
+    "federal/members",
 )
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 
@@ -160,6 +160,9 @@ atexit.register(drop_scratch)
 
 
 def sql_files(name):
+    missing = [topic for topic in TOPICS if not (COLLECTOR / topic / "schema.sql").exists()]
+    if missing:
+        raise FileNotFoundError(f"no schema.sql in {', '.join(missing)}")
     return [path.read_text() for topic in TOPICS if (path := COLLECTOR / topic / name).exists()]
 
 

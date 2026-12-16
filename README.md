@@ -1,10 +1,12 @@
 # We the People
 
-Who represents you in Congress, how they vote, what they're passing, and what they trade.
+Who represents you in Congress and in your state, how they vote, what they're passing, and what they trade.
 
-This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It keeps them in one database and shows them on a web page.
+This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It also lists every sitting state legislator, governor and statewide official. It keeps them in one database and shows them on a web page.
 
 ## Where the data comes from
+
+### Congress
 
 | Source | What it gives us |
 |---|---|
@@ -30,6 +32,11 @@ This collects public records on everyone serving in Congress right now: their vo
 | [FEC bulk data](https://www.fec.gov/data/browse-data/?tab=bulk-data) | Campaign money for this election cycle and the last: each candidate's money raised, spent, cash on hand and debt, split by individuals, PACs, party and their own money; every PAC's totals; and every gift from a PAC or committee to a candidate. Linked to members by their FEC candidate IDs |
 | [Census Data API](https://www.census.gov/data/developers/data-sets/acs-5year.html) | The American Community Survey 5-year profile for every House district and state: population, age, race and ethnicity, income, poverty, jobs, education, veterans, housing and health insurance (1,084 figures each), matched to each member's district or, for senators, their state |
 | [Census TIGERweb](https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html) | The outline of every House district for the current Congress and, once drawn, the next one, stored as map shapes |
+
+### State governments
+
+| Source | What it gives us |
+|---|---|
 | [Open States](https://open.pluralpolicy.com/data/) | Every sitting state legislator in all 50 states, DC and Puerto Rico: party, chamber, district, photo, email, district office and phone, website, social accounts and their Ballotpedia, Wikipedia and Vote Smart pages; and, through the Open States API (free key), each state's governor and other statewide officials with their capitol office |
 
 ## License
