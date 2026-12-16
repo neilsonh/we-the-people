@@ -1,0 +1,105 @@
+import uuid
+
+from core.db import now
+
+SHARED = (
+    "wikidata",
+    "wikipedia",
+    "ballotpedia",
+    "votesmart",
+    "fec",
+    "govtrack",
+    "opensecrets",
+    "icpsr",
+    "cspan",
+    "maplight",
+    "thomas",
+    "house_history",
+    "google_entity_id",
+    "lis",
+)
+SOURCES = (
+    ("bioguide", "SELECT bioguide_id, full_name FROM members", "SELECT bioguide_id, kind, value FROM member_links"),
+    ("openstates", "SELECT id, name FROM state_people", "SELECT id, kind, value FROM state_person_links"),
+)
+
+
+def new_person_id():
+    return f"p{uuid.uuid4().hex[:12]}"
+
+
+def records(conn):
+    marks = ", ".join("?" * len(SHARED))
+    found = {}
+    for scheme, people, links in SOURCES:
+        for key, name in conn.execute(f"{people} ORDER BY 1").fetchall():
+            found[(scheme, key)] = (name, set())
+        for key, kind, value in conn.execute(f"{links} WHERE kind IN ({marks})", SHARED).fetchall():
+            found[(scheme, key)][1].add((kind, value))
+    return found
+
+
+def link_people(conn):
+    stamp = now()
+    owner = {(s, v): p for s, v, p in conn.execute("SELECT scheme, value, person_id FROM person_ids").fetchall()}
+    own_schemes = {}
+    for (scheme, _), person in owner.items():
+        if scheme in {s for s, _, _ in SOURCES}:
+            own_schemes.setdefault(person, set()).add(scheme)
+    people, ids, conflicts, names = [], [], [], {}
+
+    def claim(key, person):
+        owner[key] = person
+        ids.append((key[0], key[1], person, stamp))
+
+    for (scheme, key), (name, outside) in records(conn).items():
+        person = owner.get((scheme, key))
+        if person is None:
+            matches = sorted({owner[i] for i in outside if i in owner})
+            if len(matches) > 1:
+                conflicts.append(
+                    (scheme, key, scheme, key, ", ".join(matches), "its IDs belong to more than one person")
+                )
+                continue
+            if matches and scheme in own_schemes.get(matches[0], set()):
+                conflicts.append((scheme, key, scheme, key, matches[0], f"that person already has another {scheme} ID"))
+                continue
+            person = matches[0] if matches else new_person_id()
+            if not matches:
+                people.append((person, name, stamp))
+            claim((scheme, key), person)
+            own_schemes.setdefault(person, set()).add(scheme)
+        names.setdefault(person, name)
+        for i in sorted(outside):
+            holder = owner.get(i)
+            if holder is None:
+                claim(i, person)
+            elif holder != person:
+                conflicts.append((scheme, key, i[0], i[1], holder, "that ID already belongs to another person"))
+    conn.executemany("INSERT INTO people (person_id, name, created_at) VALUES (?, ?, ?)", people)
+    conn.executemany("INSERT INTO person_ids (scheme, value, person_id, added_at) VALUES (?, ?, ?, ?)", ids)
+    conn.executemany(
+        "UPDATE people SET name = ? WHERE person_id = ? AND name <> ?", [(n, p, n) for p, n in names.items()]
+    )
+    conn.execute("DELETE FROM person_id_conflicts")
+    conn.executemany(
+        "INSERT INTO person_id_conflicts (record_scheme, record_id, scheme, value, held_by, reason)"
+        " VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING",
+        conflicts,
+    )
+    conn.commit()
+    total = conn.execute("SELECT COUNT(*) FROM people").fetchone()[0]
+    return {"people": total, "new_people": len(people), "new_ids": len(ids), "conflicts": len(conflicts)}
+
+
+def merge_people(conn, old, new):
+    found = {
+        r[0] for r in conn.execute("SELECT person_id FROM people WHERE person_id IN (?, ?)", (old, new)).fetchall()
+    }
+    if old == new or found != {old, new}:
+        raise ValueError(f"need two different people that exist, got {old} and {new}")
+    conn.execute("UPDATE person_ids SET person_id = ? WHERE person_id = ?", (new, old))
+    conn.execute("UPDATE person_merges SET new_id = ? WHERE new_id = ?", (new, old))
+    conn.execute("INSERT INTO person_merges (old_id, new_id, merged_at) VALUES (?, ?, ?)", (old, new, now()))
+    conn.execute("DELETE FROM people WHERE person_id = ?", (old,))
+    conn.commit()

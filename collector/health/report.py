@@ -28,6 +28,8 @@ def status(conn):
         "census_profiles",
         "district_shapes",
         "state_people",
+        "people",
+        "person_ids",
     ):
         print(f"{table}: {q(f'SELECT COUNT(*) FROM {table}')[0][0]}")
     print("in office:", q("SELECT COUNT(*) FROM members WHERE in_office=1")[0][0])

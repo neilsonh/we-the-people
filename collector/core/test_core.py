@@ -154,23 +154,27 @@ def drop_role(conn, role):
 
 class LayoutTests(unittest.TestCase):
     def subject_folders(self):
-        return {
+        nested = {
             str(path.parent.relative_to(settings.COLLECTOR))
             for level in ("federal", "state")
             for path in (settings.COLLECTOR / level).glob("*/jobs.py")
         }
+        return nested | {"people"}
 
     def test_core_imports_no_subject(self):
         for path in (settings.COLLECTOR / "core").glob("*.py"):
             if path.name.startswith("test_"):
                 continue
             imported = set(re.findall(r"(?m)^(?:from|import) (\w+)", path.read_text()))
-            self.assertFalse(imported & {"federal", "state", "health"}, path.name)
+            self.assertFalse(imported & {"federal", "state", "people", "health"}, path.name)
 
     def test_every_subject_has_its_files(self):
         for topic in set(db.TOPICS) - {"core"}:
-            for name in ("__init__.py", "endpoints.py", "jobs.py", "schema.sql"):
-                self.assertTrue((settings.COLLECTOR / topic / name).exists(), f"{topic}/{name}")
+            folder = settings.COLLECTOR / topic
+            for name in ("__init__.py", "jobs.py", "schema.sql"):
+                self.assertTrue((folder / name).exists(), f"{topic}/{name}")
+            fetches = any("core.fetch import" in p.read_text() for p in folder.glob("*.py"))
+            self.assertEqual((folder / "endpoints.py").exists(), fetches, f"{topic}/endpoints.py")
 
     def test_every_subject_folder_is_a_topic(self):
         self.assertEqual(self.subject_folders(), set(db.TOPICS) - {"core"})
@@ -180,6 +184,11 @@ class LayoutTests(unittest.TestCase):
             for path in (settings.COLLECTOR / level).rglob("*.py"):
                 imported = set(re.findall(r"(?m)^(?:from|import) (\w+)", path.read_text()))
                 self.assertNotIn(other, imported, str(path.relative_to(settings.COLLECTOR)))
+
+    def test_people_reads_tables_and_never_imports_federal_or_state_code(self):
+        for path in (settings.COLLECTOR / "people").glob("*.py"):
+            imported = set(re.findall(r"(?m)^(?:from|import) (\w+)", path.read_text()))
+            self.assertFalse(imported & {"federal", "state"}, path.name)
 
     def test_a_missing_topic_folder_stops_setup(self):
         with mock.patch.object(db, "TOPICS", db.TOPICS + ("federal/nowhere",)):

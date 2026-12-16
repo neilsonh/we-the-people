@@ -2,7 +2,7 @@
 
 Who represents you in Congress and in your state, how they vote, what they're passing, and what they trade.
 
-This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It also lists every sitting state legislator, governor and statewide official. It keeps them in one database and shows them on a web page.
+This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It also lists every sitting state legislator, governor and statewide official, and gives each person one permanent ID that follows them between Congress and state office. It keeps them in one database and shows them on a web page.
 
 ## Where the data comes from
 
