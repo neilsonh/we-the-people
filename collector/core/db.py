@@ -24,6 +24,7 @@ TOPICS = (
     "federal/districts",
     "state/people",
     "federal/members",
+    "people",
 )
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 

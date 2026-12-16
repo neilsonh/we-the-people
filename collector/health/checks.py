@@ -62,6 +62,19 @@ CHECKS = (
         " FROM state_people WHERE in_office = 1 AND chamber = 'executive'",
     ),
     (
+        "outside IDs are in conflict and wait for a person to decide",
+        0,
+        "SELECT COUNT(*), (SELECT COUNT(*) FROM person_ids) FROM person_id_conflicts",
+    ),
+    (
+        "people in office have no permanent ID",
+        0,
+        "SELECT SUM((i.person_id IS NULL)::int), COUNT(*) FROM ("
+        " SELECT 'bioguide' AS scheme, bioguide_id AS value FROM members WHERE in_office = 1"
+        " UNION ALL SELECT 'openstates', id FROM state_people WHERE in_office = 1) AS o"
+        " LEFT JOIN person_ids i USING (scheme, value)",
+    ),
+    (
         "House members in office have no district outline",
         0.0,
         "SELECT SUM((NOT EXISTS (SELECT 1 FROM member_district_shapes s WHERE s.bioguide_id = m.bioguide_id))::int),"
