@@ -46,6 +46,24 @@ class HousekeepingTests(Case):
         with self.assertRaises(fetch.Blocked):
             fetch.fetch(conn, "senate.gov", "https://www.senate.gov/x", delay=(0, 0))
 
+    def test_a_passing_server_error_is_tried_again_and_a_missing_page_is_not(self):
+        conn = self.seeded()
+        answers, waits = [(502, b"Bad Gateway"), (0, b"timed out"), (200, b"ok")], []
+        self.addCleanup(setattr, fetch.scraper, "request", fetch.scraper.request)
+        self.addCleanup(setattr, fetch.scraper, "wait", fetch.scraper.wait)
+        fetch.scraper.request = lambda *a, **k: answers.pop(0)
+        fetch.scraper.wait = waits.append
+        self.assertEqual(fetch.fetch(conn, "example.org", "https://example.org/x", delay=(0, 0)), "ok")
+        self.assertEqual(waits[1:], list(fetch.RETRY_WAITS))
+        answers[:] = [(503, b"down")] * 3
+        with self.assertRaises(IOError):
+            fetch.fetch(conn, "example.org", "https://example.org/x", delay=(0, 0))
+        self.assertEqual(answers, [])
+        answers[:] = [(404, b"gone"), (200, b"never asked")]
+        with self.assertRaises(IOError):
+            fetch.fetch(conn, "example.org", "https://example.org/x", delay=(0, 0))
+        self.assertEqual(len(answers), 1)
+
     def test_runs_left_running_are_marked_interrupted(self):
         conn = self.seeded()
         conn.execute("INSERT INTO crawl_runs (job, started_at) VALUES ('votes', '2026-12-09T05:00:00Z')")

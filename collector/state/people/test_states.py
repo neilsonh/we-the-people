@@ -106,6 +106,26 @@ class StatePeopleTests(Case):
         self.assertEqual((result["states"], len(asked)), (52, 52))
         self.assertEqual(result["statewide_officials"], "skipped: no OPENSTATES_API_KEY")
 
+    def test_one_failed_state_does_not_stop_the_others_and_the_run_still_fails(self):
+        conn = self.seeded()
+        self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
+        self.addCleanup(setattr, jobs, "setting", jobs.setting)
+        jobs.setting = lambda name: "key"
+        asked = []
+
+        def flaky(conn, source, url, **k):
+            asked.append(url)
+            if "jurisdiction=ga&" in url:
+                raise IOError("v3.openstates.org: HTTP 502")
+            return answer(url)
+
+        jobs.fetch = flaky
+        with self.assertRaisesRegex(IOError, r"1 of the Open States downloads failed.*ga officials"):
+            jobs.states_job(conn)
+        self.assertEqual(len(asked), 104)
+        officials = conn.execute("SELECT COUNT(*) FROM state_people WHERE chamber = 'executive'").fetchone()[0]
+        self.assertEqual(officials, 2)
+
     def test_statewide_officials_keep_their_title_and_capitol_office_beside_legislators(self):
         conn = self.seeded()
         self.addCleanup(setattr, jobs, "fetch", jobs.fetch)

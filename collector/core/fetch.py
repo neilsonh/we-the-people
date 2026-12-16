@@ -7,6 +7,8 @@ from core.db import now
 from core.settings import DATA
 
 BLOCK_CODES = {401, 403, 429}
+PASSING_CODES = {0, 500, 502, 503, 504}
+RETRY_WAITS = ((25, 35), (100, 140))
 PAUSE_HOURS, MAX_PAUSE_HOURS = 6, 48
 DELAY = (1.5, 3.0)
 
@@ -28,6 +30,11 @@ def fetch(conn, source, url, body=None, delay=DELAY, missing_ok=False, headers=N
         raise Blocked(f"{source}: paused until {until}")
     scraper.wait(delay)
     status, data = scraper.request(url, body, headers=headers)
+    for wait in RETRY_WAITS:
+        if status not in PASSING_CODES:
+            break
+        scraper.wait(wait)
+        status, data = scraper.request(url, body, headers=headers)
     text = data.decode("utf-8", "replace")
     binary = data[:4] in (b"%PDF", b"PK\x03\x04")
     if status in BLOCK_CODES or (status and not binary and scraper.looks_challenged(text)):
