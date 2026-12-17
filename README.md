@@ -2,7 +2,32 @@
 
 Who represents you in Congress and in your state, how they vote, what they're passing, and what they trade.
 
+![A member's profile](screenshots/person.png)
+
 This collects public records on everyone serving in Congress right now: their votes, the bills they sponsor and pass, the stock trades they report, and what they own and owe. It also lists every sitting state legislator, governor and statewide official, and gives each person one permanent ID that follows them between Congress and state office. It keeps them in one database and shows them on a web page.
+
+## What you can see
+
+**A page for every member of Congress.** Their committees, how often they vote and side with their party, the bills they sponsor, their campaign money, net worth and stock trades, and facts about the district they represent, with a map of it.
+
+<table>
+  <tr>
+    <td><img src="screenshots/trades.png" alt="A member's stock trades"></td>
+    <td><img src="screenshots/map.png" alt="House seats by party"></td>
+  </tr>
+</table>
+
+**A page for every bill.** How far it got, what it does in plain English, why its sponsor and the committee say it's needed, how each party voted, who cosponsored it, who lobbied on it, and every step it took.
+
+![A bill that became law](screenshots/bill-overview.png)
+![How the House voted](screenshots/bill-vote.png)
+![Who lobbied on it, and its timeline](screenshots/bill-lobbying.png)
+
+**Lobbying.** What organizations report spending each quarter, which firms they hire, and which bills they name, with every amount linked to the original filing.
+
+![Lobbying](screenshots/lobbying.png)
+
+Everything shown comes straight from official records. Nothing is summarized or guessed by AI.
 
 ## Where the data comes from
 
