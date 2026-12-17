@@ -64,7 +64,7 @@ Everything shown comes straight from official records. Nothing is summarized or 
 
 | Source | What it gives us |
 |---|---|
-| [Open States](https://open.pluralpolicy.com/data/) | Every sitting state legislator in all 50 states, DC and Puerto Rico: party, chamber, district, photo, email, district office and phone, website, social accounts and their Ballotpedia, Wikipedia and Vote Smart pages; and, through the Open States API (free key), each state's governor and other statewide officials with their capitol office |
+| [Open States](https://github.com/openstates/people) | Every sitting state legislator in all 50 states, DC and Puerto Rico, plus governors and other statewide officials: party, chamber, district, term dates, photo, email, capitol and district offices and phones, website, social accounts and their Ballotpedia, Wikipedia and Vote Smart pages |
 
 ## License
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ListChanged } from "@/components/list-changed";
 import { PartyBar, PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import { LevelSwitch, RegisterControls } from "@/components/register-controls";
@@ -92,9 +93,15 @@ export default async function Register({ searchParams }: { searchParams: Search 
     <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">People</h1>
       <p className="tabular mt-1 text-[15px] text-ink-muted">
-        {data.breakdown.reduce((sum, row) => sum + row.people, 0).toLocaleString("en-US")} in office
+        {data.breakdown.reduce((sum, row) => sum + row.people, 0).toLocaleString("en-US")} {level === "state" ? "listed" : "in office"}
         {filters.state ? ` in ${STATE_NAMES[filters.state] ?? filters.state}` : level === "federal" ? " in Congress" : " across the states"}
       </p>
+
+      {data.listChangedOn && (
+        <div className="mt-1">
+          <ListChanged state={filters.state} changedOn={data.listChangedOn} />
+        </div>
+      )}
 
       <div className="mt-5">
         <LevelSwitch level={level} />

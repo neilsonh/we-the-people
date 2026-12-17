@@ -68,7 +68,7 @@ export async function loadRegister(filters: Filters) {
   const search = `($4 = '' or code = $4) and ($5 = '' or name ilike '%' || $5 || '%')`;
   const args = [filters.level, filters.state, filters.chamber, filters.party, filters.query.trim()];
   const db = database();
-  const [list, total, breakdown, states] = await Promise.all([
+  const [list, total, breakdown, states, roster] = await Promise.all([
     db.query<OfficeRow>(
       `select * from (${OFFICES}) o where ${where} and ${search}
        order by state, ${CHAMBER_ORDER},
@@ -85,12 +85,17 @@ export async function loadRegister(filters: Filters) {
     db.query<{ state: string }>(`select distinct state from (${OFFICES}) o where level = $1 order by 1`, [
       filters.level,
     ]),
+    db.query<{ changedOn: string }>(
+      `select changed_on as "changedOn" from state_rosters where $1 = 'state' and state = $2`,
+      [filters.level, filters.state],
+    ),
   ]);
   return {
     people: list.rows.map(toPerson),
     matching: total.rows[0]?.n ?? 0,
     breakdown: breakdown.rows,
     states: states.rows.map((row) => row.state),
+    listChangedOn: roster.rows[0]?.changedOn ?? null,
   };
 }
 
@@ -134,6 +139,7 @@ export type StateDetail = {
   districtPhone: string | null;
   districtAddress: string | null;
   links: { kind: string; value: string }[];
+  listChangedOn: string | null;
 };
 
 export type PersonPage = { person: Person; offices: Person[]; federal: FederalDetail | null; state: StateDetail | null };
@@ -243,8 +249,10 @@ async function loadFederal(personId: string): Promise<FederalDetail | null> {
 async function loadState(personId: string): Promise<StateDetail | null> {
   const db = database();
   const { rows } = await db.query(
-    `select s.id, s.email, s.capitol_phone, s.capitol_address, s.district_phone, s.district_address
+    `select s.id, s.email, s.capitol_phone, s.capitol_address, s.district_phone, s.district_address,
+            case when s.chamber <> 'executive' then r.changed_on end as list_changed_on
      from state_people s join person_ids i on i.scheme = 'openstates' and i.value = s.id
+     left join state_rosters r on r.state = s.state
      where i.person_id = $1 and s.in_office = 1 limit 1`,
     [personId],
   );
@@ -261,6 +269,7 @@ async function loadState(personId: string): Promise<StateDetail | null> {
     districtPhone: r.district_phone || null,
     districtAddress: r.district_address || null,
     links: links.rows,
+    listChangedOn: r.list_changed_on,
   };
 }
 

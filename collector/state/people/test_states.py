@@ -1,69 +1,103 @@
-import json
+import io
 import os
+import tarfile
 import tempfile
 import unittest
+from datetime import date
+
+import yaml
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 
 from state.people import jobs, openstates
 from testing import Case
 
-HEADER = (
-    "id,name,current_party,current_district,current_chamber,given_name,family_name,gender,email,biography,"
-    "birth_date,death_date,image,links,sources,capitol_address,capitol_voice,capitol_fax,district_address,"
-    "district_voice,district_fax,twitter,youtube,instagram,facebook,wikidata\n"
-)
-VERMONT = HEADER + (
-    "ocd-person/1,Ann Able,Democratic,Chittenden-17,lower,Ann,Able,Female,ann@leg.vt.gov,,1970-02-03,,"
-    "https://leg.vt.gov/ann.jpg,https://leg.vt.gov/ann;https://ballotpedia.org/Ann_Able,"
-    "https://en.wikipedia.org/wiki/Ann_Able_(politician);https://justfacts.votesmart.org/candidate/biography/29901/ann-able,"
-    "State House,802-555-0100,,,,,"
-    "annable,,,annable,\n"
-    "ocd-person/2,Bo Baker,Republican,Chittenden-17,lower,Bo,Baker,Male,,,,,,,,,,,,,,,,,,\n"
-)
+TODAY = "2026-12-17"
+ANN = {
+    "id": "ocd-person/1",
+    "name": "Ann Able",
+    "given_name": "Ann",
+    "family_name": "Able",
+    "gender": "Female",
+    "email": "ann@leg.vt.gov",
+    "birth_date": date(1970, 2, 3),
+    "party": [{"name": "Democratic"}],
+    "roles": [
+        {"type": "lower", "district": "Chittenden-17", "start_date": "2025-01-08"},
+        {"type": "lower", "district": "Chittenden-9", "start_date": "2023-01-04", "end_date": "2025-01-08"},
+    ],
+    "offices": [{"classification": "capitol", "address": "State House", "voice": "802-555-0100"}],
+    "links": [{"url": "https://leg.vt.gov/ann"}, {"url": "https://ballotpedia.org/Ann_Able"}],
+    "sources": [
+        {"url": "https://en.wikipedia.org/wiki/Ann_Able_(politician)"},
+        {"url": "https://justfacts.votesmart.org/candidate/biography/29901/ann-able"},
+    ],
+    "ids": {"twitter": "annable", "facebook": "annable"},
+}
+BO = {
+    "id": "ocd-person/2",
+    "name": "Bo Baker",
+    "party": [{"name": "Republican"}],
+    "roles": [{"type": "lower", "district": 17, "start_date": "2025-01-08"}],
+}
+GOVERNOR = {
+    "id": "ocd-person/g",
+    "name": "Greg Abbott",
+    "party": [{"name": "Republican"}],
+    "roles": [{"type": "governor", "start_date": "2023-01-17", "end_date": "2027-01-19"}],
+    "offices": [{"classification": "capitol", "voice": "512-463-0001"}],
+}
+LIEUTENANT = {
+    "id": "ocd-person/lt",
+    "name": "Dan Patrick",
+    "party": [{"name": "Republican"}],
+    "roles": [{"type": "lt_governor", "start_date": "2023-01-17", "end_date": "2027-01-19"}],
+}
 
 
-TEXAS = json.dumps(
-    {
-        "results": [
-            {
-                "id": "ocd-person/g",
-                "name": "Greg Abbott",
-                "party": "Republican",
-                "email": "",
-                "image": "https://gov.texas.gov/abbott.jpg",
-                "current_role": {"title": "Governor", "org_classification": "executive"},
-                "offices": [{"classification": "capitol", "voice": "512-463-0001", "address": "P.O. Box 12068"}],
-                "links": [{"url": "https://gov.texas.gov/"}],
-            },
-            {
-                "id": "ocd-person/lt",
-                "name": "Dan Patrick",
-                "party": "Republican",
-                "current_role": {"title": "Lt_Governor"},
-            },
-        ],
-        "pagination": {"page": 1, "max_page": 1},
+def legislator(number, start, chamber="lower"):
+    return {
+        "id": f"ocd-person/n{number}",
+        "name": f"Person {number}",
+        "party": [{"name": "Democratic"}],
+        "roles": [{"type": chamber, "district": str(number), "start_date": start}],
     }
-)
 
 
-def answer(url):
-    return TEXAS if "v3.openstates.org" in url else VERMONT
+def archive(people_by_state):
+    out = io.BytesIO()
+    with tarfile.open(fileobj=out, mode="w:gz") as files:
+        for state, people in people_by_state.items():
+            for i, person in enumerate(people):
+                folder = "legislature" if person["roles"][0]["type"] in openstates.LEGISLATIVE else "executive"
+                body = yaml.safe_dump(person).encode()
+                entry = tarfile.TarInfo(f"people-main/data/{state}/{folder}/{i}.yml")
+                entry.size = len(body)
+                files.addfile(entry, io.BytesIO(body))
+    return out.getvalue()
 
 
 class StatePeopleTests(Case):
-    def test_legislators_load_with_text_districts_contacts_and_links(self):
+    def test_legislators_load_with_current_district_contacts_terms_and_links(self):
         conn = self.seeded()
-        self.assertEqual(jobs.save_state(conn, "vt", VERMONT, "now"), 2)
+        self.assertEqual(jobs.save_state(conn, "vt", [ANN, BO], "now", TODAY), (2, 0))
         rows = conn.execute(
-            "SELECT id, state, district, party, capitol_phone, email FROM state_people ORDER BY id"
+            "SELECT id, state, district, party, capitol_phone, email, birth_date, term_start FROM state_people ORDER BY id"
         ).fetchall()
         self.assertEqual(
             [tuple(r) for r in rows],
             [
-                ("ocd-person/1", "VT", "Chittenden-17", "Democratic", "802-555-0100", "ann@leg.vt.gov"),
-                ("ocd-person/2", "VT", "Chittenden-17", "Republican", None, None),
+                (
+                    "ocd-person/1",
+                    "VT",
+                    "Chittenden-17",
+                    "Democratic",
+                    "802-555-0100",
+                    "ann@leg.vt.gov",
+                    "1970-02-03",
+                    "2025-01-08",
+                ),
+                ("ocd-person/2", "VT", "17", "Republican", None, None, None, "2025-01-08"),
             ],
         )
         links = conn.execute(
@@ -82,66 +116,62 @@ class StatePeopleTests(Case):
             ],
         )
 
-    def test_someone_dropped_from_the_file_is_marked_out_of_office(self):
+    def test_someone_who_leaves_is_marked_out_and_comes_back_with_the_same_record(self):
         conn = self.seeded()
-        jobs.save_state(conn, "vt", VERMONT, "now")
-        jobs.save_state(conn, "vt", VERMONT.split("ocd-person/2")[0].rstrip("\n") + "\n", "later")
-        office = dict(conn.execute("SELECT id, in_office FROM state_people").fetchall())
-        self.assertEqual(office, {"ocd-person/1": 1, "ocd-person/2": 0})
+        office = lambda: dict(conn.execute("SELECT id, in_office FROM state_people").fetchall())
+        jobs.save_state(conn, "vt", [ANN, BO], "now", TODAY)
+        jobs.save_state(conn, "vt", [ANN], "later", TODAY)
+        self.assertEqual(office(), {"ocd-person/1": 1, "ocd-person/2": 0})
+        jobs.save_state(conn, "vt", [ANN, BO], "later still", TODAY)
+        self.assertEqual(office(), {"ocd-person/1": 1, "ocd-person/2": 1})
 
-    def test_a_changed_or_empty_file_stops_the_load(self):
-        with self.assertRaises(ValueError):
-            openstates.people("id,name\nocd-person/1,Ann\n", "vt")
-        with self.assertRaises(ValueError):
-            openstates.people(HEADER, "vt")
-
-    def test_every_state_dc_and_puerto_rico_are_fetched(self):
+    def test_officials_keep_their_title_and_go_when_their_term_ends(self):
         conn = self.seeded()
-        self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
-        self.addCleanup(setattr, jobs, "setting", jobs.setting)
-        jobs.setting = lambda name: None
-        asked = []
-        jobs.fetch = lambda conn, source, url, **k: asked.append(url) or answer(url)
-        result = jobs.states_job(conn)
-        self.assertEqual((result["states"], len(asked)), (52, 52))
-        self.assertEqual(result["statewide_officials"], "skipped: no OPENSTATES_API_KEY")
-
-    def test_one_failed_state_does_not_stop_the_others_and_the_run_still_fails(self):
-        conn = self.seeded()
-        self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
-        self.addCleanup(setattr, jobs, "setting", jobs.setting)
-        jobs.setting = lambda name: "key"
-        asked = []
-
-        def flaky(conn, source, url, **k):
-            asked.append(url)
-            if "jurisdiction=ga&" in url:
-                raise IOError("v3.openstates.org: HTTP 502")
-            return answer(url)
-
-        jobs.fetch = flaky
-        with self.assertRaisesRegex(IOError, r"1 of the Open States downloads failed.*ga officials"):
-            jobs.states_job(conn)
-        self.assertEqual(len(asked), 104)
-        officials = conn.execute("SELECT COUNT(*) FROM state_people WHERE chamber = 'executive'").fetchone()[0]
-        self.assertEqual(officials, 2)
-
-    def test_statewide_officials_keep_their_title_and_capitol_office_beside_legislators(self):
-        conn = self.seeded()
-        self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
-        jobs.fetch = lambda conn, source, url, **k: answer(url)
-        jobs.save_state(conn, "tx", VERMONT, "now")
-        self.assertEqual(jobs.save_executives(conn, "tx", "key", "now"), 2)
-        jobs.save_state(conn, "tx", VERMONT, "later")
-        rows = conn.execute(
-            "SELECT name, title, capitol_phone, in_office FROM state_people WHERE chamber = 'executive' ORDER BY name"
-        ).fetchall()
+        self.assertEqual(jobs.save_state(conn, "tx", [BO, GOVERNOR, LIEUTENANT], "now", TODAY), (1, 2))
+        officials = "SELECT name, title, term_end FROM state_people WHERE chamber = 'executive' AND in_office = 1"
         self.assertEqual(
-            [tuple(r) for r in rows],
-            [("Dan Patrick", "Lieutenant Governor", None, 1), ("Greg Abbott", "Governor", "512-463-0001", 1)],
+            [tuple(r) for r in conn.execute(officials + " ORDER BY name").fetchall()],
+            [("Dan Patrick", "Lieutenant Governor", "2027-01-19"), ("Greg Abbott", "Governor", "2027-01-19")],
         )
-        link = conn.execute("SELECT value FROM state_person_links WHERE id = 'ocd-person/g'").fetchone()[0]
-        self.assertEqual(link, "https://gov.texas.gov/")
+        jobs.save_state(conn, "tx", [BO, GOVERNOR, LIEUTENANT], "later", "2027-01-19")
+        self.assertEqual(conn.execute(officials).fetchall(), [])
+
+    def test_dc_has_a_mayor(self):
+        self.assertEqual(openstates.title("governor", "dc"), "Mayor")
+        self.assertEqual(openstates.title("governor", "tx"), "Governor")
+        self.assertEqual(openstates.title("secretary of state", "tx"), "Secretary Of State")
+
+    def test_a_state_with_no_legislators_stops_only_that_state(self):
+        conn = self.seeded()
+        self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
+        everyone = {s: [legislator(i, "2025-01-08")] for i, s in enumerate(openstates.JURISDICTIONS) if s != "ga"}
+        jobs.fetch = lambda conn, source, url, **k: archive(everyone)
+        with self.assertRaisesRegex(IOError, r"1 states could not be read.*ga: Open States has no sitting legislators"):
+            jobs.states_job(conn, date(2026, 10, 1))
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM state_people").fetchone()[0], 51)
+
+
+class RosterDateTests(Case):
+    def changed_on(self, conn):
+        return dict(conn.execute("SELECT state, changed_on FROM state_rosters").fetchall())
+
+    def test_the_first_load_claims_no_date(self):
+        conn = self.seeded()
+        jobs.save_state(conn, "vt", [ANN, BO], "now", TODAY)
+        self.assertEqual(self.changed_on(conn), {})
+
+    def test_the_date_moves_only_when_the_people_do(self):
+        conn = self.seeded()
+        jobs.save_state(conn, "vt", [ANN, BO, GOVERNOR], "now", "2026-12-01")
+        jobs.save_state(conn, "vt", [ANN, BO], "now", "2026-12-02")
+        jobs.save_state(conn, "vt", [ANN | {"image": "https://leg.vt.gov/ann.jpg"}, BO], "now", "2026-12-03")
+        self.assertEqual(self.changed_on(conn), {})
+        jobs.save_state(conn, "vt", [ANN], "now", "2026-12-04")
+        self.assertEqual(self.changed_on(conn), {"VT": "2026-12-04"})
+        jobs.save_state(conn, "vt", [ANN], "now", "2026-12-05")
+        self.assertEqual(self.changed_on(conn), {"VT": "2026-12-04"})
+        jobs.save_state(conn, "vt", [ANN | {"party": [{"name": "Republican"}]}], "now", "2026-12-06")
+        self.assertEqual(self.changed_on(conn), {"VT": "2026-12-06"})
 
 
 if __name__ == "__main__":

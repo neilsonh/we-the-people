@@ -1,77 +1,58 @@
+from datetime import date
+
 from core.db import now, upsert
 from core.fetch import fetch
-from core.settings import setting
 from state.people import endpoints as ep
 from state.people import openstates
 
-SOURCE = "data.openstates.org"
-API_SOURCE = "v3.openstates.org"
-DELAY = (0.5, 1.0)
-API_DELAY = (6.5, 8.0)
+SOURCE = "github-openstates"
 
 
-def save_state(conn, state, text, seen_at):
-    found = openstates.people(text, state)
-    rows = [openstates.person_row(r, state, seen_at) for r in found]
+def roster(conn, state):
+    return {
+        tuple(r)
+        for r in conn.execute(
+            "SELECT id, chamber, district, party FROM state_people"
+            " WHERE state = ? AND in_office = 1 AND chamber <> 'executive'",
+            (state.upper(),),
+        ).fetchall()
+    }
+
+
+def save_state(conn, state, records, seen_at, today):
+    rows, links = openstates.people(records, state, seen_at, today)
+    before = roster(conn, state)
     ids = [r["id"] for r in rows]
+    marks = ", ".join("?" * len(ids))
     upsert(conn, "state_people", rows, ["id"])
     conn.execute(
-        f"UPDATE state_people SET in_office = 0 WHERE state = ? AND chamber <> 'executive' AND id NOT IN ({', '.join('?' * len(ids))})",
-        [state.upper(), *ids],
+        f"UPDATE state_people SET in_office = 0 WHERE state = ? AND id NOT IN ({marks})", [state.upper(), *ids]
     )
-    conn.execute(f"DELETE FROM state_person_links WHERE id IN ({', '.join('?' * len(ids))})", ids)
-    upsert(
-        conn, "state_person_links", [link for r in found for link in openstates.link_rows(r)], ["id", "kind", "value"]
-    )
-    conn.commit()
-    return len(rows)
-
-
-def save_executives(conn, state, key, seen_at):
-    people, links, page, more = [], [], 1, True
-    while more:
-        url = ep.OPENSTATES_EXECUTIVES.format(state=state, page=page)
-        found, found_links, more = openstates.executives(
-            fetch(conn, API_SOURCE, url, headers={"X-API-KEY": key}, delay=API_DELAY), state, seen_at
-        )
-        people, links, page = people + found, links + found_links, page + 1
-    if not people:
-        return 0
-    ids = [r["id"] for r in people]
-    upsert(conn, "state_people", people, ["id"])
-    conn.execute(
-        f"UPDATE state_people SET in_office = 0 WHERE state = ? AND chamber = 'executive' AND id NOT IN ({', '.join('?' * len(ids))})",
-        [state.upper(), *ids],
-    )
-    conn.execute(f"DELETE FROM state_person_links WHERE id IN ({', '.join('?' * len(ids))})", ids)
+    conn.execute(f"DELETE FROM state_person_links WHERE id IN ({marks})", ids)
     upsert(conn, "state_person_links", links, ["id", "kind", "value"])
+    if before and roster(conn, state) != before:
+        upsert(conn, "state_rosters", [{"state": state.upper(), "changed_on": today}], ["state"])
     conn.commit()
-    return len(people)
+    officials = sum(r["chamber"] == "executive" for r in rows)
+    return len(rows) - officials, officials
 
 
-def states_job(conn):
-    seen_at, legislators, officials, missing, failed = now(), 0, 0, [], []
+def states_job(conn, today=None):
+    today = (today or date.today()).isoformat()
+    seen_at, legislators, officials, failed = now(), 0, 0, []
+    found = openstates.read_archive(fetch(conn, SOURCE, ep.OPENSTATES_ARCHIVE, raw=True))
     for state in openstates.JURISDICTIONS:
         try:
-            text = fetch(conn, SOURCE, ep.OPENSTATES_PEOPLE.format(state=state), delay=DELAY)
-        except IOError as e:
-            failed.append(f"{state} legislators: {str(e)[:120]}")
+            saved = save_state(conn, state, found.get(state, []), seen_at, today)
+        except (ValueError, KeyError) as e:
+            conn.rollback()
+            failed.append(f"{state}: {str(e)[:120]}")
             continue
-        legislators += save_state(conn, state, text, seen_at)
-    key = setting("OPENSTATES_API_KEY")
-    if key:
-        for state in openstates.JURISDICTIONS:
-            try:
-                found = save_executives(conn, state, key, seen_at)
-            except IOError as e:
-                conn.rollback()
-                failed.append(f"{state} officials: {str(e)[:120]}")
-                continue
-            officials += found
-            missing += [] if found else [state]
+        legislators, officials = legislators + saved[0], officials + saved[1]
     if failed:
-        raise IOError(f"{len(failed)} of the Open States downloads failed, the rest were saved: " + "; ".join(failed))
-    result = {"states": len(openstates.JURISDICTIONS), "legislators": legislators}
-    if not key:
-        return result | {"statewide_officials": "skipped: no OPENSTATES_API_KEY"}
-    return result | {"statewide_officials": officials, "states_without_officials": missing}
+        raise IOError(f"{len(failed)} states could not be read, the rest were saved: " + "; ".join(failed))
+    return {
+        "states": len(openstates.JURISDICTIONS),
+        "legislators": legislators,
+        "statewide_officials": officials,
+    }

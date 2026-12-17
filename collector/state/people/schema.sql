@@ -17,3 +17,9 @@ CREATE TABLE IF NOT EXISTS state_person_links (
     PRIMARY KEY (id, kind, value)
 );
 ALTER TABLE state_people ADD COLUMN IF NOT EXISTS title TEXT;
+ALTER TABLE state_people ADD COLUMN IF NOT EXISTS term_start TEXT;
+ALTER TABLE state_people ADD COLUMN IF NOT EXISTS term_end TEXT;
+CREATE TABLE IF NOT EXISTS state_rosters (
+    state TEXT PRIMARY KEY,
+    changed_on TEXT NOT NULL
+);
