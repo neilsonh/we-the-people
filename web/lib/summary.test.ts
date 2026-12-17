@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { splitSummary } from "./summary.ts";
+import { sameWords, shorten, splitSummary } from "./summary.ts";
 
 const LONG = "The act also pays for other things. ".repeat(20).trim();
 
@@ -23,4 +23,14 @@ test("an opening that leads into a list keeps the list", () => {
     lead: ["This bill bans", "- some devices; and\n- their parts."],
     rest: [LONG],
   });
+});
+
+test("a description that repeats the headline is recognised", () => {
+  assert.equal(sameWords("Electing a Member to a committee", "Electing a Member to a committee."), true);
+  assert.equal(sameWords("Bay Act", "A bill to study the bay."), false);
+});
+
+test("only a very long description is shortened, at a whole word", () => {
+  assert.equal(shorten("To study the bay."), null);
+  assert.equal(shorten("To study the bay, and for other purposes.", 20), "To study the bay…");
 });

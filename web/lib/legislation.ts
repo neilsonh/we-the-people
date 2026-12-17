@@ -69,6 +69,15 @@ export function voteResult(kind: Kind | null, passed: boolean) {
   return kind === "simple" || kind === "concurrent" ? "Adopted" : "Passed";
 }
 
+const COUNTED = /yea-nay|yeas and nays|recorded vote|roll no|record vote/i;
+
+export function passedWithoutCount(text: string) {
+  if (COUNTED.test(text)) return null;
+  if (/by unanimous consent/i.test(text)) return "by unanimous consent";
+  if (/by voice vote/i.test(text)) return "by voice vote";
+  return /without objection/i.test(text) ? "without objection" : null;
+}
+
 export function didPass(result: string | null) {
   return !/fail|reject|defeat|veto sustained|not (agreed|passed|confirmed|invoked)/i.test(result ?? "");
 }

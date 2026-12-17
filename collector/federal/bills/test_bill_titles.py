@@ -31,9 +31,45 @@ class ShortTitleTests(unittest.TestCase):
         )
         self.assertEqual(billstatus.current_short_title(bill), "Newer Name Act")
 
+    def test_name_of_one_portion_is_not_the_name_of_the_bill(self):
+        portion = (
+            "Short Titles for portions of this bill from ENR (Enrolled) bill text",
+            "FEHB Protection Act of 2025",
+        )
+        whole = ("Short Title(s) as Passed House", "One Big Beautiful Bill Act")
+        self.assertEqual(billstatus.current_short_title(bill_with(portion, whole)), "One Big Beautiful Bill Act")
+        self.assertIsNone(billstatus.current_short_title(bill_with(portion)))
+
     def test_no_short_title(self):
         bill = bill_with(("Display Title", "To amend title 10"), ("Official Title as Introduced", "To amend title 10"))
         self.assertIsNone(billstatus.current_short_title(bill))
+
+
+class OfficialTitleTests(unittest.TestCase):
+    def test_introduced_title_when_nothing_changed(self):
+        bill = bill_with(("Display Title", "Bay Act"), ("Official Title as Introduced", "To study the bay."))
+        self.assertEqual(billstatus.current_official_title(bill), "To study the bay.")
+
+    def test_rewritten_bill_takes_its_amended_title(self):
+        bill = bill_with(
+            ("Official Titles as Amended by Senate", "An act to impose sanctions."),
+            ("Official Title from EH (Engrossed in House) bill text", "To allow a deduction."),
+            ("Official Title as Introduced", "To allow a deduction."),
+        )
+        self.assertEqual(billstatus.current_official_title(bill), "An act to impose sanctions.")
+
+    def test_amended_title_wins_when_the_introduced_one_is_listed_first(self):
+        bill = bill_with(
+            ("Official Title as Introduced", "To establish a mandatory program."),
+            ("Official Titles as Amended by House", "To establish a program."),
+        )
+        self.assertEqual(billstatus.current_official_title(bill), "To establish a program.")
+
+    def test_enacted_title_wins(self):
+        bill = bill_with(
+            ("Official Titles as Amended by Senate", "Amended."), ("Official Title as Enacted", "Enacted.")
+        )
+        self.assertEqual(billstatus.current_official_title(bill), "Enacted.")
 
 
 if __name__ == "__main__":

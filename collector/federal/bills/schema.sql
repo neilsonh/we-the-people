@@ -82,3 +82,10 @@ CREATE TABLE IF NOT EXISTS bill_files (
     fetched_modified TEXT
 );
 ALTER TABLE bills ADD COLUMN IF NOT EXISTS authority_statement TEXT;
+ALTER TABLE bills ADD COLUMN IF NOT EXISTS official_title TEXT;
+CREATE TABLE IF NOT EXISTS bill_related (
+    bill_id TEXT NOT NULL REFERENCES bills(id),
+    related_id TEXT NOT NULL,
+    relationship TEXT NOT NULL,
+    PRIMARY KEY (bill_id, related_id, relationship)
+);

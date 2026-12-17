@@ -93,7 +93,24 @@ def parse_links(bill):
             texts.append(
                 {"version": text_version(url), "version_name": t(v, "type"), "version_date": t(v, "date"), "url": url}
             )
-    return {"estimates": estimates, "reports": reports, "texts": texts, "amendments": parse_amendments(bill)}
+    return {
+        "estimates": estimates,
+        "reports": reports,
+        "texts": texts,
+        "related": parse_related(bill),
+        "amendments": parse_amendments(bill),
+    }
+
+
+def parse_related(bill):
+    return sorted(
+        {
+            (bill_id_of(r), t(d, "type"))
+            for r in bill.findall("relatedBills/item")
+            for d in r.findall("relationshipDetails/item")
+            if bill_id_of(r) and t(d, "type")
+        }
+    )
 
 
 def amendment_id(el):
@@ -185,11 +202,24 @@ def chamber_of(source):
 
 def current_short_title(bill):
     titles = [(t(i, "titleType") or "", t(i, "title")) for i in bill.findall("titles/item")]
-    shorts = [title for kind, title in titles if kind.startswith("Short Title") and title]
+    shorts = [
+        title for kind, title in titles if kind.startswith("Short Title") and "for portions of" not in kind and title
+    ]
     display = next((title for kind, title in titles if kind == "Display Title"), None)
     if display in shorts:
         return display
     return shorts[0] if shorts else None
+
+
+def current_official_title(bill):
+    titles = [(t(i, "titleType") or "", t(i, "title")) for i in bill.findall("titles/item")]
+    official = [(kind, title) for kind, title in titles if kind.startswith("Official Title") and title]
+    stages = ("as Enacted", "as Agreed to by House and Senate", "as Amended by", "from EH")
+    for stage in stages:
+        for kind, title in official:
+            if stage in kind:
+                return title
+    return official[0][1] if official else None
 
 
 def parse_bill(xml):
@@ -207,6 +237,7 @@ def parse_bill(xml):
         "number": number,
         "title": t(bill, "title"),
         "short_title": short,
+        "official_title": current_official_title(bill),
         "sponsor_id": t(sponsor, "bioguideId") if sponsor is not None else None,
         "introduced_date": t(bill, "introducedDate"),
         "policy_area": t(bill, "policyArea/name"),
@@ -294,6 +325,16 @@ def save(conn, parsed, modified, at):
     save_links(conn, row["id"], links)
 
 
+def save_related(conn, bill_id, related):
+    conn.execute("DELETE FROM bill_related WHERE bill_id=?", (bill_id,))
+    upsert(
+        conn,
+        "bill_related",
+        [{"bill_id": bill_id, "related_id": other, "relationship": kind} for other, kind in related],
+        ["bill_id", "related_id", "relationship"],
+    )
+
+
 def save_links(conn, bill_id, links):
     conn.execute("DELETE FROM bill_cost_estimates WHERE bill_id=?", (bill_id,))
     conn.execute("DELETE FROM bill_reports WHERE bill_id=?", (bill_id,))
@@ -307,6 +348,7 @@ def save_links(conn, bill_id, links):
         " version_date=excluded.version_date, url=excluded.url",
         [(bill_id, v["version"], v["version_name"], v["version_date"], v["url"]) for v in links["texts"]],
     )
+    save_related(conn, bill_id, links.get("related", []))
     save_amendments(conn, links.get("amendments", []))
 
 

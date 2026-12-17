@@ -7,8 +7,8 @@ import { PersonPhoto } from "@/components/person-photo";
 import { Section } from "@/components/subpage";
 import { loadBill, type BillDetail } from "@/lib/load-bill";
 import { shortDate } from "@/lib/format";
-import { splitSummary } from "@/lib/summary";
-import { canBecomeLaw, didPass, kindEffect, kindMeaning, kindName, kindOf, outcome } from "@/lib/legislation";
+import { sameWords, shorten, splitSummary } from "@/lib/summary";
+import { canBecomeLaw, didPass, isResolution, kindEffect, kindMeaning, kindName, kindOf, outcome } from "@/lib/legislation";
 import { clientHref, firmHref } from "@/lib/lobbying";
 import { billLabel, ordinal, partyCode, STATE_NAMES, type Party } from "@/lib/people";
 
@@ -80,6 +80,23 @@ function Paragraphs({ items, shown, more }: { items: string[]; shown: number; mo
   );
 }
 
+const MORE = "press cursor-pointer list-none text-[14px] font-semibold";
+
+function Sentence({ text }: { text: string }) {
+  const short = shorten(text);
+  if (!short) return <p className="text-[17px] leading-relaxed">{text}</p>;
+  return (
+    <details className="group">
+      <summary className="cursor-pointer list-none text-[17px] leading-relaxed">
+        <span className="group-open:hidden">
+          {short} <span className="text-[14px] font-semibold">Show all</span>
+        </span>
+        <span className="hidden group-open:inline">{text}</span>
+      </summary>
+    </details>
+  );
+}
+
 const PARTY_BAR: Record<Party, string> = { R: "bg-rep", D: "bg-dem", I: "bg-ind", O: "bg-oth" };
 
 function VoteCard({ vote }: { vote: BillDetail["votes"][number] }) {
@@ -122,6 +139,8 @@ export default async function BillPage({ params }: { params: Params }) {
   const kind = kindOf(bill.type, bill.officialTitle);
   const status = outcome(kind, bill.type, bill);
   const summary = bill.summary && splitSummary(bill.summary.text);
+  const sentence = sameWords(bill.officialTitle, bill.title) ? null : bill.officialTitle;
+  const summaryRest = summary ? (sentence ? [...summary.lead, ...summary.rest] : summary.rest) : [];
   const lastDecision = bill.votes.find((v) => v.decides);
   const votedDown =
     lastDecision && !didPass(lastDecision.result) && !(lastDecision.chamber === "senate" ? bill.passedSenate : bill.passedHouse) ? lastDecision : null;
@@ -145,7 +164,6 @@ export default async function BillPage({ params }: { params: Params }) {
           {billLabel(bill.type, bill.number)} · {ordinal(bill.congress)} Congress{bill.policy ? ` · ${bill.policy}` : ""}
         </p>
         <h1 className="mt-2 font-display text-[28px] font-bold leading-tight tracking-tight md:text-[36px]">{bill.title}</h1>
-        {bill.officialTitle !== bill.title && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{bill.officialTitle}</p>}
         {bill.lawNumber && <p className="mt-2 text-[15px] font-semibold">Public Law {bill.lawNumber}</p>}
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <Pill tone="line">
@@ -165,6 +183,60 @@ export default async function BillPage({ params }: { params: Params }) {
         <Progress bill={bill} />
       </div>
 
+      {(sentence || summary || bill.twins.length > 0) && (
+        <Section title="What it does">
+          {(sentence || summary || bill.fullText) && <div className="card space-y-3 p-5">
+            {sentence && <Sentence text={sentence} />}
+            {!sentence && summary?.lead.map((p, i) => (
+              <p key={i} className="whitespace-pre-line text-[17px] leading-relaxed">
+                {p}
+              </p>
+            ))}
+            {summaryRest.length > 0 && (
+              <details className="group">
+                <summary className={MORE}>
+                  <span className="group-open:hidden">Read the full summary</span>
+                  <span className="hidden group-open:inline">Show less</span>
+                </summary>
+                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-muted">
+                  {bill.summary?.label && <p className="text-[13px] text-ink-faint">Congressional Research Service · {bill.summary.label}</p>}
+                  {summaryRest.map((p, i) => (
+                    <p key={i} className="whitespace-pre-line">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            )}
+            {!summary && bill.fullText && (
+              <a href={bill.fullText} className="press inline-block text-[14px] font-semibold">
+                Read the full text ↗
+              </a>
+            )}
+          </div>}
+          {bill.twins.length > 0 && (
+            <ul className="card mt-3 divide-y divide-line overflow-hidden">
+              {bill.twins.map((twin) => (
+                <li key={twin.id}>
+                  <Link href={`/bills/${twin.id}`} className="flex items-center gap-3 px-5 py-3.5 transition-colors duration-150 hover:bg-raised">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-medium">
+                        Matching {twin.type.startsWith("s") ? "Senate" : "House"} {isResolution(twin.type) ? "resolution" : "bill"}, {billLabel(twin.type, twin.number)}
+                      </p>
+                      <p className="tabular text-[13px] text-ink-muted">
+                        {outcome(kindOf(twin.type, bill.officialTitle), twin.type, twin).label}
+                        {twin.lobbied > 0 ? ` · ${twin.lobbied.toLocaleString("en-US")} lobbying ${twin.lobbied === 1 ? "report" : "reports"}` : ""}
+                      </p>
+                    </div>
+                    <span aria-hidden className="text-[20px] text-ink-faint">›</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Section>
+      )}
+
       {bill.sponsor && (
         <Section title="Sponsor">
           <Link href={`/people/${bill.sponsor.personId}`} className="card press flex items-center gap-4 p-4">
@@ -179,33 +251,6 @@ export default async function BillPage({ params }: { params: Params }) {
             </div>
             <span aria-hidden className="text-[20px] text-ink-faint">›</span>
           </Link>
-        </Section>
-      )}
-
-      {bill.summary && summary && (
-        <Section title="What it does" aside={bill.summary.label ?? undefined}>
-          <div className="card space-y-3 p-5">
-            {summary.lead.map((p, i) => (
-              <p key={i} className="whitespace-pre-line text-[17px] leading-relaxed">
-                {p}
-              </p>
-            ))}
-            {summary.rest.length > 0 && (
-              <details className="group">
-                <summary className="press cursor-pointer list-none text-[14px] font-semibold">
-                  <span className="group-open:hidden">Read the full summary</span>
-                  <span className="hidden group-open:inline">Show less</span>
-                </summary>
-                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-muted">
-                  {summary.rest.map((p, i) => (
-                    <p key={i} className="whitespace-pre-line">
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              </details>
-            )}
-          </div>
         </Section>
       )}
 
@@ -264,6 +309,14 @@ export default async function BillPage({ params }: { params: Params }) {
         </Section>
       )}
 
+      {bill.noReport && (
+        <Section title="Committee report">
+          <p className="card px-5 py-4 text-[15px] text-ink-muted">
+            The committee sent this on without a written report, {longDate(bill.noReport)}.
+          </p>
+        </Section>
+      )}
+
       {bill.purposes.length > 0 && (
         <Section title={canBecomeLaw(kind) ? "What the bill says it’s for" : "What it says it’s for"}>
           <ul className="card divide-y divide-line overflow-hidden">
@@ -282,9 +335,17 @@ export default async function BillPage({ params }: { params: Params }) {
         </Section>
       )}
 
-      {bill.votes.length > 0 && (
-        <Section title="Votes" aside={`${bill.votes.length} recorded`}>
+      {(bill.votes.length > 0 || bill.uncounted.length > 0) && (
+        <Section title="Votes" aside={bill.votes.length > 0 ? `${bill.votes.length} recorded` : undefined}>
           <ul className="card divide-y divide-line overflow-hidden">
+            {bill.uncounted.map((p) => (
+              <li key={p.chamber} className="px-5 py-4">
+                <p className="text-[15px] font-medium leading-snug">
+                  {isResolution(bill.type) ? "Adopted by" : "Passed"} the {p.chamber === "senate" ? "Senate" : "House"} {p.how}
+                </p>
+                <p className="mt-0.5 text-[12px] text-ink-muted">{longDate(p.date)} · Nobody’s individual vote was recorded</p>
+              </li>
+            ))}
             {bill.votes.map((v) => (
               <VoteCard key={v.id} vote={v} />
             ))}
