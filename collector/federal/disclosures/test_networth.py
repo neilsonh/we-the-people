@@ -42,6 +42,11 @@ class NetWorthTests(unittest.TestCase):
                 " VALUES (?, ?, ?, '', ?, ?, 'house', 1)",
                 who,
             )
+            self.conn.execute(
+                "INSERT INTO terms (bioguide_id, chamber, start_date, end_date, state, district)"
+                " VALUES (?, 'house', '2025-01-03', '2027-01-03', ?, ?)",
+                (who[0], who[3], who[4]),
+            )
 
     def add(self, doc, filed, filing, kind="O"):
         for f in networth.parse_index(index(("Able", "Ann", "O", "UT01", filed, doc)), 2025):
@@ -120,6 +125,10 @@ class NetWorthTests(unittest.TestCase):
         self.assertEqual(match("April McClain", "Delaney", "MD06"), "M1")
         self.assertEqual(match("Ashley Hinson", "Arenholz", "IA02"), "H1")
         self.assertIsNone(match("Ashley", "Other", "IA02"))
+        self.conn.execute("UPDATE members SET in_office = 0 WHERE bioguide_id = 'H1'")
+        self.assertEqual(match("Ashley Hinson", "Arenholz", "IA02"), "H1")
+        self.conn.execute("UPDATE members SET chamber = 'senate', district = NULL WHERE bioguide_id = 'H1'")
+        self.assertEqual(match("Ashley Hinson", "Arenholz", "IA02"), "H1")
 
 
 if __name__ == "__main__":
