@@ -43,6 +43,26 @@ class Case(unittest.TestCase):
         return [tuple(r) for r in self.conn.execute("SELECT filing_id, ticker FROM current_trades ORDER BY 1, seq")]
 
 
+class ReportingTimeTests(Case):
+    def days(self):
+        amendments.update(self.conn)
+        return [tuple(r) for r in self.conn.execute("SELECT filing_id, days_to_report FROM trade_reports ORDER BY 1")]
+
+    def test_days_run_to_the_filing_and_not_the_notice(self):
+        self.file("a", [row("X", day="2026-03-02") | {"notified_date": "2026-03-05"}], "2026-04-30")
+        self.assertEqual(self.days(), [("a", 59)])
+
+    def test_a_corrected_trade_keeps_its_first_filing_date(self):
+        title = "Periodic Transaction Report for 03/20/2026"
+        for filing_id, filed, amendment in (
+            ("a", "2026-03-20", ""),
+            ("b", "2026-06-01", " (Amendment 1)"),
+            ("c", "2026-08-01", " (Amendment 2)"),
+        ):
+            self.file(filing_id, [row("X", day="2026-03-02")], filed, "senate", title + amendment)
+        self.assertEqual(self.days(), [("c", 18)])
+
+
 class SenateTests(Case):
     def report(self, filing_id, rows, amendment="", who="A1", day="04/10/2026"):
         title = f"Periodic Transaction Report for {day}{amendment}"

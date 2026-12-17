@@ -90,6 +90,18 @@ def sync_votes(conn, deadline, today=None, senate_max=SENATE_PER_RUN):
     return result
 
 
+def latest_votes_job(conn, deadline, today=None):
+    year = (today or date.today()).year
+    result = {"house": sync_house(conn, year, deadline)}
+    try:
+        result["senate"], unknown = sync_senate(conn, congress_for_year(year), session_for_year(year), deadline)
+        if unknown:
+            result["unknown_senators"] = unknown
+    except Blocked as e:
+        result["senate_blocked"] = str(e)
+    return result
+
+
 def import_archived(conn, folder):
     result = {"house": 0, "senate": 0, "skipped": 0, "unknown_senators": set()}
     for path in sorted(Path(folder).rglob("*.gz")):

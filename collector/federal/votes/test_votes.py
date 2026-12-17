@@ -129,6 +129,16 @@ class SenateSyncTests(Case):
         self.assertEqual(result["senate"], 4)
         self.assertEqual(sum("vote_menu" in u for u in self.urls), 2)
 
+    def test_the_quick_update_reads_only_this_year(self):
+        self.fake([1, 2])
+        years = []
+        real_house = jobs.sync_house
+        jobs.sync_house = lambda conn, year, deadline: years.append(year) or 3
+        self.addCleanup(setattr, jobs, "sync_house", real_house)
+        result = jobs.latest_votes_job(self.seeded(), time.time() + 30, today=date(2026, 12, 9))
+        self.assertEqual((years, result["house"], result["senate"]), ([2026], 3, 2))
+        self.assertEqual(sum("vote_menu" in u for u in self.urls), 1)
+
     def test_block_records_what_the_site_said(self):
         real = fetch.scraper.request
         fetch.scraper.request = lambda *a, **k: (403, b"<html><h1>Access Denied</h1> Reference #18.abc</html>")

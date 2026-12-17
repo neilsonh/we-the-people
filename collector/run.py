@@ -27,6 +27,7 @@ LOBBYING_MINUTES = 30
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
+LATEST_TRADE_BUDGET = 60
 
 
 def main(argv=None):
@@ -35,6 +36,8 @@ def main(argv=None):
     d = sub.add_parser("daily")
     d.add_argument("--minutes", type=int, default=240)
     d.add_argument("--bills", type=int, default=BILL_BUDGET)
+    n = sub.add_parser("now", help="today's votes, floor schedule and new trade reports only")
+    n.add_argument("--minutes", type=int, default=20)
     sub.add_parser("members")
     sub.add_parser("floor")
     b = sub.add_parser("bills")
@@ -95,6 +98,8 @@ def main(argv=None):
         report.status(conn)
         checks.report(conn, print)
         return 0
+    if args.cmd == "now":
+        return latest(conn, args.minutes)
     if args.cmd == "members":
         return job(conn, "members", lambda: federal.members.jobs.sync_members(conn, with_history=True))
     if args.cmd == "floor":
@@ -164,6 +169,16 @@ def main(argv=None):
     if args.cmd == "import-votes":
         return job(conn, "votes", lambda: federal.votes.jobs.import_archived(conn, args.folder))
     return daily(conn, args.minutes, args.bills)
+
+
+def latest(conn, minutes):
+    deadline = time.time() + minutes * 60
+    status = job(conn, "votes", lambda: federal.votes.jobs.latest_votes_job(conn, deadline))
+    status |= job(conn, "floor", lambda: federal.floor.jobs.floor_job(conn))
+    status |= job(
+        conn, "trades", lambda: federal.disclosures.jobs.latest_trades_job(conn, deadline, LATEST_TRADE_BUDGET)
+    )
+    return status
 
 
 def daily(conn, minutes, bill_budget):

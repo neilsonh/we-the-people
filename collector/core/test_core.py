@@ -108,6 +108,17 @@ class HousekeepingTests(Case):
         }
         self.assertTrue({"chamber", "error", "read_by"} <= cols)
 
+    def test_views_are_rebuilt_only_when_their_sql_changes(self):
+        conn = connect(":memory:")
+        self.addCleanup(conn.close)
+        oid = lambda: conn.execute("SELECT 'member_trade_stats'::regclass::oid::bigint").fetchone()[0]
+        before = oid()
+        db.prepare(conn.pg)
+        self.assertEqual(oid(), before)
+        conn.execute("UPDATE schema_digest SET digest = 'old'")
+        db.prepare(conn.pg)
+        self.assertNotEqual(oid(), before)
+
     def test_congress_ordinals_and_start(self):
         self.assertEqual(
             [billstatus.ordinal(n) for n in (119, 120, 121, 122, 123, 111, 112, 113)],

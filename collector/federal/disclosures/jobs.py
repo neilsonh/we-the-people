@@ -95,6 +95,23 @@ def trades_job(conn, deadline, budget):
     return {**result, "corrected": amendments.update(conn)}
 
 
+def latest_trades_job(conn, deadline, budget):
+    result = {}
+    sources = {
+        "house": lambda: sync_trades(conn, (date.today().year,), deadline, budget),
+        "senate": lambda: senate_trades.sync(conn),
+    }
+    for name, sync in sources.items():
+        try:
+            result[name] = sync()
+        except (Blocked, IOError, ValueError) as e:
+            conn.rollback()
+            result[name] = {"blocked": str(e)}
+    if all("blocked" in part for part in result.values()):
+        raise Blocked(f"both trade sources blocked: {result}")
+    return {**result, "corrected": amendments.update(conn)}
+
+
 def senate_backup(conn, deadline, budget):
     try:
         return senate_efd.sync(conn, deadline, ptrs=True, budget=budget)

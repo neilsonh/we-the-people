@@ -131,6 +131,19 @@ class SyncTests(Case):
         self.assertEqual(result["house"], {"parsed": 1})
         self.assertIn("blocked", result["senate"])
 
+    def test_the_quick_update_never_opens_the_backup(self):
+        conn = self.seeded()
+        years = []
+        real_house, real_backup = jobs.sync_trades, jobs.senate_backup
+        jobs.sync_trades = lambda conn, wanted, *a: years.append(wanted) or {"parsed": 1}
+        jobs.senate_backup = lambda *a, **k: self.fail("opened the backup")
+        self.addCleanup(setattr, jobs, "sync_trades", real_house)
+        self.addCleanup(setattr, jobs, "senate_backup", real_backup)
+        result = jobs.latest_trades_job(conn, time.time() + 30, 5)
+        self.assertEqual(
+            (years, result["house"], result["senate"]["trades"]), ([(date.today().year,)], {"parsed": 1}, 4)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -55,12 +55,30 @@ SELECT * FROM (
     FROM annual_net_worth n WHERE bioguide_id IS NOT NULL
 ) ranked WHERE newest = 1;
 DROP VIEW IF EXISTS member_trade_stats CASCADE;
+DROP VIEW IF EXISTS trade_reports CASCADE;
+CREATE VIEW trade_reports AS
+WITH RECURSIVE earlier AS (
+    SELECT t.replaced_by AS filing_id, COALESCE(t.ticker, t.asset) AS what, f.filing_date
+    FROM stock_trades t JOIN ptr_filings f USING (filing_id) WHERE t.replaced_by IS NOT NULL
+    UNION
+    SELECT t.replaced_by, e.what, e.filing_date
+    FROM earlier e JOIN stock_trades t ON t.filing_id = e.filing_id AND COALESCE(t.ticker, t.asset) = e.what
+    WHERE t.replaced_by IS NOT NULL
+), first AS (
+    SELECT filing_id, what, MIN(filing_date) AS filed FROM earlier GROUP BY filing_id, what
+), filed AS (
+    SELECT t.filing_id, t.seq, t.bioguide_id, t.trade_date, LEAST(f.filing_date, first.filed) AS filed_date
+    FROM current_trades t JOIN ptr_filings f USING (filing_id)
+    LEFT JOIN first ON first.filing_id = t.filing_id AND first.what = COALESCE(t.ticker, t.asset)
+)
+SELECT *, day_or_null(filed_date) - day_or_null(trade_date) AS days_to_report FROM filed;
 CREATE VIEW member_trade_stats AS
-SELECT bioguide_id, COUNT(*) AS trades,
-       SUM((transaction_type = 'purchase')::int) AS purchases,
-       SUM((transaction_type IN ('sale', 'sale_partial'))::int) AS sales,
-       SUM(amount_min) AS total_min, SUM(amount_max) AS total_max,
-       MAX(trade_date) AS last_trade,
-       round1(AVG((day_or_null(notified_date) - day_or_null(trade_date)))) AS avg_days_to_report,
-       SUM(((day_or_null(notified_date) - day_or_null(trade_date)) > 45)::int) AS reported_late
-FROM current_trades WHERE bioguide_id IS NOT NULL GROUP BY bioguide_id;
+SELECT t.bioguide_id, COUNT(*) AS trades,
+       SUM((t.transaction_type = 'purchase')::int) AS purchases,
+       SUM((t.transaction_type IN ('sale', 'sale_partial'))::int) AS sales,
+       SUM(t.amount_min) AS total_min, SUM(t.amount_max) AS total_max,
+       MAX(t.trade_date) AS last_trade,
+       round1(AVG(r.days_to_report)) AS avg_days_to_report,
+       SUM((r.days_to_report > 45)::int) AS reported_late
+FROM current_trades t JOIN trade_reports r USING (filing_id, seq)
+WHERE t.bioguide_id IS NOT NULL GROUP BY t.bioguide_id;
