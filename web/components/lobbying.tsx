@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { quarterLabel, type Quarter } from "@/lib/lobbying";
+import { kindName, kindOf } from "@/lib/legislation";
 import { billLabel, compactMoney } from "@/lib/people";
 
 export function QuarterBars({ quarters }: { quarters: Quarter[] }) {
@@ -55,7 +56,7 @@ export function BillRows({ bills, unit }: { bills: { id: string; type: string; n
           key={b.id}
           href={`/bills/${b.id}`}
           title={b.title}
-          detail={`${billLabel(b.type, b.number)} · ${b.count.toLocaleString("en-US")} ${b.count === 1 ? unit[0] : unit[1]}`}
+          detail={`${billLabel(b.type, b.number)} · ${kindName(kindOf(b.type, b.title), b.type)} · ${b.count.toLocaleString("en-US")} ${b.count === 1 ? unit[0] : unit[1]}`}
         />
       ))}
     </ul>

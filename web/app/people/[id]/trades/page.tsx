@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shortDate, TRADE_KINDS } from "@/components/latest";
+import { shortDate, TRADE_KINDS } from "@/lib/format";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, member, Section, Subpage } from "@/components/subpage";
 import { loadTrades, OWNERS, type TradeRow } from "@/lib/load-member";

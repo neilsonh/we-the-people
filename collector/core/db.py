@@ -1,4 +1,5 @@
 import atexit
+import hashlib
 import os
 import re
 import uuid
@@ -169,8 +170,17 @@ def sql_files(name):
 
 def prepare(pg):
     pg.execute("SELECT pg_advisory_xact_lock(4242)")
-    for text in sql_files("schema.sql") + sql_files("views.sql"):
-        pg.execute(text)
+    files = sql_files("schema.sql") + sql_files("views.sql")
+    digest = hashlib.sha256("\0".join(files).encode()).hexdigest()
+    pg.execute("CREATE TABLE IF NOT EXISTS schema_digest (id BIGINT PRIMARY KEY CHECK (id = 1), digest TEXT NOT NULL)")
+    current = pg.execute("SELECT digest FROM schema_digest").fetchone()
+    if not current or current[0] != digest:
+        for text in files:
+            pg.execute(text)
+        pg.execute(
+            "INSERT INTO schema_digest (id, digest) VALUES (1, %s) ON CONFLICT (id) DO UPDATE SET digest = excluded.digest",
+            (digest,),
+        )
     pg.commit()
 
 

@@ -65,7 +65,7 @@ export function assetType(code: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export type Committee = { id: string; name: string; title: string | null; side: string | null; rank: number | null; subcommittees: { name: string; title: string | null }[] };
+export type Committee = { id: string; name: string; title: string | null; side: string | null; rank: number | null; subcommittees: { id: string; name: string; title: string | null }[] };
 
 export async function loadCommittees(bioguideId: string): Promise<Committee[]> {
   const { rows } = await database().query<{ id: string; parent: string | null; name: string; title: string | null; side: string | null; rank: number | null }>(
@@ -79,14 +79,10 @@ export async function loadCommittees(bioguideId: string): Promise<Committee[]> {
     top.set(row.id, { id: row.id, name: row.name, title: row.title, side: row.side, rank: row.rank, subcommittees: [] });
   }
   for (const row of rows.filter((r) => r.parent)) {
-    top.get(row.parent!)?.subcommittees.push({ name: row.name, title: row.title });
+    top.get(row.parent!)?.subcommittees.push({ id: row.id, name: row.name, title: row.title });
   }
   const weight = (c: Committee) => (c.title ? 0 : 1) + (c.subcommittees.some((s) => s.title) ? 0 : 0.5);
   return [...top.values()].sort((a, b) => weight(a) - weight(b) || a.name.localeCompare(b.name));
-}
-
-export function committeeName(name: string) {
-  return name.replace(/^(Senate|House|Joint) (Select |Special |Permanent Select )?Committee on (the )?/, "").replace(/^(Senate|House) /, "");
 }
 
 export type TradeRow = {
@@ -211,7 +207,12 @@ export type BillRow = {
   policy: string | null;
   latest: string | null;
   latestDate: string | null;
-  stage: "law" | "president" | "passed both" | "passed one" | "introduced" | "vetoed";
+  officialTitle: string;
+  passedHouse: string | null;
+  passedSenate: string | null;
+  toPresident: string | null;
+  vetoed: string | null;
+  becameLaw: string | null;
   cosponsors: number;
   bipartisan: boolean;
   url: string | null;
@@ -222,12 +223,8 @@ export async function loadBills(bioguideId: string): Promise<BillRow[]> {
     `select b.id, b.congress, b.bill_type as type, b.number, coalesce(nullif(b.short_title, ''), b.title) as title,
             b.introduced_date as introduced, b.policy_area as policy, b.latest_action as latest,
             b.latest_action_date as "latestDate", b.url,
-            case when b.became_law_date is not null then 'law'
-                 when b.vetoed_date is not null then 'vetoed'
-                 when b.to_president_date is not null then 'president'
-                 when b.passed_house_date is not null and b.passed_senate_date is not null then 'passed both'
-                 when b.passed_house_date is not null or b.passed_senate_date is not null then 'passed one'
-                 else 'introduced' end as stage,
+            b.title as "officialTitle", b.passed_house_date as "passedHouse", b.passed_senate_date as "passedSenate",
+            b.to_president_date as "toPresident", b.vetoed_date as vetoed, b.became_law_date as "becameLaw",
             (select count(*) from bill_cosponsors c where c.bill_id = b.id)::int as cosponsors,
             exists (select 1 from bill_cosponsors c join members m on m.bioguide_id = c.bioguide_id
                     where c.bill_id = b.id and m.party is distinct from sp.party and m.party in ('D', 'R')) as bipartisan

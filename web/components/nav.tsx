@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const TABS = [
-  { href: "/", label: "People", active: (path: string) => path === "/" || path.startsWith("/people") || path.startsWith("/bills") },
+  { href: "/", label: "Now", active: (path: string) => path === "/" || path.startsWith("/bills") || path.startsWith("/lobbying") },
+  { href: "/people", label: "People", active: (path: string) => path.startsWith("/people") },
+  { href: "/committees", label: "Committees", active: (path: string) => path.startsWith("/committees") },
+  { href: "/leaderboards", label: "Leaderboards", active: (path: string) => path.startsWith("/leaderboards") },
   { href: "/map", label: "Map", active: (path: string) => path.startsWith("/map") },
-  { href: "/lobbying", label: "Lobbying", active: (path: string) => path.startsWith("/lobbying") },
 ];
 
 function Tabs({ path }: { path: string }) {
@@ -19,7 +21,7 @@ function Tabs({ path }: { path: string }) {
             key={tab.href}
             href={tab.href}
             aria-current={on ? "page" : undefined}
-            className={`press rounded-full px-5 py-1.5 text-[15px] font-medium ${
+            className={`press rounded-full px-2 py-1.5 text-[13px] min-[380px]:px-2.5 font-medium md:px-5 md:text-[15px] ${
               on ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-ink-muted hover:text-ink"
             }`}
           >

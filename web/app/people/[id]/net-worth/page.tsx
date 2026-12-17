@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { shortDate } from "@/components/latest";
+import { shortDate } from "@/lib/format";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, member, Section, Subpage } from "@/components/subpage";
 import { assetType, loadNetWorth, OWNERS, type Holding, type WorthYear } from "@/lib/load-member";

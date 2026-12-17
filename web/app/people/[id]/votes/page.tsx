@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shortDate } from "@/components/latest";
+import { shortDate } from "@/lib/format";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, member, Section, Subpage } from "@/components/subpage";
 import { loadVotes, type VoteRow } from "@/lib/load-member";

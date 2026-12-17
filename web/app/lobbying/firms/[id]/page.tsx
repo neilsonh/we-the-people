@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BillRows, QuarterBars, Row, money } from "@/components/lobbying";
 import { StatTile } from "@/components/stat-tile";
@@ -26,10 +25,7 @@ export default async function FirmPage({ params }: { params: Params }) {
   if (!data) notFound();
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
-      <Link href="/lobbying" className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">
-        <span aria-hidden className="text-[20px] leading-none">‹</span> Lobbying
-      </Link>
-      <header className="mt-5">
+      <header className="mt-2">
         <p className="text-[13px] font-semibold uppercase tracking-wide text-ink-muted">Lobbying firm</p>
         <h1 className="mt-1 font-display text-[28px] font-bold leading-tight tracking-tight md:text-[36px]">{data.name}</h1>
         {data.description && <p className="mt-2 text-[15px] text-ink-muted">{data.description}</p>}

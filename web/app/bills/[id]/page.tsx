@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Pill } from "@/components/kind-tag";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import { Section } from "@/components/subpage";
 import { loadBill, type BillDetail } from "@/lib/load-bill";
+import { shortDate } from "@/lib/format";
+import { canBecomeLaw, didPass, kindEffect, kindMeaning, kindName, kindOf, outcome } from "@/lib/legislation";
 import { clientHref, firmHref } from "@/lib/lobbying";
 import { billLabel, ordinal, partyCode, STATE_NAMES, type Party } from "@/lib/people";
 
@@ -34,28 +37,16 @@ function paragraphs(text: string) {
 }
 
 function Progress({ bill }: { bill: BillDetail }) {
+  const kind = kindOf(bill.type, bill.officialTitle);
   const senateFirst = bill.type.startsWith("s");
-  const resolution = bill.type.endsWith("res") && !bill.type.endsWith("jres");
-  const chambers = senateFirst
-    ? [
-        ["Passed Senate", bill.passedSenate],
-        ["Passed House", bill.passedHouse],
-      ]
-    : [
-        ["Passed House", bill.passedHouse],
-        ["Passed Senate", bill.passedSenate],
-      ];
-  const steps: [string, string | null][] = resolution
-    ? [
-        ["Introduced", bill.introduced],
-        [senateFirst ? "Agreed to in Senate" : "Agreed to in House", senateFirst ? bill.passedSenate : bill.passedHouse],
-      ]
-    : [
-        ["Introduced", bill.introduced],
-        ...(chambers as [string, string | null][]),
-        ["To the president", bill.toPresident],
-        [bill.vetoed && !bill.becameLaw ? "Vetoed" : "Became law", bill.becameLaw ?? bill.vetoed],
-      ];
+  const verb = kind === "simple" || kind === "concurrent" ? "Adopted by" : "Passed";
+  const house: [string, string | null] = [`${verb} ${kind === "bill" || kind === "joint" || kind === "amendment" ? "" : "the "}House`, bill.passedHouse];
+  const senate: [string, string | null] = [house[0].replace("House", "Senate"), bill.passedSenate];
+  const chambers = kind === "simple" ? [senateFirst ? senate : house] : senateFirst ? [senate, house] : [house, senate];
+  const steps: [string, string | null][] = [["Introduced", bill.introduced], ...chambers];
+  if (kind === "amendment") steps.push(["To the states", bill.passedHouse && bill.passedSenate ? [bill.passedHouse, bill.passedSenate].sort()[1] : null]);
+  if (canBecomeLaw(kind))
+    steps.push(["To the president", bill.toPresident], [bill.vetoed && !bill.becameLaw ? "Vetoed" : "Became law", bill.becameLaw ?? bill.vetoed]);
   const reached = steps.filter(([, date]) => date).length;
   return (
     <ol className="card grid gap-0 p-5" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
@@ -138,6 +129,11 @@ function VoteCard({ vote }: { vote: BillDetail["votes"][number] }) {
 export default async function BillPage({ params }: { params: Params }) {
   const bill = await loadBill((await params).id);
   if (!bill) notFound();
+  const kind = kindOf(bill.type, bill.officialTitle);
+  const status = outcome(kind, bill.type, bill);
+  const lastDecision = bill.votes.find((v) => v.decides);
+  const votedDown =
+    lastDecision && !didPass(lastDecision.result) && !(lastDecision.chamber === "senate" ? bill.passedSenate : bill.passedHouse) ? lastDecision : null;
   const active = bill.cosponsors.filter((c) => !c.withdrawn);
   const byParty = active.reduce<Partial<Record<Party, number>>>((acc, c) => ({ ...acc, [c.party]: (acc[c.party] ?? 0) + 1 }), {});
   const shownActions = bill.actions.slice(0, 8);
@@ -160,6 +156,18 @@ export default async function BillPage({ params }: { params: Params }) {
         <h1 className="mt-2 font-display text-[28px] font-bold leading-tight tracking-tight md:text-[36px]">{bill.title}</h1>
         {bill.officialTitle !== bill.title && <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{bill.officialTitle}</p>}
         {bill.lawNumber && <p className="mt-2 text-[15px] font-semibold">Public Law {bill.lawNumber}</p>}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <Pill tone="line">
+            {kindName(kind, bill.type)} · {bill.becameLaw ? "now law" : kindEffect(kind)}
+          </Pill>
+          {(status.moved || !votedDown) && <Pill tone={status.final ? "strong" : "quiet"}>{status.label}</Pill>}
+          {votedDown && (
+            <Pill tone="line">
+              Failed in the {votedDown.chamber === "senate" ? "Senate" : "House"} {shortDate(votedDown.date)}
+            </Pill>
+          )}
+        </div>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-muted">{kindMeaning(kind, bill.type)}</p>
       </header>
 
       <div className="mt-6">
@@ -251,7 +259,7 @@ export default async function BillPage({ params }: { params: Params }) {
       )}
 
       {bill.purposes.length > 0 && (
-        <Section title="What the bill says it’s for">
+        <Section title={canBecomeLaw(kind) ? "What the bill says it’s for" : "What it says it’s for"}>
           <ul className="card divide-y divide-line overflow-hidden">
             {bill.purposes.map((pur, i) => (
               <li key={i}>
