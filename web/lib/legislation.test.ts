@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { didPass, kindEffect, kindName, kindOf, outcome, parseBillId, shortOfTwoThirds, voteResult, isResolution } from "./legislation.ts";
+import { didPass, kindEffect, kindName, kindOf, outcome, parseBillId, shortOfTwoThirds, voteResult, isResolution, passedWithoutCount } from "./legislation.ts";
 
 const none = { passedHouse: null, passedSenate: null, toPresident: null, vetoed: null, becameLaw: null };
 const day = "2025-09-16";
@@ -21,6 +21,14 @@ test("joint resolutions that propose amendments are not treated as bills", () =>
     ".Proposing a balanced budget amendment to the Constitution requiring",
   ])
     assert.equal(kindOf("hjres", title), "amendment");
+});
+
+test("a passage nobody counted says how it passed", () => {
+  assert.equal(passedWithoutCount("Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent."), "by unanimous consent");
+  assert.equal(passedWithoutCount("On motion to suspend the rules and pass the bill Agreed to by voice vote."), "by voice vote");
+  assert.equal(passedWithoutCount("On agreeing to the resolution Agreed to without objection."), "without objection");
+  assert.equal(passedWithoutCount("On passage Passed by the Yeas and Nays: 215 - 214 (Roll no. 145)."), null);
+  assert.equal(passedWithoutCount("H. Res. 293 is considered passed House."), null);
 });
 
 test("a resolution is adopted and a bill is passed", () => {

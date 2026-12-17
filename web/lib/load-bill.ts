@@ -1,6 +1,7 @@
 import { database } from "./db";
 import { FACE, face as known, type Face, type FaceRow } from "./face";
 import { REPORTS } from "./load-lobbying";
+import { passedWithoutCount } from "./legislation";
 import { billLabel } from "./people";
 import { reportWhy, statementParagraphs, textUrl, type ReportSection } from "./record-text";
 
@@ -34,6 +35,10 @@ export type BillDetail = {
   texts: { name: string; date: string | null; url: string | null }[];
   costs: { title: string; date: string | null; url: string | null }[];
   lobbying: { filings: number; clients: number; top: { client: string; filings: number }[]; firms: { id: number; name: string; clients: number }[] };
+  uncounted: { chamber: "house" | "senate"; date: string; how: string }[];
+  noReport: string | null;
+  twins: { id: string; type: string; number: number; passedHouse: string | null; passedSenate: string | null; toPresident: string | null; vetoed: string | null; becameLaw: string | null; lobbied: number }[];
+  fullText: string | null;
   purposes: { heading: string; text: string }[];
   reports: { citation: string; url: string | null; sections: ReportSection[] }[];
   statements: { day: string; title: string; url: string | null; speakers: Face[]; paragraphs: string[] }[];
@@ -50,7 +55,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
   );
   const b = bill.rows[0];
   if (!b) return null;
-  const [summary, cosponsors, votes, actions, texts, costs, lobbying, clients, firms, purposes, reports, statements, speakers] = await Promise.all([
+  const [summary, cosponsors, votes, actions, texts, costs, lobbying, clients, firms, purposes, reports, statements, speakers, passages, noReport, twins] = await Promise.all([
     db.query(
       `select text, action_desc as label, action_date as date from bill_summaries
        where bill_id = $1 order by action_date desc nulls last, version_code desc limit 1`,
@@ -80,7 +85,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
       [id],
     ),
     db.query(
-      `select version_name as name, version_date as date, url from bill_text_versions
+      `select version, version_name as name, version_date as date, url from bill_text_versions
        where bill_id = $1 order by version_date desc nulls last`,
       [id],
     ),
@@ -124,6 +129,27 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
        left join person_ids i on i.scheme = 'bioguide' and i.value = m.bioguide_id where s.bill_id = $1`,
       [id],
     ),
+    db.query<{ code: string; date: string; text: string }>(
+      `select action_code as code, action_date as date, text from bill_actions
+       where bill_id = $1 and action_code in ('8000', '17000') order by action_date desc, seq desc`,
+      [id],
+    ),
+    db.query<{ date: string }>(
+      `select action_date as date from bill_actions
+       where bill_id = $1 and text ilike '%without written report%'
+         and not exists (select 1 from bill_reports where bill_id = $1)
+       order by action_date desc limit 1`,
+      [id],
+    ),
+    db.query(
+      `with ${REPORTS} select b.id, b.bill_type as type, b.number, b.passed_house_date as "passedHouse", b.passed_senate_date as "passedSenate",
+              b.to_president_date as "toPresident", b.vetoed_date as vetoed, b.became_law_date as "becameLaw",
+              (select count(distinct r.filing_uuid)::int from lobbying_bills l join reports r using (filing_uuid) where l.bill_id = b.id) as lobbied
+       from bill_related x join bills b on b.id = x.related_id
+       where x.bill_id = $1 and x.relationship = 'Identical bill' and left(b.bill_type, 1) <> left($1, 1)
+       order by b.number`,
+      [id],
+    ),
   ]);
   const label = billLabel(b.bill_type, b.number);
   const generic = (title: string | null) => !title || /^STATEMENTS ON|^SUBMITTED RESOLUTIONS|^INTRODUCTION OF BILLS/i.test(title);
@@ -135,7 +161,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
     type: b.bill_type,
     number: b.number,
     title: b.short_title || b.title,
-    officialTitle: b.title,
+    officialTitle: b.official_title || b.title,
     policy: b.policy_area,
     introduced: b.introduced_date,
     passedHouse: b.passed_house_date,
@@ -153,9 +179,16 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
     }),
     votes: votes.rows,
     actions: actionsByDate,
-    texts: texts.rows.map((t) => ({ ...t, url: textUrl(t.url) })),
+    texts: texts.rows.map((t) => ({ name: t.name, date: t.date, url: textUrl(t.url) })),
     costs: costs.rows,
     lobbying: { filings: lobbying.rows[0]?.filings ?? 0, clients: lobbying.rows[0]?.clients ?? 0, top: clients.rows, firms: firms.rows },
+    uncounted: passages.rows.flatMap((p) => {
+      const how = passedWithoutCount(p.text);
+      return how ? [{ chamber: p.code === "8000" ? ("house" as const) : ("senate" as const), date: p.date, how }] : [];
+    }),
+    noReport: noReport.rows[0]?.date ?? null,
+    twins: twins.rows,
+    fullText: textUrl((texts.rows.find((t) => t.version === "enr" && t.url) ?? texts.rows.find((t) => t.url))?.url ?? null),
     purposes: purposes.rows,
     reports: reports.rows.map((r) => ({ citation: r.citation, url: r.url, sections: r.text ? reportWhy(r.text) : [] })),
     statements: statements.rows

@@ -11,6 +11,8 @@ BILL = """<?xml version="1.0"?><billStatus><bill><number>1</number><type>HR</typ
 <item><actionDate>2025-05-22</actionDate><text>On passage Passed by recorded vote: 215 - 214 (Roll no. 145).</text><type>Floor</type><actionCode>H37300</actionCode><sourceSystem><name>House floor actions</name></sourceSystem></item>
 <item><actionDate>2025-07-01</actionDate><text>Passed Senate with an amendment by Yea-Nay Vote. 51 - 50.</text><actionCode>17000</actionCode></item>
 </actions>
+<relatedBills><item><title>Same Act</title><congress>119</congress><number>2</number><type>S</type>
+<relationshipDetails><item><type>Identical bill</type><identifiedBy>CRS</identifiedBy></item></relationshipDetails></item></relatedBills>
 <laws><item><type>Public Law</type><number>119-21</number></item></laws>
 <summaries><summary><versionCode>00</versionCode><actionDate>2025-05-20</actionDate><actionDesc>Introduced in House</actionDesc>
 <text>&lt;p&gt;&lt;strong&gt;One Big Beautiful Bill Act&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;This bill reduces taxes &amp;amp; more.&lt;/p&gt;</text></summary></summaries>

@@ -72,6 +72,8 @@ class BillTests(Case):
         for _ in range(2):
             billstatus.save(conn, billstatus.parse_bill(BILL), "m", "now")
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM bill_actions").fetchone()[0], 4)
+        related = conn.execute("SELECT bill_id, related_id, relationship FROM bill_related").fetchall()
+        self.assertEqual([tuple(r) for r in related], [("hr1-119", "s2-119", "Identical bill")])
 
     def test_govinfo_listing(self):
         text = json.dumps(

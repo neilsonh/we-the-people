@@ -11,6 +11,16 @@ function paragraphs(text: string) {
     .filter(Boolean);
 }
 
+export function sameWords(a: string, b: string) {
+  const words = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return words(a) === words(b);
+}
+
+export function shorten(text: string, limit = 400) {
+  if (text.length <= limit) return null;
+  return `${text.slice(0, text.lastIndexOf(" ", limit)).replace(/[\s,;:.]+$/, "")}…`;
+}
+
 function isHeading(paragraph: string) {
   return paragraph.length < 250 && !paragraph.startsWith("- ") && !/[.:;]["”')]*$/.test(paragraph.replace(/\b(Act|Resolution)( of \d{4}|, \d{4})?\.$/, ""));
 }
