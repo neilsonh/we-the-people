@@ -10,9 +10,28 @@ function sentenceCase(heading: string) {
     .join(" ");
 }
 
-function isHeading(line: string) {
+const REASONS =
+  /^(purpose|purpose (of|and need for) (the )?(legislation|bill|resolution|act)|purpose and need|purpose and (bill )?summary|summary and purpose of (the )?legislation|background|background and (needs?|discussion|description)|background and needs? for (the )?(legislation|resolution)|(legislative|policy) background|needs? for (the )?(legislation|resolution)|summary|summary and background|(general )?summary of (the )?(bill|legislation|resolution)|general statement and summary|overview and summary of the bill|reasons for change|rationale for the committee bill)$/i;
+
+const NUMBERING = /^([IVXL]+|[A-Z]|\d+)\.\s+/;
+
+function isCentered(line: string, before: string, after: string) {
+  const text = line.trim();
+  return line.search(/\S/) >= 5 && !before.trim() && !after.trim() && text.length <= 75 && !/[.;:,]$|\.{3}/.test(text);
+}
+
+function isTable(lines: string[]) {
+  return lines.filter((line) => /\.{4,}|\S {4,}\S/.test(line)).length * 2 >= lines.length;
+}
+
+function isCapitals(line: string) {
   const text = line.trim();
   return text.length > 5 && line.search(/\S/) >= 8 && /[A-Z]{3}/.test(text) && /^[A-Z][A-Z ,'’\-()&]+$/.test(text);
+}
+
+function headingName(line: string) {
+  const text = line.trim().replace(/\\\d+\\/g, "").replace(NUMBERING, "").trim();
+  return /[a-z]/.test(text) ? text : sentenceCase(text);
 }
 
 function clean(text: string) {
@@ -25,13 +44,14 @@ export function reportSections(text: string): ReportSection[] {
   let paragraph: string[] = [];
   const flush = () => {
     const raw = paragraph.join(" ");
-    if (current && raw && !/^\\\d+\\/.test(raw)) current.paragraphs.push(clean(raw));
+    if (current && raw && !isTable(paragraph) && !/^\\\d+\\/.test(raw)) current.paragraphs.push(clean(raw));
     paragraph = [];
   };
-  for (const line of text.split("\n")) {
-    if (isHeading(line)) {
+  const lines = text.split("\n");
+  for (const [i, line] of lines.entries()) {
+    if (isCapitals(line) || isCentered(line, lines[i - 1] ?? "", lines[i + 1] ?? "")) {
       flush();
-      current = { heading: sentenceCase(line.trim()), paragraphs: [] };
+      current = { heading: headingName(line), paragraphs: [] };
       sections.push(current);
       continue;
     }
@@ -49,7 +69,7 @@ export function reportSections(text: string): ReportSection[] {
 
 export function reportWhy(text: string): ReportSection[] {
   return reportSections(text)
-    .filter((s) => /purpose|background|need for|summary/i.test(s.heading) && !/section-by-section/i.test(s.heading))
+    .filter((s) => REASONS.test(s.heading))
     .slice(0, 2);
 }
 

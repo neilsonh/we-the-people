@@ -30,6 +30,38 @@ test("committee reports yield their purpose and background in plain paragraphs",
   ]);
 });
 
+test("headings count in any letter case, and only known wordings are reasons", () => {
+  const report = [
+    "Purpose and Summary..............................................     2",
+    "",
+    "                      I. Purpose and Bill Summary",
+    "",
+    "    The bill protects savers.",
+    "",
+    "               Summary of Provisions of the Resolution",
+    "",
+    "    The rule allows one hour of debate.",
+    "",
+    "                          Background and Needs",
+    "",
+    "    Savers lost money in 2024.",
+    "",
+    "ARMY AIRCRAFT.............................    1,933,769    2,837,225",
+    "",
+    "                            Committee Votes",
+    "",
+    "    The Committee voted 20-3.",
+  ].join("\n");
+  assert.deepEqual(reportWhy(report), [
+    { heading: "Purpose and Bill Summary", paragraphs: ["The bill protects savers."] },
+    { heading: "Background and Needs", paragraphs: ["Savers lost money in 2024."] },
+  ]);
+});
+
+test("a report without a known heading gives nothing instead of a guess", () => {
+  assert.deepEqual(reportWhy("                            Introduction\n\n    Senator Smith introduced the bill.\n"), []);
+});
+
 const STATEMENT = [
   "[Congressional Record Volume 172]",
   "From the Congressional Record Online through the Government Publishing Office [www.gpo.gov]",

@@ -111,7 +111,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
       [id],
     ),
     db.query<{ citation: string; url: string | null; text: string | null }>(
-      `select r.citation, c.url, c.text from bill_reports r left join committee_reports c using (citation)
+      `select r.citation, case when c.status = 'ok' then c.url end as url, c.text from bill_reports r left join committee_reports c using (citation)
        where r.bill_id = $1 order by r.citation`,
       [id],
     ),
