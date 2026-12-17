@@ -8,6 +8,10 @@ This collects public records on everyone serving in Congress right now: their vo
 
 ## What you can see
 
+**Right now.** What the House may vote on this week, what Congress just decided, newly filed stock trades, and upcoming committee meetings.
+
+![What's going on in Congress right now](screenshots/now.png)
+
 **A page for every member of Congress.** Their committees, how often they vote and side with their party, the bills they sponsor, their campaign money, net worth and stock trades, and facts about the district they represent, with a map of it.
 
 <table>
@@ -23,9 +27,7 @@ This collects public records on everyone serving in Congress right now: their vo
 ![How the House voted](screenshots/bill-vote.png)
 ![Who lobbied on it, and its timeline](screenshots/bill-lobbying.png)
 
-**Lobbying.** What organizations report spending each quarter, which firms they hire, and which bills they name, with every amount linked to the original filing.
-
-![Lobbying](screenshots/lobbying.png)
+**Committees and leaderboards.** Who sits on each committee and what it's working on, and who misses the most votes, trades the most, or reports the highest net worth.
 
 Everything shown comes straight from official records. Nothing is summarized or guessed by AI.
 
