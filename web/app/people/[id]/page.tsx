@@ -160,10 +160,11 @@ function FederalRecord({ federal, chamber, base, committees, person }: { federal
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <StatTile
             label={federal.cycle ? `Raised for ${federal.cycle}` : "Raised"}
+            href={`${base}/campaign`}
             value={compactMoney(federal.raised)}
             detail={federal.fromIndividuals !== null ? `${compactMoney(federal.fromIndividuals)} from individuals, ${compactMoney(federal.fromPacs)} from PACs` : null}
           />
-          <StatTile label="Cash on hand" value={compactMoney(federal.cashOnHand)} />
+          <StatTile label="Cash on hand" href={`${base}/campaign`} value={compactMoney(federal.cashOnHand)} />
           <StatTile label={federal.netYear ? `Net worth, ${federal.netYear}` : "Net worth"} href={`${base}/net-worth`} value={worth} detail={worth ? "Range from their annual disclosure" : "No annual disclosure read yet"} />
           <StatTile
             label="Stock trades"
