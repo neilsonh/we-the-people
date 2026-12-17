@@ -9,6 +9,7 @@ type Row = FaceRow & { rank: number; score: number; a: number; b: number; c: num
 
 type Board = {
   group: GroupId;
+  under?: string;
   label: string;
   title: string;
   note: string;
@@ -27,9 +28,23 @@ export type GroupId = keyof typeof GROUPS;
 
 const ENOUGH_VOTES = 100;
 const ENOUGH_BILLS = 10;
+const ENOUGH_MONTHS = 3;
 const VOTING_SEAT = `m.state not in ('AS', 'DC', 'GU', 'MP', 'PR', 'VI')`;
 const CAN_BECOME_LAW = `('hr', 's', 'hjres', 'sjres')`;
+const RESOLUTIONS = `('hres', 'sres', 'hconres', 'sconres')`;
 const FIRST_YEARS = `(values ('M000133', 1975, 1976), ('M001153', 2003, 2002), ('C001055', 2003, 2002))`;
+const SPONSORED = `with mine as (
+    select sponsor_id as bioguide_id, count(*) as n from bills
+    where congress = (select max(congress) from bills) and bill_type in ${CAN_BECOME_LAW} group by 1),
+  signed as (
+    select c.bioguide_id, count(*) as n from bill_cosponsors c join bills b on b.id = c.bill_id
+    where b.congress = (select max(congress) from bills) and b.bill_type in ${CAN_BECOME_LAW} and c.withdrawn_date is null group by 1),
+  served as (
+    select bioguide_id, sum(least(end_date::date, current_date) - greatest(start_date::date, c.opened)) / 30.44 as months
+    from terms, (select make_date((1789 + (max(congress) - 1) * 2)::int, 1, 3) as opened from bills) c
+    where end_date::date > c.opened group by 1)
+  select bioguide_id, mine.n::float as score, coalesce(signed.n, 0)::float as a, greatest(served.months, 1)::float as b, 0::float as c, null::text as d
+  from mine left join signed using (bioguide_id) join served using (bioguide_id)`;
 const AGE = `select bioguide_id, extract(year from age(birthday::date))::float as score, 0::float as a, 0::float as b, 0::float as c, birthday as d from members where birthday is not null`;
 const AGE_NOTE = "From each member’s official date of birth.";
 
@@ -40,22 +55,22 @@ export const BOARDS = {
     group: "bills",
     label: "Most bills",
     title: "Most bills sponsored",
-    note: "Bills they introduced as the sponsor this Congress. Signing on to someone else’s bill as a cosponsor doesn’t count toward the order. The monthly rate covers only the months they’ve been in office this Congress.",
+    note: "Bills they introduced as the sponsor this Congress. Signing on to someone else’s bill as a cosponsor doesn’t count toward the order.",
     sub: "bills",
-    sql: `with mine as (
-            select sponsor_id as bioguide_id, count(*) as n from bills
-            where congress = (select max(congress) from bills) and bill_type in ${CAN_BECOME_LAW} group by 1),
-          signed as (
-            select c.bioguide_id, count(*) as n from bill_cosponsors c join bills b on b.id = c.bill_id
-            where b.congress = (select max(congress) from bills) and b.bill_type in ${CAN_BECOME_LAW} and c.withdrawn_date is null group by 1),
-          served as (
-            select bioguide_id, sum(least(end_date::date, current_date) - greatest(start_date::date, c.opened)) / 30.44 as months
-            from terms, (select make_date((1789 + (max(congress) - 1) * 2)::int, 1, 3) as opened from bills) c
-            where end_date::date > c.opened group by 1)
-          select bioguide_id, mine.n::float as score, coalesce(signed.n, 0)::float as a, greatest(served.months, 1)::float as b, 0::float as c, null::text as d
-          from mine left join signed using (bioguide_id) join served using (bioguide_id)`,
+    sql: SPONSORED,
     value: (r) => String(r.score),
-    detail: (r) => `${(r.score / r.b).toFixed(1)} a month, cosponsored ${count(r.a)}`,
+    detail: (r) => `Cosponsored ${count(r.a)}`,
+  },
+  pace: {
+    group: "bills",
+    under: "bills" as const,
+    label: "Most bills",
+    title: "Most bills per month",
+    note: `Bills they introduced as the sponsor this Congress, divided by the months they’ve been in office this Congress. Leaves out members with less than ${ENOUGH_MONTHS} months.`,
+    sub: "bills",
+    sql: `select bioguide_id, score / b as score, score as a, b, 0::float as c, null::text as d from (${SPONSORED}) s where b >= ${ENOUGH_MONTHS}`,
+    value: (r) => r.score.toFixed(1),
+    detail: (r) => `${plural(r.a, "bill")} in ${plural(Math.round(r.b), "month")}`,
   },
   laws: {
     group: "bills",
@@ -85,6 +100,19 @@ export const BOARDS = {
           group by 1 having count(*) >= ${ENOUGH_BILLS}`,
     value: (r) => `${r.score.toFixed(0)}%`,
     detail: (r) => `${count(r.a)} of ${plural(r.b, "bill")}`,
+  },
+  resolutions: {
+    group: "bills",
+    label: "Resolutions",
+    title: "Most resolutions sponsored",
+    note: "Resolutions never become law, so they’re counted apart from bills. Some run Congress, and others take a position or honor someone. Party leaders introduce many routine ones as part of the job. Adopted means the House or Senate agreed to it.",
+    sub: "bills?kind=resolutions",
+    sql: `select sponsor_id as bioguide_id, count(*)::float as score,
+                 (count(*) filter (where passed_house_date is not null or passed_senate_date is not null))::float as a,
+                 0::float as b, 0::float as c, null::text as d
+          from bills where congress = (select max(congress) from bills) and bill_type in ${RESOLUTIONS} group by 1`,
+    value: (r) => String(r.score),
+    detail: (r) => `${count(r.a)} adopted`,
   },
   missed: {
     group: "votes",
@@ -212,24 +240,28 @@ export function boardId(value: string | undefined): BoardId {
   return value && Object.hasOwn(BOARDS, value) ? (value as BoardId) : "bills";
 }
 
-export async function loadLeaderboard(id: BoardId, chamber: string, limit: number): Promise<{ places: Place[]; total: number }> {
+export async function loadLeaderboard(id: BoardId, chamber: string, state: string, limit: number): Promise<{ places: Place[]; total: number; most: number }> {
   const board: Board = BOARDS[id];
   const direction = board.lowestFirst ? "asc" : "desc";
   const tie = id === "across" ? "b.b desc," : board.plain ? `b.d ${board.lowestFirst ? "desc" : "asc"},` : "";
-  const { rows } = await database().query<Row & { total: number }>(
-    `with board as (${board.sql})
-     select ${FACE}, (rank() over (order by b.score ${direction}))::int as rank, (count(*) over ())::int as total, b.score, b.a, b.b, b.c, b.d
-     from board b join members m using (bioguide_id) join ${FACE_ID}
-     where m.in_office = 1 and b.score is not null and ($1 = '' or m.chamber = $1) and ${board.where ?? "true"}
-     order by b.score ${direction}, ${tie} m.last_name limit $2`,
-    [chamber, limit],
+  const { rows } = await database().query<Row & { total: number; most: number }>(
+    `with board as (${board.sql}),
+     ranked as (
+       select ${FACE}, (rank() over (order by b.score ${direction}))::int as rank, (max(b.score) over ())::float as most, b.score, b.a, b.b, b.c, b.d, m.last_name
+       from board b join members m using (bioguide_id) join ${FACE_ID}
+       where m.in_office = 1 and b.score is not null and ($1 = '' or m.chamber = $1) and ${board.where ?? "true"}
+     )
+     select b.*, (count(*) over ())::int as total from ranked b where $2 = '' or b.state = $2
+     order by b.score ${direction}, ${tie} b.last_name limit $3`,
+    [chamber, state, limit],
   );
   return {
     total: rows[0]?.total ?? 0,
+    most: Math.max(rows[0]?.most ?? 0, 0),
     places: rows.map((r) => ({ ...face(r), rank: r.rank, score: r.score, value: board.value(r), detail: board.detail(r) })),
   };
 }
 
 export function boardsIn(group: GroupId) {
-  return (Object.keys(BOARDS) as BoardId[]).filter((id) => BOARDS[id].group === group);
+  return (Object.keys(BOARDS) as BoardId[]).filter((id) => BOARDS[id].group === group && !("under" in BOARDS[id]));
 }
