@@ -5,6 +5,7 @@ import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import { Section } from "@/components/subpage";
 import { loadBill, type BillDetail } from "@/lib/load-bill";
+import { clientHref, firmHref } from "@/lib/lobbying";
 import { billLabel, ordinal, partyCode, STATE_NAMES, type Party } from "@/lib/people";
 
 export const dynamic = "force-dynamic";
@@ -311,17 +312,36 @@ export default async function BillPage({ params }: { params: Params }) {
       </Section>
 
       {bill.lobbying.filings > 0 && (
-        <Section title="Lobbying" aside={`${bill.lobbying.filings.toLocaleString("en-US")} filings · ${bill.lobbying.clients.toLocaleString("en-US")} clients`}>
-          <div className="card p-5">
-            <p className="text-[14px] text-ink-muted">Organizations that reported lobbying on this bill, by number of filings.</p>
-            <ul className="mt-3 divide-y divide-line">
-              {bill.lobbying.top.map((c) => (
-                <li key={c.client} className="flex items-baseline justify-between gap-3 py-2 text-[14px]">
-                  <span className="min-w-0 truncate">{c.client}</span>
-                  <span className="tabular shrink-0 font-semibold">{c.filings}</span>
-                </li>
-              ))}
-            </ul>
+        <Section title="Lobbying" aside={`${bill.lobbying.filings.toLocaleString("en-US")} reports · ${bill.lobbying.clients.toLocaleString("en-US")} organizations`}>
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="card overflow-hidden">
+              <p className="px-5 pt-4 text-[13px] font-semibold uppercase tracking-wide text-ink-muted">Who paid</p>
+              <ul className="mt-1 divide-y divide-line">
+                {bill.lobbying.top.map((c) => (
+                  <li key={c.client}>
+                    <Link href={clientHref(c.client)} className="flex items-baseline justify-between gap-3 px-5 py-2.5 text-[14px] transition-colors duration-150 hover:bg-raised">
+                      <span className="min-w-0 truncate">{c.client}</span>
+                      <span className="tabular shrink-0 text-ink-muted">{c.filings} {c.filings === 1 ? "report" : "reports"}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {bill.lobbying.firms.length > 0 && (
+              <div className="card self-start overflow-hidden">
+                <p className="px-5 pt-4 text-[13px] font-semibold uppercase tracking-wide text-ink-muted">Firms hired</p>
+                <ul className="mt-1 divide-y divide-line">
+                  {bill.lobbying.firms.map((f) => (
+                    <li key={f.id}>
+                      <Link href={firmHref(f.id)} className="flex items-baseline justify-between gap-3 px-5 py-2.5 text-[14px] transition-colors duration-150 hover:bg-raised">
+                        <span className="min-w-0 truncate">{f.name}</span>
+                        <span className="tabular shrink-0 text-ink-muted">{f.clients} {f.clients === 1 ? "client" : "clients"}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Section>
       )}

@@ -1,5 +1,6 @@
 import { database } from "./db";
 import type { Face } from "./load-latest";
+import { REPORTS } from "./load-lobbying";
 import { billLabel, federalPhotos, partyCode } from "./people";
 import { reportWhy, statementParagraphs, textUrl, type ReportSection } from "./record-text";
 
@@ -44,7 +45,7 @@ export type BillDetail = {
   actions: { date: string; chamber: string | null; text: string }[];
   texts: { name: string; date: string | null; url: string | null }[];
   costs: { title: string; date: string | null; url: string | null }[];
-  lobbying: { filings: number; clients: number; top: { client: string; filings: number }[] };
+  lobbying: { filings: number; clients: number; top: { client: string; filings: number }[]; firms: { id: number; name: string; clients: number }[] };
   purposes: { heading: string; text: string }[];
   reports: { citation: string; url: string | null; sections: ReportSection[] }[];
   statements: { day: string; title: string; url: string | null; speakers: Face[]; paragraphs: string[] }[];
@@ -61,7 +62,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
   );
   const b = bill.rows[0];
   if (!b) return null;
-  const [summary, cosponsors, votes, actions, texts, costs, lobbying, clients, purposes, reports, statements, speakers] = await Promise.all([
+  const [summary, cosponsors, votes, actions, texts, costs, lobbying, clients, firms, purposes, reports, statements, speakers] = await Promise.all([
     db.query(
       `select text, action_desc as label, action_date as date from bill_summaries
        where bill_id = $1 order by action_date desc nulls last, version_code desc limit 1`,
@@ -96,14 +97,20 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
     ),
     db.query(`select title, pub_date as date, url from bill_cost_estimates where bill_id = $1 order by pub_date desc`, [id]),
     db.query(
-      `select count(distinct l.filing_uuid)::int as filings, count(distinct f.client_id)::int as clients
-       from lobbying_bills l join lobbying_filings f using (filing_uuid) where l.bill_id = $1`,
+      `with ${REPORTS} select count(distinct r.filing_uuid)::int as filings, count(distinct r.client_name)::int as clients
+       from lobbying_bills l join reports r using (filing_uuid) where l.bill_id = $1`,
       [id],
     ),
     db.query(
-      `select f.client_name as client, count(distinct l.filing_uuid)::int as filings
-       from lobbying_bills l join lobbying_filings f using (filing_uuid)
+      `with ${REPORTS} select r.client_name as client, count(distinct r.filing_uuid)::int as filings
+       from lobbying_bills l join reports r using (filing_uuid)
        where l.bill_id = $1 group by 1 order by 2 desc, 1 limit 8`,
+      [id],
+    ),
+    db.query(
+      `with ${REPORTS} select r.registrant_id as id, min(r.registrant_name) as name, count(distinct r.client_name)::int as clients
+       from lobbying_bills l join reports r using (filing_uuid)
+       where l.bill_id = $1 and r.income is not null group by 1 order by 3 desc, 2 limit 6`,
       [id],
     ),
     db.query<{ heading: string; text: string }>(
@@ -159,7 +166,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
     actions: actionsByDate,
     texts: texts.rows.map((t) => ({ ...t, url: textUrl(t.url) })),
     costs: costs.rows,
-    lobbying: { filings: lobbying.rows[0]?.filings ?? 0, clients: lobbying.rows[0]?.clients ?? 0, top: clients.rows },
+    lobbying: { filings: lobbying.rows[0]?.filings ?? 0, clients: lobbying.rows[0]?.clients ?? 0, top: clients.rows, firms: firms.rows },
     purposes: purposes.rows,
     reports: reports.rows.map((r) => ({ citation: r.citation, url: r.url, sections: r.text ? reportWhy(r.text) : [] })),
     statements: statements.rows

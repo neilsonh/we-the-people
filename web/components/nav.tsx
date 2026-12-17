@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { href: "/", label: "People", active: (path: string) => path === "/" || path.startsWith("/people") || path.startsWith("/bills") },
   { href: "/map", label: "Map", active: (path: string) => path.startsWith("/map") },
+  { href: "/lobbying", label: "Lobbying", active: (path: string) => path.startsWith("/lobbying") },
 ];
 
 function Tabs({ path }: { path: string }) {

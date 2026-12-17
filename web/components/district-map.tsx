@@ -91,7 +91,7 @@ function style(layer: Layer, origin: string): StyleSpecification {
         "source-layer": "senate",
         paint: {
           "line-color": c.ink,
-          "line-opacity": 0.85,
+          "line-opacity": 0.6,
           "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.9, 8, 2.2],
         },
       },
