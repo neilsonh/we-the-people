@@ -36,7 +36,7 @@ def fetch(conn, source, url, body=None, delay=DELAY, missing_ok=False, headers=N
         scraper.wait(wait)
         status, data = scraper.request(url, body, headers=headers)
     text = data.decode("utf-8", "replace")
-    binary = data[:4] in (b"%PDF", b"PK\x03\x04")
+    binary = data[:4] in (b"%PDF", b"PK\x03\x04") or data[:2] == b"\x1f\x8b"
     if status in BLOCK_CODES or (status and not binary and scraper.looks_challenged(text)):
         record_block(conn, source, f"HTTP {status} on {url}: {snippet(text)}")
         raise Blocked(f"{source}: HTTP {status}")

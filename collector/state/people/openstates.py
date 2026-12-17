@@ -1,14 +1,19 @@
-import csv
 import io
-import json
 import re
+import tarfile
+from collections import defaultdict
 from urllib.parse import unquote
+
+import yaml
 
 JURISDICTIONS = (
     "al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or "
     "pa ri sc sd tn tx ut vt va wa wv wi wy dc pr"
 ).split()
-REQUIRED = {"id", "name", "current_party", "current_district", "current_chamber"}
+LEGISLATIVE = ("upper", "lower", "legislature")
+FOLDERS = ("legislature", "executive")
+LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+TITLES = {"lt_governor": "Lieutenant Governor"}
 SOCIAL = ("twitter", "facebook", "instagram", "youtube")
 IDENTITIES = (
     ("ballotpedia", re.compile(r"https?://(?:www\.)?ballotpedia\.org/([^?#]+)")),
@@ -26,94 +31,90 @@ def identity(url):
 
 
 def blank(value):
-    return (value or "").strip() or None
+    return str(value if value is not None else "").strip() or None
 
 
-def people(text, state):
-    reader = csv.DictReader(io.StringIO(text))
-    missing = REQUIRED - set(reader.fieldnames or [])
-    if missing:
-        raise ValueError(f"Open States file for {state} is missing columns: {sorted(missing)}")
-    rows = list(reader)
-    if not rows:
-        raise ValueError(f"Open States file for {state} has no legislators")
-    return rows
+def read_archive(data):
+    found = defaultdict(list)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as files:
+        for entry in files:
+            parts = entry.name.split("/")
+            if len(parts) == 5 and parts[1] == "data" and parts[3] in FOLDERS and parts[4].endswith(".yml"):
+                found[parts[2]].append(yaml.load(files.extractfile(entry).read(), LOADER))
+    return found
 
 
-def person_row(r, state, seen_at):
+def serving(role, today):
+    start, end = blank(role.get("start_date")), blank(role.get("end_date"))
+    return (start is None or start <= today) and (end is None or end > today)
+
+
+def current_role(person, today):
+    roles = [r for r in person.get("roles") or [] if serving(r, today)]
+    return max(roles, key=lambda r: blank(r.get("start_date")) or "", default=None)
+
+
+def party(person, today):
+    names = [p["name"] for p in person.get("party") or [] if serving(p, today)]
+    return blank(names[-1]) if names else None
+
+
+def title(kind, state):
+    if (state.upper(), kind) == ("DC", "governor"):
+        return "Mayor"
+    return TITLES.get(kind, kind.replace("_", " ").title())
+
+
+def office(person, kind, field):
+    offices = [o for o in person.get("offices") or [] if o.get("classification") == kind]
+    return next((blank(o.get(field)) for o in offices if blank(o.get(field))), None)
+
+
+def person_row(person, role, state, seen_at, today):
+    legislator = role["type"] in LEGISLATIVE
     return {
-        "id": r["id"],
+        "id": person["id"],
         "state": state.upper(),
-        "chamber": blank(r["current_chamber"]),
-        "district": blank(r["current_district"]),
-        "name": r["name"].strip(),
-        "given_name": blank(r.get("given_name")),
-        "family_name": blank(r.get("family_name")),
-        "party": blank(r["current_party"]),
-        "gender": blank(r.get("gender")),
-        "birth_date": blank(r.get("birth_date")),
-        "email": blank(r.get("email")),
-        "photo_url": blank(r.get("image")),
-        "capitol_address": blank(r.get("capitol_address")),
-        "capitol_phone": blank(r.get("capitol_voice")),
-        "district_address": blank(r.get("district_address")),
-        "district_phone": blank(r.get("district_voice")),
+        "chamber": role["type"] if legislator else "executive",
+        "district": blank(role.get("district")) if legislator else None,
+        "title": None if legislator else title(role["type"], state),
+        "name": person["name"].strip(),
+        "given_name": blank(person.get("given_name")),
+        "family_name": blank(person.get("family_name")),
+        "party": party(person, today),
+        "gender": blank(person.get("gender")),
+        "birth_date": blank(person.get("birth_date")),
+        "email": blank(person.get("email")),
+        "photo_url": blank(person.get("image")),
+        "capitol_address": office(person, "capitol", "address"),
+        "capitol_phone": office(person, "capitol", "voice"),
+        "district_address": office(person, "district", "address"),
+        "district_phone": office(person, "district", "voice"),
+        "term_start": blank(role.get("start_date")),
+        "term_end": blank(role.get("end_date")),
         "in_office": 1,
         "seen_at": seen_at,
     }
 
 
-def link_rows(r):
-    links = {("website", url.strip()) for url in (r.get("links") or "").split(";") if url.strip()}
+def link_rows(person):
+    websites = {blank(x.get("url")) for x in person.get("links") or []} - {None}
+    sources = {blank(x.get("url")) for x in person.get("sources") or []} - {None}
+    links = {("website", url) for url in websites}
+    links |= {found for url in websites | sources if (found := identity(url))}
     links |= {
-        found for url in (r.get("sources") or "").split(";") + [u for _, u in links] if (found := identity(url.strip()))
+        (kind, blank(value)) for kind, value in (person.get("ids") or {}).items() if kind in SOCIAL and blank(value)
     }
-    links |= {(kind, r[kind].strip()) for kind in SOCIAL if blank(r.get(kind))}
-    return [{"id": r["id"], "kind": kind, "value": value.strip()} for kind, value in sorted(links)]
+    return [{"id": person["id"], "kind": kind, "value": value} for kind, value in sorted(links)]
 
 
-TITLES = {"Lt_Governor": "Lieutenant Governor"}
-
-
-def title(raw):
-    return TITLES.get(raw, (raw or "").replace("_", " ").strip() or None)
-
-
-def office(offices, kind, field):
-    return next((blank(o.get(field)) for o in offices if o.get("classification") == kind and blank(o.get(field))), None)
-
-
-def executives(page_json, state, seen_at):
-    page = json.loads(page_json)
-    people, links = [], []
-    for p in page.get("results") or []:
-        role, offices = p.get("current_role") or {}, p.get("offices") or []
-        people.append(
-            {
-                "id": p["id"],
-                "state": state.upper(),
-                "chamber": "executive",
-                "district": None,
-                "title": title(role.get("title")),
-                "name": p["name"].strip(),
-                "given_name": blank(p.get("given_name")),
-                "family_name": blank(p.get("family_name")),
-                "party": blank(p.get("party")),
-                "gender": blank(p.get("gender")),
-                "birth_date": blank(p.get("birth_date")),
-                "email": blank(p.get("email")),
-                "photo_url": blank(p.get("image")),
-                "capitol_address": office(offices, "capitol", "address"),
-                "capitol_phone": office(offices, "capitol", "voice"),
-                "district_address": office(offices, "district", "address"),
-                "district_phone": office(offices, "district", "voice"),
-                "in_office": 1,
-                "seen_at": seen_at,
-            }
-        )
-        links += [
-            {"id": p["id"], "kind": "website", "value": u}
-            for u in sorted({blank(x.get("url")) for x in p.get("links") or []} - {None})
-        ]
-    more = (page.get("pagination") or {}).get("max_page", 1) > (page.get("pagination") or {}).get("page", 1)
-    return people, links, more
+def people(records, state, seen_at, today):
+    rows, links = [], []
+    for person in records:
+        role = current_role(person, today)
+        if role:
+            rows.append(person_row(person, role, state, seen_at, today))
+            links += link_rows(person)
+    if not any(r["chamber"] != "executive" for r in rows):
+        raise ValueError(f"Open States has no sitting legislators for {state}")
+    return rows, links

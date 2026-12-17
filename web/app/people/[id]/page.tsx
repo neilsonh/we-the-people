@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PARTY_TEXT } from "@/components/party-bar";
+import { ListChanged } from "@/components/list-changed";
 import { PersonPhoto } from "@/components/person-photo";
 import { SeatMap } from "@/components/seat-map";
 import { StatTile } from "@/components/stat-tile";
@@ -243,7 +244,7 @@ function linkHref(kind: string, value: string) {
   return /^https?:\/\//.test(value) ? value : null;
 }
 
-function StateRecord({ state }: { state: StateDetail }) {
+function StateRecord({ state, home }: { state: StateDetail; home: string }) {
   const websites = state.links.filter((l) => l.kind === "website").slice(0, 1);
   const others = state.links.filter((l) => l.kind !== "website" && LINK_NAMES[l.kind]);
   const seen = new Set<string>();
@@ -271,6 +272,11 @@ function StateRecord({ state }: { state: StateDetail }) {
             })}
           </div>
         </Section>
+      )}
+      {state.listChangedOn && (
+        <div className="mt-10">
+          <ListChanged state={home} changedOn={state.listChangedOn} />
+        </div>
       )}
     </>
   );
@@ -321,7 +327,7 @@ export default async function PersonPage({ params }: { params: Params }) {
       )}
 
       {federal && <FederalRecord federal={federal} chamber={person.chamber} base={`/people/${person.personId}`} committees={committees} person={person} />}
-      {state && <StateRecord state={state} />}
+      {state && <StateRecord state={state} home={person.state} />}
     </main>
   );
 }
