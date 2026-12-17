@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import { Empty } from "@/components/subpage";
-import { BOARDS, boardId, loadLeaderboard, type BoardId } from "@/lib/load-leaderboard";
+import { BOARDS, boardId, boardsIn, GROUPS, loadLeaderboard, type BoardId, type GroupId } from "@/lib/load-leaderboard";
 import { STATE_NAMES } from "@/lib/people";
 
 export const dynamic = "force-dynamic";
@@ -47,8 +47,21 @@ export default async function Leaderboards({ searchParams }: { searchParams: Sea
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">Leaderboards</h1>
-      <div className="mt-5 flex flex-wrap gap-2">
-        {(Object.keys(BOARDS) as BoardId[]).map((b) => (
+      <nav aria-label="Topics" className="mt-5 grid grid-cols-4 gap-1 rounded-full bg-fill p-1">
+        {(Object.keys(GROUPS) as GroupId[]).map((g) => (
+          <Link
+            key={g}
+            href={href(boardsIn(g)[0], chamber)}
+            scroll={false}
+            aria-current={g === board.group ? "true" : undefined}
+            className={`press rounded-full py-2 text-center text-[14px] font-semibold md:text-[16px] ${g === board.group ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink"}`}
+          >
+            {GROUPS[g]}
+          </Link>
+        ))}
+      </nav>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {boardsIn(board.group).map((b) => (
           <Chip key={b} to={href(b, chamber)} on={b === id}>
             {BOARDS[b].label}
           </Chip>
@@ -93,9 +106,11 @@ export default async function Leaderboards({ searchParams }: { searchParams: Sea
                     <span className={`font-medium ${PARTY_TEXT[p.party]}`}>{p.party}</span> · {p.chamber === "senate" ? "Senate" : "House"}, {STATE_NAMES[p.state] ?? p.state}
                   </p>
                   <p className="tabular mt-0.5 text-[12px] leading-snug text-ink-muted md:hidden">{p.detail}</p>
-                  <div className="mt-2 h-1 rounded-full bg-fill" aria-hidden>
-                    <div className="h-full rounded-full bg-ink" style={{ width: `${most > 0 ? Math.max(0, (p.score / most) * 100) : 0}%` }} />
-                  </div>
+                  {!("plain" in board) && (
+                    <div className="mt-2 h-1 rounded-full bg-fill" aria-hidden>
+                      <div className="h-full rounded-full bg-ink" style={{ width: `${most > 0 ? Math.max(0, (p.score / most) * 100) : 0}%` }} />
+                    </div>
+                  )}
                 </div>
                 <div className="tabular max-w-28 shrink-0 text-right md:w-48 md:max-w-none">
                   <p className="text-[15px] font-semibold leading-tight md:text-[17px]">{p.value}</p>
