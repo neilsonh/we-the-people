@@ -99,7 +99,7 @@ export default async function Register({ searchParams }: { searchParams: Search 
 
       {data.listChangedOn && (
         <div className="mt-1">
-          <ListChanged state={filters.state} changedOn={data.listChangedOn} />
+          <ListChanged state={filters.state} changedOn={data.listChangedOn} list="legislators" />
         </div>
       )}
 
