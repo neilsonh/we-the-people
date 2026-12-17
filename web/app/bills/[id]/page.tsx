@@ -7,6 +7,7 @@ import { PersonPhoto } from "@/components/person-photo";
 import { Section } from "@/components/subpage";
 import { loadBill, type BillDetail } from "@/lib/load-bill";
 import { shortDate } from "@/lib/format";
+import { splitSummary } from "@/lib/summary";
 import { canBecomeLaw, didPass, kindEffect, kindMeaning, kindName, kindOf, outcome } from "@/lib/legislation";
 import { clientHref, firmHref } from "@/lib/lobbying";
 import { billLabel, ordinal, partyCode, STATE_NAMES, type Party } from "@/lib/people";
@@ -23,17 +24,6 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 function longDate(date: string | null) {
   if (!date) return null;
   return new Date(`${date.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-}
-
-function paragraphs(text: string) {
-  return text
-    .replace(/<\/(p|li|h\d)>/gi, "\n\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
 }
 
 function Progress({ bill }: { bill: BillDetail }) {
@@ -131,6 +121,7 @@ export default async function BillPage({ params }: { params: Params }) {
   if (!bill) notFound();
   const kind = kindOf(bill.type, bill.officialTitle);
   const status = outcome(kind, bill.type, bill);
+  const summary = bill.summary && splitSummary(bill.summary.text);
   const lastDecision = bill.votes.find((v) => v.decides);
   const votedDown =
     lastDecision && !didPass(lastDecision.result) && !(lastDecision.chamber === "senate" ? bill.passedSenate : bill.passedHouse) ? lastDecision : null;
@@ -191,14 +182,29 @@ export default async function BillPage({ params }: { params: Params }) {
         </Section>
       )}
 
-      {bill.summary && (
+      {bill.summary && summary && (
         <Section title="What it does" aside={bill.summary.label ?? undefined}>
-          <div className="card space-y-3 p-5 text-[15px] leading-relaxed">
-            {paragraphs(bill.summary.text).map((p, i) => (
-              <p key={i} className={i === 0 && p === bill.title ? "font-semibold" : undefined}>
+          <div className="card space-y-3 p-5">
+            {summary.lead.map((p, i) => (
+              <p key={i} className="whitespace-pre-line text-[17px] leading-relaxed">
                 {p}
               </p>
             ))}
+            {summary.rest.length > 0 && (
+              <details className="group">
+                <summary className="press cursor-pointer list-none text-[14px] font-semibold">
+                  <span className="group-open:hidden">Read the full summary</span>
+                  <span className="hidden group-open:inline">Show less</span>
+                </summary>
+                <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-ink-muted">
+                  {summary.rest.map((p, i) => (
+                    <p key={i} className="whitespace-pre-line">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            )}
           </div>
         </Section>
       )}
@@ -232,11 +238,11 @@ export default async function BillPage({ params }: { params: Params }) {
         </Section>
       )}
 
-      {bill.reports.some((r) => r.sections.length > 0) && (
-        <Section title="Why the committee backed it">
+      {bill.reports.some((r) => r.url) && (
+        <Section title={bill.reports.some((r) => r.sections.length > 0) ? "Why the committee backed it" : "Committee report"}>
           <div className="space-y-3">
             {bill.reports
-              .filter((r) => r.sections.length > 0)
+              .filter((r) => r.url)
               .map((r) => (
                 <article key={r.citation} className="card p-5">
                   {r.sections.map((sec) => (
@@ -249,7 +255,7 @@ export default async function BillPage({ params }: { params: Params }) {
                   ))}
                   {r.url && (
                     <a href={r.url} className="mt-1 inline-block text-[13px] text-ink-muted underline decoration-line underline-offset-4 hover:decoration-ink">
-                      {r.citation} ↗
+                      {r.sections.length > 0 ? r.citation : `Read the committee’s report, ${r.citation}`} ↗
                     </a>
                   )}
                 </article>

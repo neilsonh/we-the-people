@@ -61,17 +61,39 @@ class BillTextTests(unittest.TestCase):
 
 
 class ReportTests(unittest.TestCase):
-    def test_report_locations(self):
-        self.assertEqual(
-            reports.location("H. Rept. 119-599")[1],
-            "https://www.govinfo.gov/content/pkg/CRPT-119hrpt599/html/CRPT-119hrpt599.htm",
-        )
-        self.assertEqual(reports.location("S. Rept. 119-50")[0], "CRPT-119srpt50")
-        self.assertTrue(
-            reports.location("H. Rept. 119-269,Part 2")[1].endswith("/CRPT-119hrpt269/html/CRPT-119hrpt269-pt2.htm")
-        )
-        self.assertTrue(reports.location("H. Rept. 119-269,Part 1")[1].endswith("/CRPT-119hrpt269.htm"))
+    def test_report_citations(self):
+        self.assertEqual(reports.location("H. Rept. 119-599"), ("CRPT-119hrpt599", 1))
+        self.assertEqual(reports.location("S. Rept. 119-50"), ("CRPT-119srpt50", 1))
+        self.assertEqual(reports.location("H. Rept. 119-269,Part 2"), ("CRPT-119hrpt269", 2))
         self.assertIsNone(reports.location("S. Rept. 119-9,Errata"))
+
+    def test_only_files_the_source_lists_are_used(self):
+        def listing(*files):
+            return json.dumps({"granules": [{"granuleId": f} for f in files]})
+
+        split = listing("CRPT-119hrpt108-pt1", "CRPT-119hrpt108-pt2")
+        self.assertEqual(reports.published_file(split, "CRPT-119hrpt108", 1), "CRPT-119hrpt108-pt1")
+        self.assertEqual(reports.published_file(split, "CRPT-119hrpt108", 2), "CRPT-119hrpt108-pt2")
+        whole = listing("CRPT-119srpt39", "CRPT-119srpt39err-ERRATA")
+        self.assertEqual(reports.published_file(whole, "CRPT-119srpt39", 1), "CRPT-119srpt39")
+        self.assertIsNone(reports.published_file(whole, "CRPT-119srpt39", 2))
+        self.assertIsNone(reports.published_file(listing(), "CRPT-119srpt169", 1))
+
+    def test_an_unpublished_report_is_missing_and_never_downloaded(self):
+        conn = connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("INSERT INTO committee_reports (citation) VALUES ('S. Rept. 119-169')")
+        asked = []
+
+        def answer(conn, source, url, **kwargs):
+            asked.append(source)
+            return json.dumps({"granules": []})
+
+        with mock.patch.object(reports, "fetch", answer):
+            result = reports.sync(conn, "key", float("inf"), 10, lambda: 0)
+        self.assertEqual(result, {"saved": 0, "missing": 1, "unsupported": 0})
+        self.assertEqual(asked, ["api.govinfo.gov"])
+        self.assertEqual(reports.pending(conn, 10), [])
 
     def test_report_text_is_kept_whole(self):
         markup = "<html><body><pre>\n                     PURPOSE OF THE BILL\n\n  To protect &amp; serve.   \n</pre></body></html>"

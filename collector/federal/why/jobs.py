@@ -8,13 +8,13 @@ WHY_BUDGET = 2000
 
 
 def why_job(conn, deadline):
-    parts = {
-        "reports": lambda until: reports.sync(conn, until, WHY_BUDGET, time.time),
-        "bill_text": lambda until: bill_text.sync(conn, until, WHY_BUDGET, time.time),
-    }
+    parts = {"bill_text": lambda until: bill_text.sync(conn, until, WHY_BUDGET, time.time)}
     key = api_key()
     if key:
-        parts = {"statements": lambda until: record.sync(conn, key, until, WHY_BUDGET, time.time)} | parts
+        parts = {
+            "statements": lambda until: record.sync(conn, key, until, WHY_BUDGET, time.time),
+            "reports": lambda until: reports.sync(conn, key, until, WHY_BUDGET, time.time),
+        } | parts
     result = {}
     for i, (name, part) in enumerate(parts.items()):
         share = time.time() + (deadline - time.time()) / (len(parts) - i)
