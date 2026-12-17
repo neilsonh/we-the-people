@@ -116,6 +116,8 @@ class DistrictTests(Case):
             " WHERE congress = 119"
         ).fetchone()
         self.assertEqual(tuple(row), (119, 1, "ST_MultiPolygon", 1.0))
+        state = conn.execute("SELECT state, ST_GeometryType(geom) FROM state_shapes WHERE congress = 119").fetchall()
+        self.assertEqual([tuple(r) for r in state], [("UT", "ST_MultiPolygon")])
         self.assertEqual(jobs.shapes_job(conn, today=date(2026, 12, 15)), {119: "up to date", 120: "up to date"})
         jobs.fetch = lambda conn, source, url, **k: map_answer(url, "January 1, 2026 vintage")
         self.assertEqual(jobs.shapes_job(conn, today=date(2026, 12, 15)), {119: 1, 120: 1})

@@ -1,18 +1,28 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Nav } from "@/components/nav";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-
 export const metadata: Metadata = {
-  title: "We the People",
-  description: "Who represents you in Congress, how they vote, and what they trade.",
+  title: { default: "We the People", template: "%s · We the People" },
+  description: "Everyone in office in Congress and the states, and what they do.",
+  appleWebApp: { capable: true, title: "We the People", statusBarStyle: "default" },
+};
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={geist.variable}>
-      <body className="min-h-[100dvh] font-sans antialiased">{children}</body>
+    <html lang="en">
+      <body className="min-h-[100dvh] font-sans antialiased">
+        <Nav />
+        {children}
+      </body>
     </html>
   );
 }
