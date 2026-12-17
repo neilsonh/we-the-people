@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { shortDate } from "@/components/latest";
+import { KindTag, Pill } from "@/components/kind-tag";
+import { plural, shortDate } from "@/lib/format";
+import { canBecomeLaw, kindOf, outcome } from "@/lib/legislation";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, member, Section, Subpage } from "@/components/subpage";
 import { loadBills, type BillRow } from "@/lib/load-member";
@@ -15,43 +17,35 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: `${person.name} · Bills` };
 }
 
+function status(b: BillRow) {
+  return outcome(kindOf(b.type, b.officialTitle), b.type, b);
+}
 
-const STAGES: Record<BillRow["stage"], string> = {
-  law: "Became law",
-  vetoed: "Vetoed",
-  president: "Sent to the president",
-  "passed both": "Passed both chambers",
-  "passed one": "Passed one chamber",
-  introduced: "Introduced",
-};
+function isResolution(b: BillRow) {
+  return !canBecomeLaw(kindOf(b.type, b.officialTitle));
+}
 
-function Stage({ stage }: { stage: BillRow["stage"] }) {
-  const strong = stage === "law" || stage === "president" || stage === "passed both";
-  return (
-    <span
-      className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-        strong ? "bg-ink text-bg" : stage === "introduced" ? "bg-fill text-ink-muted" : "border border-ink text-ink"
-      }`}
-    >
-      {STAGES[stage]}
-    </span>
-  );
+function Stage({ bill }: { bill: BillRow }) {
+  const { label, final, moved } = status(bill);
+  return <Pill tone={final ? "strong" : moved ? "line" : "quiet"}>{label}</Pill>;
 }
 
 type Search = Promise<{ show?: string }>;
 
-const PASSED: BillRow["stage"][] = ["passed one", "passed both", "president", "law", "vetoed"];
-
 const FILTERS = [
   ["", "All"],
-  ["passed", "Passed a chamber"],
+  ["bills", "Bills"],
+  ["resolutions", "Resolutions"],
+  ["passed", "Passed or adopted"],
   ["law", "Became law"],
   ["bipartisan", "Bipartisan"],
 ] as const;
 
 function keep(show: string) {
-  if (show === "law") return (b: BillRow) => b.stage === "law";
-  if (show === "passed") return (b: BillRow) => PASSED.includes(b.stage);
+  if (show === "law") return (b: BillRow) => Boolean(b.becameLaw);
+  if (show === "passed") return (b: BillRow) => status(b).moved;
+  if (show === "resolutions") return isResolution;
+  if (show === "bills") return (b: BillRow) => !isResolution(b);
   if (show === "bipartisan") return (b: BillRow) => b.bipartisan;
   return () => true;
 }
@@ -65,10 +59,12 @@ export default async function Bills({ params, searchParams }: { params: Params; 
   const base = `/people/${id}/bills`;
   const current = all.length ? all[0].congress : null;
   const thisCongress = all.filter((b) => b.congress === current);
-  const tally = (rows: BillRow[], ...stages: BillRow["stage"][]) => rows.filter((b) => stages.includes(b.stage)).length;
+  const lawBills = thisCongress.filter((b) => !isResolution(b));
+  const resolutions = thisCongress.filter(isResolution);
+  const moved = (rows: BillRow[]) => rows.filter((b) => status(b).moved).length;
   const congresses = [...new Set(bills.map((b) => b.congress))];
   return (
-    <Subpage person={person} title="Bills sponsored">
+    <Subpage person={person} title="Bills and resolutions">
       {all.length === 0 ? (
         <div className="mt-8">
           <Empty>No sponsored bills on record.</Empty>
@@ -77,9 +73,19 @@ export default async function Bills({ params, searchParams }: { params: Params; 
         <>
           <Section title={`The ${ordinal(current!)} Congress`}>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <StatTile label="Sponsored" href={base} value={count(thisCongress.length)} />
-              <StatTile label="Passed a chamber" href={`${base}?show=passed`} value={count(tally(thisCongress, ...PASSED))} />
-              <StatTile label="Became law" href={`${base}?show=law`} value={count(tally(thisCongress, "law"))} />
+              <StatTile
+                label="Sponsored"
+                href={base}
+                value={count(thisCongress.length)}
+                detail={`${plural(lawBills.length, "bill")}, ${plural(resolutions.length, "resolution")}`}
+              />
+              <StatTile
+                label="Passed or adopted"
+                href={`${base}?show=passed`}
+                value={count(moved(thisCongress))}
+                detail={`${plural(moved(lawBills), "bill")}, ${plural(moved(resolutions), "resolution")}`}
+              />
+              <StatTile label="Became law" href={`${base}?show=law`} value={count(thisCongress.filter((b) => b.becameLaw).length)} />
               <StatTile
                 label="Bipartisan"
                 href={`${base}?show=bipartisan`}
@@ -112,7 +118,7 @@ export default async function Bills({ params, searchParams }: { params: Params; 
             <Section
               key={congress}
               title={`${ordinal(congress)} Congress`}
-              aside={`${bills.filter((b) => b.congress === congress).length} bills`}
+              aside={`${bills.filter((b) => b.congress === congress).length} shown`}
             >
               <ul className="card divide-y divide-line overflow-hidden">
                 {bills
@@ -120,11 +126,12 @@ export default async function Bills({ params, searchParams }: { params: Params; 
                   .map((b) => (
                     <li key={b.id}>
                       <Link href={`/bills/${b.id}`} className="block px-4 py-3.5 transition-colors duration-150 hover:bg-raised">
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <span className="tabular text-[12px] font-semibold text-ink-muted">
                             {billLabel(b.type, b.number)}
                           </span>
-                          <Stage stage={b.stage} />
+                          <Stage bill={b} />
+                          <KindTag type={b.type} title={b.officialTitle} />
                         </div>
                         <p className="mt-1.5 line-clamp-2 text-[15px] font-medium leading-snug">{b.title}</p>
                         <p className="tabular mt-1 text-[12px] text-ink-muted">

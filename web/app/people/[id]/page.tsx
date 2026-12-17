@@ -6,7 +6,8 @@ import { PersonPhoto } from "@/components/person-photo";
 import { SeatMap } from "@/components/seat-map";
 import { StatTile } from "@/components/stat-tile";
 import { loadSeatShape } from "@/lib/load-shape";
-import { committeeName, loadCommittees, type Committee } from "@/lib/load-member";
+import { committeeName, committeeRole } from "@/lib/committees";
+import { loadCommittees, type Committee } from "@/lib/load-member";
 import { loadPerson, type FederalDetail, type StateDetail } from "@/lib/load-people";
 import { compactMoney, count, officeLabel, ordinal, percent, yearsSince, type Person } from "@/lib/people";
 
@@ -55,15 +56,6 @@ function Tenure({ person, federal }: { person: Person; federal: FederalDetail | 
 
 const PARTY_MEMBER: Record<string, string> = { R: "Republican", D: "Democrat", I: "independent", O: "member" };
 
-function role(title: string | null) {
-  if (!title) return null;
-  if (/^(chair|chairman|chairwoman)$/i.test(title)) return "Chair";
-  if (/^ranking member$/i.test(title)) return "Top member of the minority";
-  if (/^vice/i.test(title)) return "Vice chair";
-  if (/^ex officio$/i.test(title)) return "Ex officio";
-  return title;
-}
-
 function Committees({ committees, person }: { committees: Committee[]; person: Person }) {
   if (committees.length === 0) return null;
   const chamber = person.chamber === "senate" ? "Senate" : "House";
@@ -79,11 +71,13 @@ function Committees({ committees, person }: { committees: Committee[]; person: P
           return (
             <li key={c.id} className="px-5 py-4">
               <div className="flex items-start justify-between gap-3">
-                <p className="text-[17px] font-semibold leading-snug">{committeeName(c.name)}</p>
+                <Link href={`/committees/${c.id}`} className="text-[17px] font-semibold leading-snug underline-offset-4 hover:underline">
+                  {committeeName(c.name)}
+                </Link>
                 <span
-                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${role(c.title) ? "bg-ink text-bg" : "border border-ink text-ink"}`}
+                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-semibold ${committeeRole(c.title) ? "bg-ink text-bg" : "border border-ink text-ink"}`}
                 >
-                  {role(c.title) ?? "Member"}
+                  {committeeRole(c.title) ?? "Member"}
                 </span>
               </div>
               {c.rank && (
@@ -96,9 +90,11 @@ function Committees({ committees, person }: { committees: Committee[]; person: P
                   <p className="text-[12px] font-semibold uppercase tracking-wide text-ink-faint">Subcommittees</p>
                   <ul className="mt-1.5 space-y-1">
                     {subs.map((sub) => (
-                      <li key={sub.name} className="flex items-baseline justify-between gap-3 text-[14px]">
-                        <span className={sub.title ? "font-medium text-ink" : "text-ink-muted"}>{sub.name}</span>
-                        {role(sub.title) && <span className="shrink-0 text-[13px] font-semibold">{role(sub.title)}</span>}
+                      <li key={sub.id} className="flex items-baseline justify-between gap-3 text-[14px]">
+                        <Link href={`/committees/${sub.id}`} className={`underline-offset-2 hover:underline ${sub.title ? "font-medium text-ink" : "text-ink-muted"}`}>
+                          {sub.name}
+                        </Link>
+                        {committeeRole(sub.title) && <span className="shrink-0 text-[13px] font-semibold">{committeeRole(sub.title)}</span>}
                       </li>
                     ))}
                   </ul>
@@ -289,7 +285,7 @@ export default async function PersonPage({ params }: { params: Params }) {
     federal ? loadCommittees(federal.bioguideId) : [],
     person.level === "federal" ? loadSeatShape(person.state, seatDistrict).catch(() => null) : null,
   ]);
-  const back = person.level === "state" ? "/?level=state" : "/";
+  const back = person.level === "state" ? "/people?level=state" : "/people";
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
       <Link href={back} className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">

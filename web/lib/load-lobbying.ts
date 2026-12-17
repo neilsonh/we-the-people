@@ -1,5 +1,5 @@
 import { database } from "./db";
-import { completeQuarters, type Quarter } from "./lobbying";
+import type { Quarter } from "./lobbying";
 
 export const REPORTS = `reports as (
   select distinct on (registrant_id, client_id, filing_year, filing_period)
@@ -15,67 +15,6 @@ export const REPORTS = `reports as (
 type Named = { name: string; amount: number; count: number };
 type BillRef = { id: string; type: string; number: number; title: string; count: number };
 type Lobbyist = { name: string; position: string | null };
-
-export type LobbyingOverview = {
-  quarters: Quarter[];
-  latest: Quarter | null;
-  totals: { amount: number; clients: number; firms: number; bills: number };
-  clients: Named[];
-  firms: (Named & { id: number })[];
-  bills: BillRef[];
-  issues: { issue: string; count: number }[];
-};
-
-const QUARTERS = `select year, q, count(*)::int as reports, sum(amount)::float as amount from reports group by 1, 2 order by 1, 2`;
-
-export async function loadLobbyingOverview(): Promise<LobbyingOverview> {
-  const db = database();
-  const quarters = (await db.query<Quarter>(`with ${REPORTS} ${QUARTERS}`)).rows;
-  const complete = completeQuarters(quarters);
-  const latest = complete.at(-1) ?? null;
-  if (!latest) return { quarters: [], latest: null, totals: { amount: 0, clients: 0, firms: 0, bills: 0 }, clients: [], firms: [], bills: [], issues: [] };
-  const args = [latest.year, latest.q];
-  const now = `with ${REPORTS}, now as (select * from reports where year = $1 and q = $2)`;
-  const [totals, clients, firms, bills, issues] = await Promise.all([
-    db.query(
-      `${now} select sum(amount)::float as amount, count(distinct client_name)::int as clients,
-         count(distinct registrant_id) filter (where income is not null)::int as firms,
-         (select count(distinct bill_id)::int from lobbying_bills join now using (filing_uuid)) as bills from now`,
-      args,
-    ),
-    db.query<Named>(
-      `${now} select client_name as name, sum(amount)::float as amount, count(distinct registrant_id)::int as count
-       from now group by 1 order by 2 desc, 1 limit 12`,
-      args,
-    ),
-    db.query<Named & { id: number }>(
-      `${now} select registrant_id as id, min(registrant_name) as name, sum(income)::float as amount, count(distinct client_name)::int as count
-       from now where income is not null group by 1 order by 3 desc, 2 limit 12`,
-      args,
-    ),
-    db.query<BillRef>(
-      `${now} select b.id, b.bill_type as type, b.number, b.title, count(distinct now.client_name)::int as count
-       from lobbying_bills l join now using (filing_uuid) join bills b on b.id = l.bill_id
-       group by 1, 2, 3, 4 order by 5 desc, 1 limit 10`,
-      args,
-    ),
-    db.query<{ issue: string; count: number }>(
-      `${now} select a.issue, count(distinct now.client_name)::int as count
-       from lobbying_activities a join now using (filing_uuid) where a.issue is not null
-       group by 1 order by 2 desc limit 10`,
-      args,
-    ),
-  ]);
-  return {
-    quarters: complete,
-    latest,
-    totals: totals.rows[0],
-    clients: clients.rows,
-    firms: firms.rows,
-    bills: bills.rows,
-    issues: issues.rows,
-  };
-}
 
 export type ClientPage = {
   name: string;

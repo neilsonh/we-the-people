@@ -1,25 +1,13 @@
 import { database } from "./db";
-import type { Face } from "./load-latest";
+import { FACE, face as known, type Face, type FaceRow } from "./face";
 import { REPORTS } from "./load-lobbying";
-import { billLabel, federalPhotos, partyCode } from "./people";
+import { billLabel } from "./people";
 import { reportWhy, statementParagraphs, textUrl, type ReportSection } from "./record-text";
 
-type FaceRow = { personId: string | null; name: string; party: string | null; photo: string | null; official: string | null; state: string; chamber: string };
+type MaybeRow = Omit<FaceRow, "personId"> & { personId: string | null };
 
-const FACE = `
-  i.person_id as "personId", coalesce(m.full_name, m.first_name || ' ' || m.last_name) as name, m.party,
-  m.photo_url as photo, m.official_photo_url as official, m.state, m.chamber`;
-
-function face(row: FaceRow): Face | null {
-  if (!row.personId) return null;
-  return {
-    personId: row.personId,
-    name: row.name,
-    party: partyCode("federal", row.party),
-    photos: federalPhotos(row.photo, row.official),
-    state: row.state,
-    chamber: row.chamber,
-  };
+function face(row: MaybeRow): Face | null {
+  return row.personId ? known(row as FaceRow) : null;
 }
 
 export type BillDetail = {
@@ -41,7 +29,7 @@ export type BillDetail = {
   sponsor: Face | null;
   summary: { text: string; label: string | null; date: string | null } | null;
   cosponsors: (Face & { original: boolean; withdrawn: boolean })[];
-  votes: { id: string; date: string; chamber: string; question: string; result: string | null; yea: number; nay: number; parties: { party: string; yea: number; nay: number }[] }[];
+  votes: { id: string; date: string; chamber: string; question: string; decides: boolean; result: string | null; yea: number; nay: number; parties: { party: string; yea: number; nay: number }[] }[];
   actions: { date: string; chamber: string | null; text: string }[];
   texts: { name: string; date: string | null; url: string | null }[];
   costs: { title: string; date: string | null; url: string | null }[];
@@ -77,6 +65,7 @@ export async function loadBill(id: string): Promise<BillDetail | null> {
     ),
     db.query(
       `select r.id, r.vote_date as date, r.chamber, coalesce(nullif(r.description, ''), r.question) as question, r.result,
+              (r.category = 'passage' or r.question ilike 'On Agreeing to the Resolution%') as decides,
               r.yea, r.nay,
               coalesce((select json_agg(json_build_object('party', p.party, 'yea', p.yea, 'nay', p.nay) order by p.party desc)
                         from (select party, count(*) filter (where position = 'yea')::int as yea,
