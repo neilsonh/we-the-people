@@ -122,6 +122,13 @@ export function chamberName(person: Pick<Person, "level" | "chamber" | "state" |
   return `State ${LOWER_NAMES[person.state] ?? "House"}`;
 }
 
+export function stateChamber(state: string, chamber: string) {
+  if (chamber === "upper") return "Senate";
+  if (chamber === "lower") return LOWER_NAMES[state] ?? "House";
+  if (state === "DC") return "Council";
+  return state === "NE" ? "Legislature" : "Both chambers together";
+}
+
 export function seatLabel(person: Pick<Person, "level" | "chamber" | "state" | "district">) {
   const state = STATE_NAMES[person.state] ?? person.state;
   if (person.level === "federal") {

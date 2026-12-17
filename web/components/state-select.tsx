@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { STATE_NAMES } from "@/lib/people";
 
-export function StateSelect({ state, base }: { state: string; base: string }) {
+export function StateSelect({ state, base, states }: { state: string; base: string; states?: string[] }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   return (
@@ -16,10 +16,11 @@ export function StateSelect({ state, base }: { state: string; base: string }) {
           const next = e.target.value;
           startTransition(() => router.replace(next ? `${base}&state=${next}` : base, { scroll: false }));
         }}
-        className={`h-9 w-36 appearance-none truncate rounded-full md:w-48 pl-4 pr-9 text-[16px] font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 md:text-[14px] ${state ? "bg-ink text-bg" : "bg-fill text-ink"}`}
+        className={`h-9 ${states ? "w-56" : "w-36"} appearance-none truncate rounded-full md:w-48 pl-4 pr-9 text-[16px] font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 md:text-[14px] ${state ? "bg-ink text-bg" : "bg-fill text-ink"}`}
       >
         <option value="">All states</option>
         {Object.entries(STATE_NAMES)
+          .filter(([code]) => !states || states.includes(code))
           .sort((a, b) => a[1].localeCompare(b[1]))
           .map(([code, name]) => (
             <option key={code} value={code}>

@@ -6,18 +6,23 @@ import { MeetingItem } from "@/components/meeting";
 import { More } from "@/components/more";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
+import { StateCommittee } from "@/components/state-committee";
 import { Empty, Section } from "@/components/subpage";
 import { committeeName, committeeRole } from "@/lib/committees";
 import { clock, plural, shortDate } from "@/lib/format";
 import { kindOf, outcome } from "@/lib/legislation";
 import { loadCommittee, type AgendaBill, type Seat } from "@/lib/load-committees";
+import { loadStateCommittee } from "@/lib/load-state-committees";
 import { billLabel, STATE_NAMES } from "@/lib/people";
+import { stateCommitteeId } from "@/lib/state-committees";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const stateId = stateCommitteeId((await params).id);
+  if (stateId) return { title: (await loadStateCommittee(stateId))?.name ?? "Not found" };
   const committee = await loadCommittee((await params).id);
   return { title: committee ? committeeName(committee.name) : "Not found" };
 }
@@ -71,6 +76,12 @@ function Agenda({ bill: b }: { bill: AgendaBill }) {
 }
 
 export default async function Committee({ params }: { params: Params }) {
+  const stateId = stateCommitteeId((await params).id);
+  if (stateId) {
+    const committee = await loadStateCommittee(stateId);
+    if (!committee) notFound();
+    return <StateCommittee committee={committee} />;
+  }
   const c = await loadCommittee((await params).id);
   if (!c) notFound();
   const back = c.parent ? { href: `/committees/${c.parent.id}`, label: committeeName(c.parent.name) } : { href: "/committees", label: "Committees" };

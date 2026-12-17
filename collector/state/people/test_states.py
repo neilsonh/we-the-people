@@ -9,7 +9,7 @@ import yaml
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 
-from state.people import jobs, openstates
+from state.people import committees, jobs, openstates
 from testing import Case
 
 TODAY = "2026-12-17"
@@ -64,16 +64,32 @@ def legislator(number, start, chamber="lower"):
     }
 
 
-def archive(people_by_state):
+EDUCATION = {
+    "id": "ocd-organization/a",
+    "name": "Education",
+    "chamber": "lower",
+    "links": [{"url": "https://leg.vt.gov/all"}, {"url": "https://leg.vt.gov/education", "note": "homepage"}],
+    "members": [
+        {"name": "Ann Able", "role": "Chair", "person_id": "ocd-person/1"},
+        {"name": "Kase Long", "role": "ranking  member"},
+    ],
+}
+
+
+def archive(people_by_state, committees_by_state):
+    entries = [
+        (s, "legislature" if p["roles"][0]["type"] in openstates.LEGISLATIVE else "executive", p)
+        for s, people in people_by_state.items()
+        for p in people
+    ]
+    entries += [(s, "committees", c) for s, panels in committees_by_state.items() for c in panels]
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode="w:gz") as files:
-        for state, people in people_by_state.items():
-            for i, person in enumerate(people):
-                folder = "legislature" if person["roles"][0]["type"] in openstates.LEGISLATIVE else "executive"
-                body = yaml.safe_dump(person).encode()
-                entry = tarfile.TarInfo(f"people-main/data/{state}/{folder}/{i}.yml")
-                entry.size = len(body)
-                files.addfile(entry, io.BytesIO(body))
+        for i, (state, folder, record) in enumerate(entries):
+            body = yaml.safe_dump(record).encode()
+            entry = tarfile.TarInfo(f"people-main/data/{state}/{folder}/{i}.yml")
+            entry.size = len(body)
+            files.addfile(entry, io.BytesIO(body))
     return out.getvalue()
 
 
@@ -145,10 +161,14 @@ class StatePeopleTests(Case):
         conn = self.seeded()
         self.addCleanup(setattr, jobs, "fetch", jobs.fetch)
         everyone = {s: [legislator(i, "2025-01-08")] for i, s in enumerate(openstates.JURISDICTIONS) if s != "ga"}
-        jobs.fetch = lambda conn, source, url, **k: archive(everyone)
-        with self.assertRaisesRegex(IOError, r"1 states could not be read.*ga: Open States has no sitting legislators"):
+        panels = {s: [EDUCATION | {"id": f"ocd-organization/{s}"}] for s in openstates.JURISDICTIONS if s != "tx"}
+        jobs.fetch = lambda conn, source, url, **k: archive(everyone, panels | {"us": [EDUCATION]})
+        with self.assertRaisesRegex(
+            IOError, r"2 state lists could not be read.*ga: .*no sitting legislators.*tx: .*no committees"
+        ):
             jobs.states_job(conn, date(2026, 10, 1))
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM state_people").fetchone()[0], 51)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM state_committees").fetchone()[0], 51)
 
 
 class RosterDateTests(Case):
@@ -172,6 +192,46 @@ class RosterDateTests(Case):
         self.assertEqual(self.changed_on(conn), {"VT": "2026-12-04"})
         jobs.save_state(conn, "vt", [ANN | {"party": [{"name": "Republican"}]}], "now", "2026-12-06")
         self.assertEqual(self.changed_on(conn), {"VT": "2026-12-06"})
+
+
+class StateCommitteeTests(Case):
+    def active(self, conn):
+        return dict(conn.execute("SELECT name, active FROM state_committees").fetchall())
+
+    def test_committees_load_with_roles_and_the_official_page(self):
+        conn = self.seeded()
+        self.assertEqual(jobs.save_committees(conn, "vt", [EDUCATION], "now", TODAY), (1, 2))
+        row = conn.execute("SELECT state, chamber, name, url FROM state_committees").fetchone()
+        self.assertEqual(tuple(row), ("VT", "lower", "Education", "https://leg.vt.gov/education"))
+        found = conn.execute("SELECT person_id, name, role FROM state_committee_members ORDER BY position").fetchall()
+        self.assertEqual(
+            [tuple(r) for r in found],
+            [("ocd-person/1", "Ann Able", "chair"), (None, "Kase Long", "ranking member")],
+        )
+
+    def test_only_an_exact_copy_is_dropped(self):
+        copy = EDUCATION | {"id": "ocd-organization/b"}
+        other = EDUCATION | {"id": "ocd-organization/c", "members": EDUCATION["members"][:1]}
+        rows, _ = committees.committees([copy, other, EDUCATION], "vt", "now")
+        self.assertEqual({r["id"] for r in rows}, {"ocd-organization/a", "ocd-organization/c"})
+
+    def test_a_committee_that_ends_is_kept_but_not_active(self):
+        conn = self.seeded()
+        rules = EDUCATION | {"id": "ocd-organization/r", "name": "Rules"}
+        jobs.save_committees(conn, "vt", [EDUCATION, rules], "now", TODAY)
+        jobs.save_committees(conn, "vt", [EDUCATION], "later", TODAY)
+        self.assertEqual(self.active(conn), {"Education": 1, "Rules": 0})
+        jobs.save_committees(conn, "vt", [EDUCATION, rules], "later still", TODAY)
+        self.assertEqual(self.active(conn), {"Education": 1, "Rules": 1})
+
+    def test_the_committee_date_moves_only_when_the_seats_do(self):
+        conn = self.seeded()
+        dates = lambda: [tuple(r) for r in conn.execute("SELECT changed_on, committees_changed_on FROM state_rosters")]
+        jobs.save_committees(conn, "vt", [EDUCATION], "now", "2026-12-01")
+        jobs.save_committees(conn, "vt", [EDUCATION | {"links": []}], "now", "2026-12-02")
+        self.assertEqual(dates(), [])
+        jobs.save_committees(conn, "vt", [EDUCATION | {"members": EDUCATION["members"][:1]}], "now", "2026-12-03")
+        self.assertEqual(dates(), [(None, "2026-12-03")])
 
 
 if __name__ == "__main__":

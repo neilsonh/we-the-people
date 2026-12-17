@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PARTY_TEXT } from "@/components/party-bar";
+import { Pill } from "@/components/kind-tag";
 import { ListChanged } from "@/components/list-changed";
 import { PersonPhoto } from "@/components/person-photo";
 import { SeatMap } from "@/components/seat-map";
 import { StatTile } from "@/components/stat-tile";
 import { loadSeatShape } from "@/lib/load-shape";
 import { committeeName, committeeRole } from "@/lib/committees";
+import { loadStateSeats, type StateSeatOn } from "@/lib/load-state-committees";
 import { loadCommittees, type Committee } from "@/lib/load-member";
 import { loadPerson, type FederalDetail, type StateDetail } from "@/lib/load-people";
-import { compactMoney, count, officeLabel, ordinal, percent, yearsSince, type Person } from "@/lib/people";
+import { compactMoney, count, officeLabel, ordinal, percent, stateChamber, yearsSince, type Person } from "@/lib/people";
 
 export const dynamic = "force-dynamic";
 
@@ -244,13 +246,35 @@ function linkHref(kind: string, value: string) {
   return /^https?:\/\//.test(value) ? value : null;
 }
 
-function StateRecord({ state, home }: { state: StateDetail; home: string }) {
+function StateCommittees({ seats, home }: { seats: StateSeatOn[]; home: string }) {
+  if (seats.length === 0) return null;
+  return (
+    <Section title="Committees">
+      <ul className="card divide-y divide-line overflow-hidden">
+        {seats.map((s) => (
+          <li key={s.slug}>
+            <Link href={`/committees/${s.slug}`} className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors duration-150 hover:bg-raised">
+              <div className="min-w-0">
+                <p className="text-[15px] font-semibold leading-snug">{s.name}</p>
+                <p className="mt-0.5 text-[12px] text-ink-muted">{stateChamber(home, s.chamber)}</p>
+              </div>
+              <Pill tone={s.role ? "strong" : "line"}>{s.role ?? "Member"}</Pill>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function StateRecord({ state, home, seats }: { state: StateDetail; home: string; seats: StateSeatOn[] }) {
   const websites = state.links.filter((l) => l.kind === "website").slice(0, 1);
   const others = state.links.filter((l) => l.kind !== "website" && LINK_NAMES[l.kind]);
   const seen = new Set<string>();
   const links = [...websites, ...others].filter((l) => !seen.has(l.kind) && seen.add(l.kind));
   return (
     <>
+      <StateCommittees seats={seats} home={home} />
       <Contact
         rows={[
           ["Email", state.email, state.email ? `mailto:${state.email}` : null],
@@ -275,7 +299,7 @@ function StateRecord({ state, home }: { state: StateDetail; home: string }) {
       )}
       {state.listChangedOn && (
         <div className="mt-10">
-          <ListChanged state={home} changedOn={state.listChangedOn} />
+          <ListChanged state={home} changedOn={state.listChangedOn} list="legislators" />
         </div>
       )}
     </>
@@ -287,8 +311,9 @@ export default async function PersonPage({ params }: { params: Params }) {
   if (!page) notFound();
   const { person, offices, federal, state } = page;
   const seatDistrict = person.chamber === "house" ? Number(person.district ?? 0) : null;
-  const [committees, shape] = await Promise.all([
+  const [committees, stateSeats, shape] = await Promise.all([
     federal ? loadCommittees(federal.bioguideId) : [],
+    state ? loadStateSeats(person.personId) : [],
     person.level === "federal" ? loadSeatShape(person.state, seatDistrict).catch(() => null) : null,
   ]);
   const back = person.level === "state" ? "/people?level=state" : "/people";
@@ -327,7 +352,7 @@ export default async function PersonPage({ params }: { params: Params }) {
       )}
 
       {federal && <FederalRecord federal={federal} chamber={person.chamber} base={`/people/${person.personId}`} committees={committees} person={person} />}
-      {state && <StateRecord state={state} home={person.state} />}
+      {state && <StateRecord state={state} home={person.state} seats={stateSeats} />}
     </main>
   );
 }

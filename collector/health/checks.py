@@ -56,6 +56,12 @@ CHECKS = (
         " FROM state_people WHERE in_office = 1",
     ),
     (
+        "states with no committees",
+        0.0,
+        "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) END, 52"
+        " FROM state_committees WHERE active = 1",
+    ),
+    (
         "states with no governor in office",
         0.04,
         "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) FILTER (WHERE title IN ('Governor', 'Mayor')) END, 52"

@@ -28,6 +28,8 @@ def status(conn):
         "census_profiles",
         "district_shapes",
         "state_people",
+        "state_committees",
+        "state_committee_members",
         "people",
         "person_ids",
     ):

@@ -11,7 +11,8 @@ JURISDICTIONS = (
     "pa ri sc sd tn tx ut vt va wa wv wi wy dc pr"
 ).split()
 LEGISLATIVE = ("upper", "lower", "legislature")
-FOLDERS = ("legislature", "executive")
+PEOPLE = ("legislature", "executive")
+COMMITTEES = "committees"
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 TITLES = {"lt_governor": "Lieutenant Governor"}
 SOCIAL = ("twitter", "facebook", "instagram", "youtube")
@@ -35,13 +36,15 @@ def blank(value):
 
 
 def read_archive(data):
-    found = defaultdict(list)
+    people, committees = defaultdict(list), defaultdict(list)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as files:
         for entry in files:
             parts = entry.name.split("/")
-            if len(parts) == 5 and parts[1] == "data" and parts[3] in FOLDERS and parts[4].endswith(".yml"):
-                found[parts[2]].append(yaml.load(files.extractfile(entry).read(), LOADER))
-    return found
+            if len(parts) == 5 and parts[1] == "data" and parts[4].endswith(".yml"):
+                kind = people if parts[3] in PEOPLE else committees if parts[3] == COMMITTEES else None
+                if kind is not None and parts[2] in JURISDICTIONS:
+                    kind[parts[2]].append(yaml.load(files.extractfile(entry).read(), LOADER))
+    return people, committees
 
 
 def serving(role, today):
