@@ -49,6 +49,17 @@ class PeopleTests(Case):
             conn.execute("SELECT scheme, value, person_id FROM person_ids ORDER BY 1, 2").fetchall(), before
         )
 
+    def test_a_new_name_replaces_the_old_one_and_the_id_stays(self):
+        conn = self.seeded()
+        jobs.people_job(conn)
+        ann = person_of(conn, "bioguide", "A1")
+        conn.execute("UPDATE members SET full_name = 'Ann Able-Baker' WHERE bioguide_id = 'A1'")
+        jobs.people_job(conn)
+        self.assertEqual(person_of(conn, "bioguide", "A1"), ann)
+        self.assertEqual(
+            conn.execute("SELECT name FROM people WHERE person_id = ?", (ann,)).fetchone()[0], "Ann Able-Baker"
+        )
+
     def test_the_same_name_alone_never_links_two_records(self):
         conn = self.seeded()
         state_person(conn, "ocd-person/a", "Ann Able")

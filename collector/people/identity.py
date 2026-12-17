@@ -24,6 +24,12 @@ SOURCES = (
 )
 
 
+def copy_rows(conn, table, cols, rows):
+    with conn.pg.cursor().copy(f"COPY {table} ({', '.join(cols)}) FROM STDIN") as copy:
+        for row in rows:
+            copy.write_row(row)
+
+
 def new_person_id():
     return f"p{uuid.uuid4().hex[:12]}"
 
@@ -76,11 +82,11 @@ def link_people(conn):
                 claim(i, person)
             elif holder != person:
                 conflicts.append((scheme, key, i[0], i[1], holder, "that ID already belongs to another person"))
-    conn.executemany("INSERT INTO people (person_id, name, created_at) VALUES (?, ?, ?)", people)
-    conn.executemany("INSERT INTO person_ids (scheme, value, person_id, added_at) VALUES (?, ?, ?, ?)", ids)
-    conn.executemany(
-        "UPDATE people SET name = ? WHERE person_id = ? AND name <> ?", [(n, p, n) for p, n in names.items()]
-    )
+    copy_rows(conn, "people", ("person_id", "name", "created_at"), people)
+    copy_rows(conn, "person_ids", ("scheme", "value", "person_id", "added_at"), ids)
+    stored = dict(conn.execute("SELECT person_id, name FROM people").fetchall())
+    renamed = [(n, p) for p, n in names.items() if stored.get(p) != n]
+    conn.executemany("UPDATE people SET name = ? WHERE person_id = ?", renamed)
     conn.execute("DELETE FROM person_id_conflicts")
     conn.executemany(
         "INSERT INTO person_id_conflicts (record_scheme, record_id, scheme, value, held_by, reason)"
