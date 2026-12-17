@@ -136,7 +136,7 @@ function FederalRecord({ federal, chamber, base, committees, person }: { federal
             href={`${base}/votes?show=broke`}
           />
           <StatTile label="Roll calls" href={`${base}/votes`} value={count(federal.rollCalls)} detail={`This Congress, ${chamber === "senate" ? "Senate" : "House"}`} />
-          <StatTile label="Bipartisan bills" href={`${base}/bills?show=bipartisan`} value={percent(federal.bipartisanPct, 0)} detail="Of bills sponsored, with a cosponsor from the other party" />
+          <StatTile label="Bipartisan bills" href={`${base}/bills`} value={percent(federal.bipartisanPct, 0)} detail="Of bills sponsored, with a cosponsor from the other party" />
         </div>
       </Section>
 

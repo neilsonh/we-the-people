@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { didPass, kindEffect, kindName, kindOf, outcome, parseBillId, shortOfTwoThirds, voteResult } from "./legislation.ts";
+import { didPass, kindEffect, kindName, kindOf, outcome, parseBillId, shortOfTwoThirds, voteResult, isResolution } from "./legislation.ts";
 
 const none = { passedHouse: null, passedSenate: null, toPresident: null, vetoed: null, becameLaw: null };
 const day = "2025-09-16";
@@ -57,4 +57,9 @@ test("a majority can still fall short of two-thirds", () => {
 test("bill ids split into type, number and Congress", () => {
   assert.deepEqual(parseBillId("hconres48-119"), { type: "hconres", number: 48, congress: 119 });
   assert.equal(parseBillId(null), null);
+});
+
+test("only simple and concurrent resolutions count as resolutions", () => {
+  assert.deepEqual(["hr", "s", "hjres", "sjres"].map(isResolution), [false, false, false, false]);
+  assert.deepEqual(["hres", "sres", "hconres", "sconres"].map(isResolution), [true, true, true, true]);
 });

@@ -20,6 +20,10 @@ export function canBecomeLaw(kind: Kind) {
   return kind === "bill" || kind === "joint";
 }
 
+export function isResolution(type: string) {
+  return type.endsWith("res") && !type.endsWith("jres");
+}
+
 export function kindName(kind: Kind, type: string) {
   if (kind === "simple") return type.startsWith("s") ? "Senate resolution" : "House resolution";
   return { bill: "Bill", joint: "Joint resolution", amendment: "Constitutional amendment", concurrent: "Concurrent resolution" }[kind];
