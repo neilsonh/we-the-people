@@ -103,8 +103,8 @@ def match_seat(conn, filing, state, district):
         return None
     filer = name_words(filing["first_name"], filing["last_name"])
     rows = conn.execute(
-        "SELECT bioguide_id, first_name, last_name FROM members"
-        " WHERE in_office = 1 AND chamber = 'house' AND state = ? AND district = ?",
+        "SELECT DISTINCT m.bioguide_id, m.first_name, m.last_name FROM members m JOIN terms t USING (bioguide_id)"
+        " WHERE t.chamber = 'house' AND t.state = ? AND t.district = ?",
         (state, district),
     ).fetchall()
     found = [r["bioguide_id"] for r in rows if len(filer & name_words(r["first_name"], r["last_name"])) >= 2]
