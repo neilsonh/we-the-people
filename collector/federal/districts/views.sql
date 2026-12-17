@@ -13,3 +13,9 @@ SELECT m.bioguide_id, s.congress, s.state, s.district, s.name, s.geom
 FROM members m
 JOIN district_shapes s ON s.state = m.state AND s.district = COALESCE(m.district, 0)
 WHERE m.in_office = 1 AND m.chamber = 'house' AND s.congress = congress_on(CURRENT_DATE);
+CREATE MATERIALIZED VIEW IF NOT EXISTS state_shapes AS
+SELECT congress, state, ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Union(geom)), 3))::geometry(MultiPolygon, 4326) AS geom
+FROM district_shapes
+GROUP BY congress, state;
+CREATE UNIQUE INDEX IF NOT EXISTS state_shapes_key ON state_shapes(congress, state);
+CREATE INDEX IF NOT EXISTS state_shapes_geom ON state_shapes USING GIST (geom);

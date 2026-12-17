@@ -113,4 +113,7 @@ def shapes_job(conn, today=None):
             result[congress] = "up to date"
             continue
         result[congress] = load_shapes(conn, congress, layer, label)
+    if any(value != "up to date" for value in result.values()):
+        conn.execute("REFRESH MATERIALIZED VIEW state_shapes")
+        conn.commit()
     return result
