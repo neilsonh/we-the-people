@@ -240,3 +240,62 @@ export async function loadStateVotesBy(personId: string): Promise<StateVoteRow[]
   );
   return rows;
 }
+
+const WEEK = (column: string) => `${column} between (current_date - 7)::text and current_date::text`;
+const LAW_DATE = `coalesce(b.became_law_date, b.signed_date)`;
+
+export type StateNowVote = {
+  id: string;
+  billId: string;
+  state: string;
+  identifier: string;
+  title: string;
+  chamber: string | null;
+  date: string;
+  motion: string | null;
+  result: string | null;
+  yes: number | null;
+  no: number | null;
+  other: number | null;
+};
+
+export async function loadStateNow() {
+  const db = database();
+  const [week, votes, states, laws, decided, source] = await Promise.all([
+    db.query<{ law: number; passed: number; vetoed: number; active: number }>(
+      `select count(*) filter (where ${WEEK(LAW_DATE)} and ${SHOWN.law})::int as law,
+              count(*) filter (where ${WEEK("b.passed_lower_date")} or ${WEEK("b.passed_upper_date")} or ${WEEK("b.passed_legislature_date")})::int as passed,
+              count(*) filter (where ${WEEK("b.vetoed_date")})::int as vetoed,
+              count(distinct b.state) filter (where ${WEEK("b.latest_action_date")})::int as active
+       from state_bills b`,
+    ),
+    db.query<{ votes: number }>(`select count(*)::int as votes from state_votes v where ${WEEK("v.vote_date")}`),
+    db.query<{ state: string; bills: number; moved: number }>(
+      `select b.state, count(*)::int as bills, count(*) filter (where ${WEEK("b.latest_action_date")})::int as moved
+       from state_bills b group by 1`,
+    ),
+    db.query<StateBillRow>(
+      `select ${ROW} from state_bills b
+       join (select id, row_number() over (partition by state order by ${LAW_DATE} desc, identifier) as place
+             from state_bills b where ${LAW_DATE} <= current_date::text and ${SHOWN.law}) newest on newest.id = b.id and newest.place <= 2
+       order by ${LAW_DATE} desc, b.state, b.identifier limit 12`,
+    ),
+    db.query<StateNowVote>(
+      `select v.id, b.id as "billId", v.state, b.identifier, ${TITLE}, v.chamber, v.vote_date as date, v.motion, v.result, v.yes, v.no, v.other
+       from (select v.*, row_number() over (partition by v.state order by v.vote_date desc, v.vote_no desc) as place
+             from state_votes v where v.vote_date between (current_date - 60)::text and current_date::text
+               and v.yes is not null and v.no is not null and v.bill_id is not null) v
+       join state_bills b on b.id = v.bill_id
+       where v.place <= 2
+       order by v.vote_date desc, v.vote_no desc limit 10`,
+    ),
+    db.query<{ updated: string | null }>(`select left(max(loaded_updated_at), 10) as updated from state_sessions`),
+  ]);
+  return {
+    week: { ...week.rows[0], votes: votes.rows[0].votes },
+    states: states.rows,
+    laws: laws.rows,
+    votes: decided.rows,
+    updated: source.rows[0]?.updated ?? null,
+  };
+}

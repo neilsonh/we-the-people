@@ -99,6 +99,9 @@ def state_bills_job(conn, deadline, today=None):
             failed.append(f"{state} {identifier}: {str(e)[:120]}")
             continue
         loaded, bills, votes = loaded + 1, bills + saved[0], votes + saved[1]
+    if loaded:
+        conn.execute("REFRESH MATERIALIZED VIEW state_scorecard")
+        conn.commit()
     result = {"sessions_loaded": loaded, "sessions_waiting": len(waiting(conn, today)), "bills": bills, "votes": votes}
     if failed:
         raise IOError(f"{len(failed)} could not be read, the rest were saved ({result}): " + "; ".join(failed))

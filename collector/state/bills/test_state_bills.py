@@ -346,6 +346,12 @@ class StateBillsJobTests(Case):
         self.assertEqual(result, {"sessions_loaded": 1, "sessions_waiting": 0, "bills": 2, "votes": 2})
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM state_sessions WHERE state='NH'").fetchone()[0], 3)
 
+    def test_each_load_recounts_what_every_legislator_sponsored(self):
+        conn = self.seeded()
+        self.run_job(conn, {"nh": sessions(), "https://data.openstates.org/csv/latest/NH_2026.zip": session_file()})
+        rows = conn.execute("SELECT person_id, led, joined, laws FROM state_scorecard").fetchall()
+        self.assertEqual([tuple(r) for r in rows], [("ocd-person/1", 1, 0, 1)])
+
     def test_a_session_is_read_again_only_when_its_file_changes(self):
         conn = self.seeded()
         url = "https://data.openstates.org/csv/latest/NH_2026.zip"

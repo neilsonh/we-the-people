@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
+import { StateLeaderboards } from "@/components/state-leaderboards";
 import { StateSelect } from "@/components/state-select";
 import { Empty } from "@/components/subpage";
+import { currentLevel } from "@/lib/level";
 import { BOARDS, boardId, boardsIn, GROUPS, loadLeaderboard, type BoardId, type GroupId } from "@/lib/load-leaderboard";
 import { STATE_NAMES } from "@/lib/people";
 
@@ -46,6 +48,13 @@ function Chip({ to, on, children }: { to: string; on: boolean; children: React.R
 
 export default async function Leaderboards({ searchParams }: { searchParams: Search }) {
   const params = await searchParams;
+  if ((await currentLevel()) === "state")
+    return (
+      <main className="mx-auto max-w-4xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
+        <LevelSync level="state" />
+        <StateLeaderboards params={params} />
+      </main>
+    );
   const id = boardId(params.board);
   const chamber = params.chamber === "senate" || params.chamber === "house" ? params.chamber : "";
   const state = params.state && Object.hasOwn(STATE_NAMES, params.state) ? params.state : "";
