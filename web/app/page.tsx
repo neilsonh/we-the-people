@@ -5,6 +5,7 @@ import { MeetingItem } from "@/components/meeting";
 import { More } from "@/components/more";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
+import { StateBillsLink } from "@/components/state-bills-link";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, Section } from "@/components/subpage";
 import type { Face } from "@/lib/face";
@@ -210,6 +211,9 @@ export default async function NowPage() {
       <AutoRefresh />
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">Right now in Congress</h1>
       <Freshness updated={now.updated} paused={now.paused} />
+      <div className="mt-3">
+        <StateBillsLink />
+      </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile label="Up for a House vote" href="#votes" value={count(open)} detail={scheduled.length ? `Of ${scheduled.length} on the list` : "No list posted"} />

@@ -5,6 +5,12 @@ import { PersonPhoto } from "@/components/person-photo";
 import { loadPerson } from "@/lib/load-people";
 import { officeLabel, type Person } from "@/lib/people";
 
+export async function anyone(id: string) {
+  const page = await loadPerson(id);
+  if (!page) notFound();
+  return page;
+}
+
 export async function member(id: string) {
   const page = await loadPerson(id);
   if (!page?.federal) notFound();

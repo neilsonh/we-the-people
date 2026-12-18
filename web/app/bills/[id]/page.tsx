@@ -11,12 +11,20 @@ import { sameWords, shorten, splitSummary } from "@/lib/summary";
 import { canBecomeLaw, didPass, isResolution, kindEffect, kindMeaning, kindName, kindOf, outcome } from "@/lib/legislation";
 import { clientHref, firmHref } from "@/lib/lobbying";
 import { billLabel, ordinal, partyCode, STATE_NAMES, type Party } from "@/lib/people";
+import { StateBill } from "@/components/state-bill";
+import { loadStateBill } from "@/lib/load-state-bills";
+import { stateBillId } from "@/lib/state-bills";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const stateId = stateBillId((await params).id);
+  if (stateId) {
+    const found = await loadStateBill(stateId);
+    return { title: found ? `${found.identifier} · ${STATE_NAMES[found.state] ?? found.state}` : "Not found" };
+  }
   const bill = await loadBill((await params).id);
   return { title: bill ? billLabel(bill.type, bill.number) : "Not found" };
 }
@@ -134,6 +142,12 @@ function VoteCard({ vote }: { vote: BillDetail["votes"][number] }) {
 }
 
 export default async function BillPage({ params }: { params: Params }) {
+  const stateId = stateBillId((await params).id);
+  if (stateId) {
+    const found = await loadStateBill(stateId);
+    if (!found) notFound();
+    return <StateBill bill={found} />;
+  }
   const bill = await loadBill((await params).id);
   if (!bill) notFound();
   const kind = kindOf(bill.type, bill.officialTitle);

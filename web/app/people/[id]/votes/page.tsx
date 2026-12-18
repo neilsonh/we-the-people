@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { shortDate } from "@/lib/format";
 import { StatTile } from "@/components/stat-tile";
-import { Empty, member, Section, Subpage } from "@/components/subpage";
+import { StateVotesBy } from "@/components/state-record";
+import { anyone, Empty, member, Section, Subpage } from "@/components/subpage";
 import { loadVotes, type VoteRow } from "@/lib/load-member";
 import { count } from "@/lib/people";
 
@@ -12,7 +13,7 @@ type Params = Promise<{ id: string }>;
 type Search = Promise<{ show?: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { person } = await member((await params).id);
+  const { person } = await anyone((await params).id);
   return { title: `${person.name} · Votes` };
 }
 
@@ -44,6 +45,8 @@ const FILTERS = [
 export default async function Votes({ params, searchParams }: { params: Params; searchParams: Search }) {
   const id = (await params).id;
   const show = (await searchParams).show ?? "";
+  const page = await anyone(id);
+  if (!page.federal) return <StateVotesBy person={page.person} show={show} />;
   const { person, bioguideId } = await member(id);
   const votes = await loadVotes(bioguideId);
   const missed = votes.filter((v) => v.position === "not_voting");

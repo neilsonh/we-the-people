@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ListChanged } from "@/components/list-changed";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
+import { StateBillsLink } from "@/components/state-bills-link";
 import { StateSelect } from "@/components/state-select";
 import { Empty, Section } from "@/components/subpage";
 import { plural } from "@/lib/format";
@@ -68,7 +69,10 @@ export async function StateCommittees({ state }: { state: string }) {
   return (
     <>
       <div className="mt-6 flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
-        <div>{changedOn && <ListChanged state={state} changedOn={changedOn} list="committees" />}</div>
+        <div className="space-y-3">
+          {changedOn && <ListChanged state={state} changedOn={changedOn} list="committees" />}
+          <StateBillsLink state={state} />
+        </div>
         <StateSelect state={state} base="/committees?level=state" states={counts.map((c) => c.state)} />
       </div>
       {cards.length === 0 && (

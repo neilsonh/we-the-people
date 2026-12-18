@@ -4,7 +4,8 @@ import { KindTag, Pill } from "@/components/kind-tag";
 import { shortDate } from "@/lib/format";
 import { isResolution, kindOf, outcome } from "@/lib/legislation";
 import { StatTile } from "@/components/stat-tile";
-import { Empty, member, Section, Subpage } from "@/components/subpage";
+import { StateBillsBy } from "@/components/state-record";
+import { anyone, Empty, member, Section, Subpage } from "@/components/subpage";
 import { loadBills, type BillRow } from "@/lib/load-member";
 import { billLabel, count, ordinal, percent } from "@/lib/people";
 
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { person } = await member((await params).id);
+  const { person } = await anyone((await params).id);
   return { title: `${person.name} · Bills` };
 }
 
@@ -57,6 +58,8 @@ const moved = (b: BillRow) => status(b).moved;
 export default async function Bills({ params, searchParams }: { params: Params; searchParams: Search }) {
   const id = (await params).id;
   const search = await searchParams;
+  const page = await anyone(id);
+  if (!page.federal) return <StateBillsBy person={page.person} show={search.show ?? ""} />;
   const { person, bioguideId } = await member(id);
   const all = await loadBills(bioguideId);
   const tab: Tab = search.kind === "resolutions" ? "resolutions" : "bills";

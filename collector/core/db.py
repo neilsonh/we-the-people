@@ -24,6 +24,7 @@ TOPICS = (
     "federal/campaigns",
     "federal/districts",
     "state/people",
+    "state/bills",
     "federal/members",
     "people",
 )
