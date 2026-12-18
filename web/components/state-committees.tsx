@@ -53,7 +53,7 @@ export async function StatePicker() {
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
         {states.map((s) => (
           <li key={s.state}>
-            <Link href={`/committees?level=state&state=${s.state}`} className="card press block px-4 py-3.5 hover:bg-raised">
+            <Link href={`/committees?state=${s.state}`} className="card press block px-4 py-3.5 hover:bg-raised">
               <p className="truncate text-[15px] font-semibold leading-snug">{STATE_NAMES[s.state]}</p>
               <p className="tabular mt-0.5 text-[13px] text-ink-muted">{plural(s.committees, "committee")}</p>
             </Link>
@@ -73,7 +73,7 @@ export async function StateCommittees({ state }: { state: string }) {
           {changedOn && <ListChanged state={state} changedOn={changedOn} list="committees" />}
           <StateBillsLink state={state} />
         </div>
-        <StateSelect state={state} base="/committees?level=state" states={counts.map((c) => c.state)} />
+        <StateSelect state={state} base="/committees" states={counts.map((c) => c.state)} />
       </div>
       {cards.length === 0 && (
         <div className="mt-6">

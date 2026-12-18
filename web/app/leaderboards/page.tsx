@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PARTY_TEXT } from "@/components/party-bar";
@@ -53,6 +54,7 @@ export default async function Leaderboards({ searchParams }: { searchParams: Sea
   const { places, total, most } = await loadLeaderboard(id, chamber, state, params.all ? 600 : SHOWN);
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
+      <LevelSync level="federal" />
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">Leaderboards</h1>
       <nav aria-label="Topics" className="mt-5 grid grid-cols-4 gap-1 rounded-full bg-fill p-1">
         {(Object.keys(GROUPS) as GroupId[]).map((g) => (

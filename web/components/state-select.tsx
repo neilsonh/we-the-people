@@ -14,7 +14,7 @@ export function StateSelect({ state, base, states }: { state: string; base: stri
         value={state}
         onChange={(e) => {
           const next = e.target.value;
-          startTransition(() => router.replace(next ? `${base}&state=${next}` : base, { scroll: false }));
+          startTransition(() => router.replace(next ? `${base}${base.includes("?") ? "&" : "?"}state=${next}` : base, { scroll: false }));
         }}
         className={`h-9 ${states ? "w-56" : "w-36"} appearance-none truncate rounded-full md:w-48 pl-4 pr-9 text-[16px] font-medium focus:outline-none focus:ring-2 focus:ring-ink/20 md:text-[14px] ${state ? "bg-ink text-bg" : "bg-fill text-ink"}`}
       >

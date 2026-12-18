@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AutoRefresh } from "@/components/auto-refresh";
+import { LevelSync } from "@/components/level";
 import { KindTag, Pill } from "@/components/kind-tag";
 import { MeetingItem } from "@/components/meeting";
 import { More } from "@/components/more";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
-import { StateBillsLink } from "@/components/state-bills-link";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, Section } from "@/components/subpage";
 import type { Face } from "@/lib/face";
 import { clock, moneyRange, plural, shortDate, TRADE_KINDS, weekday } from "@/lib/format";
 import { kindOf, parseBillId, voteResult } from "@/lib/legislation";
+import { currentLevel } from "@/lib/level";
 import { loadNow, type Decision, type Filed, type Scheduled, type Week } from "@/lib/load-now";
 import { billLabel, count, STATE_NAMES } from "@/lib/people";
 
@@ -201,6 +203,7 @@ function usual(now: number, typical: number) {
 }
 
 export default async function NowPage() {
+  if ((await currentLevel()) === "state") redirect("/bills");
   const now = await loadNow();
   const scheduled = now.weeks.flatMap((w) => w.items);
   const open = scheduled.filter((i) => !i.decided).length;
@@ -208,12 +211,10 @@ export default async function NowPage() {
   const passed = now.decisions.filter((d) => d.passed).length;
   return (
     <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
+      <LevelSync level="federal" />
       <AutoRefresh />
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">Right now in Congress</h1>
       <Freshness updated={now.updated} paused={now.paused} />
-      <div className="mt-3">
-        <StateBillsLink />
-      </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         <StatTile label="Up for a House vote" href="#votes" value={count(open)} detail={scheduled.length ? `Of ${scheduled.length} on the list` : "No list posted"} />

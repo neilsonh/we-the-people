@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LevelSync } from "@/components/level";
 import { BillStatePicker, StateBillList } from "@/components/state-bills";
 import { STATE_NAMES } from "@/lib/people";
 
@@ -12,6 +13,7 @@ export default async function StateBills({ searchParams }: { searchParams: Searc
   const chosen = typeof state === "string" && STATE_NAMES[state.toUpperCase()] ? state.toUpperCase() : "";
   return (
     <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
+      <LevelSync level="state" />
       <h1 className="font-display text-[34px] font-bold leading-tight tracking-tight md:text-[40px]">
         {chosen ? `Bills in ${STATE_NAMES[chosen]}` : "Bills in the states"}
       </h1>

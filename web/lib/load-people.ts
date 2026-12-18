@@ -25,6 +25,9 @@ type OfficeRow = {
   official: string | null;
 };
 
+export const STATE_PARTY = `case when s.party like 'Democratic%' then 'D' when s.party like 'Republican%' then 'R'
+  when s.party = 'Independent' then 'I' else 'O' end`;
+
 const OFFICES = `
   select p.person_id as "personId", p.name, 'federal' as level, m.chamber, m.state, m.district::text as district,
          m.party, null as title, m.photo_url as photo, m.official_photo_url as official, m.last_name as sort_name,
@@ -36,8 +39,7 @@ const OFFICES = `
   union all
   select p.person_id, p.name, 'state', s.chamber, s.state, s.district, s.party, s.title, s.photo_url, null,
          coalesce(nullif(s.family_name, ''), s.name),
-         case when s.party like 'Democratic%' then 'D' when s.party like 'Republican%' then 'R'
-              when s.party = 'Independent' then 'I' else 'O' end
+         ${STATE_PARTY}
   from state_people s
   join person_ids i on i.scheme = 'openstates' and i.value = s.id
   join people p on p.person_id = i.person_id
@@ -286,4 +288,17 @@ export async function loadSeat(layer: "house" | "senate", state: string, distric
     [layer, state, district],
   );
   return rows.map((row) => ({ ...toPerson(row), missedPct: row.missed, withPartyPct: row.withParty, sponsored: row.sponsored }));
+}
+
+export async function loadStateSeat(chamber: "upper" | "lower", state: string, code: string): Promise<SeatPerson[]> {
+  const { rows } = await database().query<OfficeRow>(
+    `select o.*
+     from (${OFFICES}) o
+     join person_ids i on i.person_id = o."personId" and i.scheme = 'openstates'
+     join state_district_people d on d.person_id = i.value
+     where o.level = 'state' and d.chamber = $1 and d.state = $2 and d.code = $3
+     order by o.sort_name`,
+    [chamber, state, code],
+  );
+  return rows.map((row) => ({ ...toPerson(row), missedPct: null, withPartyPct: null, sponsored: null }));
 }

@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -87,6 +88,7 @@ export default async function Committee({ params }: { params: Params }) {
   const back = c.parent ? { href: `/committees/${c.parent.id}`, label: committeeName(c.parent.name) } : { href: "/committees", label: "Committees" };
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
+      <LevelSync level="federal" />
       <Link href={back.href} className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">
         <span aria-hidden className="text-[20px] leading-none">‹</span> {back.label}
       </Link>

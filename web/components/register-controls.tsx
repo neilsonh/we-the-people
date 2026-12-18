@@ -50,28 +50,6 @@ function useGo() {
   return { go, pending };
 }
 
-export function LevelSwitch({ level }: { level: Level }) {
-  const { go } = useGo();
-  return (
-    <div className="flex rounded-[10px] bg-fill p-[3px]" role="tablist" aria-label="Level">
-        {(["federal", "state"] as Level[]).map((l) => (
-          <button
-            key={l}
-            role="tab"
-            type="button"
-            aria-selected={level === l}
-            onClick={() => go({ level: l === "federal" ? "" : l, chamber: "", state: "" })}
-            className={`press flex-1 rounded-[8px] py-1.5 text-[14px] font-semibold ${
-              level === l ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-ink-muted"
-            }`}
-          >
-            {l === "federal" ? "Congress" : "States"}
-          </button>
-        ))}
-      </div>
-  );
-}
-
 export function RegisterControls({
   level,
   state,

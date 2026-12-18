@@ -2,19 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+import { LevelSwitch, useLevel } from "@/components/level";
+import type { Level } from "@/lib/people";
 
-const TABS = [
-  { href: "/", label: "Now", active: (path: string) => path === "/" || path.startsWith("/bills") || path.startsWith("/lobbying") },
-  { href: "/people", label: "People", active: (path: string) => path.startsWith("/people") },
-  { href: "/committees", label: "Committees", active: (path: string) => path.startsWith("/committees") },
-  { href: "/leaderboards", label: "Leaderboards", active: (path: string) => path.startsWith("/leaderboards") },
-  { href: "/map", label: "Map", active: (path: string) => path.startsWith("/map") },
-];
+type Tab = { href: string; label: string; active: (path: string) => boolean };
 
-function Tabs({ path }: { path: string }) {
+const under = (root: string) => (path: string) => path.startsWith(root);
+const PEOPLE: Tab = { href: "/people", label: "People", active: under("/people") };
+const COMMITTEES: Tab = { href: "/committees", label: "Committees", active: under("/committees") };
+const MAP: Tab = { href: "/map", label: "Map", active: under("/map") };
+
+const TABS: Record<Level, Tab[]> = {
+  federal: [
+    { href: "/", label: "Now", active: (path) => path === "/" || path.startsWith("/bills") || path.startsWith("/lobbying") },
+    PEOPLE,
+    COMMITTEES,
+    { href: "/leaderboards", label: "Leaderboards", active: under("/leaderboards") },
+    MAP,
+  ],
+  state: [{ href: "/bills", label: "Bills", active: under("/bills") }, PEOPLE, COMMITTEES, MAP],
+};
+
+function Tabs({ path, level }: { path: string; level: Level }) {
   return (
     <div className="flex rounded-full bg-fill p-1">
-      {TABS.map((tab) => {
+      {TABS[level].map((tab) => {
         const on = tab.active(path);
         return (
           <Link
@@ -33,16 +46,37 @@ function Tabs({ path }: { path: string }) {
   );
 }
 
-export function Nav() {
+function Switch({ level }: { level: Level }) {
+  return (
+    <Suspense fallback={<div className="h-[30px] w-[150px] rounded-full bg-fill" />}>
+      <LevelSwitch level={level} />
+    </Suspense>
+  );
+}
+
+export function Nav({ level: served }: { level: Level }) {
   const path = usePathname();
+  const level = useLevel(served);
+  const home = level === "state" ? "/bills" : "/";
   return (
     <>
       <header className="glass sticky top-0 z-30 hidden border-b border-line md:block">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-8">
-          <Link href="/" className="font-display text-[17px] font-semibold tracking-tight">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-5 px-8">
+          <Link href={home} className="font-display text-[17px] font-semibold tracking-tight">
             We the People
           </Link>
-          <Tabs path={path} />
+          <Switch level={level} />
+          <div className="ml-auto">
+            <Tabs path={path} level={level} />
+          </div>
+        </div>
+      </header>
+      <header className="glass sticky top-0 z-30 border-b border-line pt-[env(safe-area-inset-top)] md:hidden">
+        <div className="flex h-12 items-center justify-between px-4">
+          <Link href={home} className="font-display text-[16px] font-semibold tracking-tight">
+            We the People
+          </Link>
+          <Switch level={level} />
         </div>
       </header>
       <nav
@@ -50,7 +84,7 @@ export function Nav() {
         className="fixed inset-x-0 bottom-0 z-30 flex justify-center pb-[max(env(safe-area-inset-bottom),12px)] md:hidden"
       >
         <div className="glass rounded-full border border-line p-1 shadow-[0_8px_30px_rgb(0_0_0/0.12)]">
-          <Tabs path={path} />
+          <Tabs path={path} level={level} />
         </div>
       </nav>
     </>
