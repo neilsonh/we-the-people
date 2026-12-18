@@ -9,9 +9,9 @@ test("switching level keeps you in the same section", () => {
 });
 
 test("sections that exist at one level only send you to the other level's front page", () => {
-  assert.equal(levelHome("/", "state"), "/bills");
-  assert.equal(levelHome("/leaderboards", "state"), "/bills");
-  assert.equal(levelHome("/lobbying/firms/12", "state"), "/bills");
+  assert.equal(levelHome("/", "state"), "/");
+  assert.equal(levelHome("/leaderboards", "state"), "/leaderboards");
+  assert.equal(levelHome("/lobbying/firms/12", "state"), "/");
   assert.equal(levelHome("/bills/1234", "federal"), "/");
   assert.equal(levelHome("/bills", "state"), "/bills");
 });

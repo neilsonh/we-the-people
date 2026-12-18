@@ -22,6 +22,20 @@ const CONTIGUOUS: [[number, number], [number, number]] = [
   [-66.9, 49.4],
 ];
 
+type Box = [[number, number], [number, number]];
+
+const PLACES: { label: string; box: Box; levels: Level[] }[] = [
+  { label: "Lower 48", box: CONTIGUOUS, levels: ["federal", "state"] },
+  { label: "Alaska", box: [[-170, 51], [-129.5, 71.6]], levels: ["federal", "state"] },
+  { label: "Hawaii", box: [[-160.4, 18.8], [-154.7, 22.4]], levels: ["federal", "state"] },
+  { label: "Puerto Rico", box: [[-67.4, 17.8], [-65.15, 18.6]], levels: ["federal", "state"] },
+  { label: "Washington, D.C.", box: [[-77.13, 38.78], [-76.9, 39.0]], levels: ["federal", "state"] },
+  { label: "U.S. Virgin Islands", box: [[-65.15, 17.6], [-64.5, 18.47]], levels: ["federal"] },
+  { label: "Guam", box: [[144.55, 13.17], [145.02, 13.72]], levels: ["federal"] },
+  { label: "Northern Mariana Islands", box: [[145.05, 14.05], [145.95, 15.35]], levels: ["federal"] },
+  { label: "American Samoa", box: [[-170.95, -14.42], [-169.35, -14.12]], levels: ["federal"] },
+];
+
 function palette() {
   const css = getComputedStyle(document.documentElement);
   const read = (name: string) => css.getPropertyValue(name).trim();
@@ -302,6 +316,18 @@ export function DistrictMap({ level }: { level: Level }) {
               }`}
             >
               {LABELS[name]}
+            </button>
+          ))}
+        </div>
+        <div className="pointer-events-auto -mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0" aria-label="Jump to">
+          {PLACES.filter((place) => place.levels.includes(level)).map((place) => (
+            <button
+              key={place.label}
+              type="button"
+              onClick={() => map.current?.fitBounds(place.box, { padding: 32, duration: 600 })}
+              className="glass press shrink-0 rounded-full border border-line px-3 py-1 text-[12px] font-medium text-ink"
+            >
+              {place.label}
             </button>
           ))}
         </div>

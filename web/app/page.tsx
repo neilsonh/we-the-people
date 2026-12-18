@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { LevelSync } from "@/components/level";
 import { KindTag, Pill } from "@/components/kind-tag";
@@ -7,6 +6,7 @@ import { MeetingItem } from "@/components/meeting";
 import { More } from "@/components/more";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
+import { StateNow } from "@/components/state-now";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, Section } from "@/components/subpage";
 import type { Face } from "@/lib/face";
@@ -203,7 +203,13 @@ function usual(now: number, typical: number) {
 }
 
 export default async function NowPage() {
-  if ((await currentLevel()) === "state") redirect("/bills");
+  if ((await currentLevel()) === "state")
+    return (
+      <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
+        <LevelSync level="state" />
+        <StateNow />
+      </main>
+    );
   const now = await loadNow();
   const scheduled = now.weeks.flatMap((w) => w.items);
   const open = scheduled.filter((i) => !i.decided).length;
