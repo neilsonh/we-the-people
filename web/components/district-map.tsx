@@ -219,7 +219,7 @@ export function DistrictMap({ level }: { level: Level }) {
       container: box.current,
       style: style(level, layerRef.current, window.location.origin),
       bounds: CONTIGUOUS,
-      fitBoundsOptions: { padding: 24 },
+      fitBoundsOptions: { padding: window.innerWidth < 768 ? { top: 150, bottom: 84, left: 12, right: 12 } : 24 },
       renderWorldCopies: false,
       minZoom: 1.5,
       maxZoom: 11,
@@ -331,9 +331,9 @@ export function DistrictMap({ level }: { level: Level }) {
             </button>
           ))}
         </div>
-        <div className="glass pointer-events-auto flex flex-wrap gap-x-3 gap-y-1 self-start rounded-[14px] border border-line px-3 py-2 text-[12px] text-ink-muted">
+        <div className="glass pointer-events-auto flex max-w-full gap-x-3 gap-y-1 self-start overflow-x-auto whitespace-nowrap rounded-[14px] border border-line px-3 py-2 text-[12px] text-ink-muted [scrollbar-width:none] md:flex-wrap">
           {legend.map(([color, label]) => (
-            <span key={label} className="flex items-center gap-1.5">
+            <span key={label} className="flex shrink-0 items-center gap-1.5">
               <span className={`h-2.5 w-2.5 rounded-full ${color}`} />
               {label}
             </span>

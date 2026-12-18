@@ -42,7 +42,7 @@ function Tabs({ path, level }: { path: string; level: Level }) {
             key={tab.href}
             href={tab.href}
             aria-current={on ? "page" : undefined}
-            className={`press rounded-full px-2 py-1.5 text-[13px] min-[380px]:px-2.5 font-medium md:px-5 md:text-[15px] ${
+            className={`press whitespace-nowrap rounded-full py-1.5 text-[13px] font-medium md:px-5 md:text-[15px] ${TABS[level].length > 5 ? "px-[7px] min-[380px]:px-2.5" : "px-2 min-[380px]:px-2.5"} ${
               on ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-ink-muted hover:text-ink"
             }`}
           >
@@ -97,7 +97,7 @@ export function Nav({ level: served }: { level: Level }) {
         aria-label="Sections"
         className="fixed inset-x-0 bottom-0 z-30 flex justify-center pb-[max(env(safe-area-inset-bottom),12px)] md:hidden"
       >
-        <div className="glass rounded-full border border-line p-1 shadow-[0_8px_30px_rgb(0_0_0/0.12)]">
+        <div className="glass-solid max-w-[calc(100vw-16px)] rounded-full border border-line p-1 shadow-[0_8px_30px_rgb(0_0_0/0.12)]">
           <Tabs path={path} level={level} />
         </div>
       </nav>

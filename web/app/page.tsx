@@ -202,12 +202,13 @@ function usual(now: number, typical: number) {
   return change > 100 ? `${(now / typical).toFixed(1)}× a usual week` : `${Math.abs(change)}% ${change > 0 ? "more" : "fewer"} than a usual week`;
 }
 
-export default async function NowPage() {
+export default async function NowPage({ searchParams }: { searchParams: Promise<{ state?: string }> }) {
+  const { state } = await searchParams;
   if ((await currentLevel()) === "state")
     return (
       <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 md:px-8 md:pb-20 md:pt-10">
         <LevelSync level="state" />
-        <StateNow />
+        <StateNow state={state && Object.hasOwn(STATE_NAMES, state.toUpperCase()) ? state.toUpperCase() : ""} />
       </main>
     );
   const now = await loadNow();
