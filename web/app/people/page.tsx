@@ -2,8 +2,10 @@ import Link from "next/link";
 import { ListChanged } from "@/components/list-changed";
 import { PartyBar, PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
-import { LevelSwitch, RegisterControls } from "@/components/register-controls";
+import { LevelSync } from "@/components/level";
+import { RegisterControls } from "@/components/register-controls";
 import { StateBillsLink } from "@/components/state-bills-link";
+import { currentLevel } from "@/lib/level";
 import { loadRegister, type Breakdown } from "@/lib/load-people";
 import { officeLabel, STATE_NAMES, type Level, type Party, type Person } from "@/lib/people";
 
@@ -76,7 +78,7 @@ function grouped(people: Person[]) {
 
 export default async function Register({ searchParams }: { searchParams: Search }) {
   const params = await searchParams;
-  const level: Level = one(params.level) === "state" ? "state" : "federal";
+  const level: Level = await currentLevel();
   const party = (["D", "R", "I", "O"].includes(one(params.party)) ? one(params.party) : "") as Party | "";
   const filters = {
     level,
@@ -110,11 +112,9 @@ export default async function Register({ searchParams }: { searchParams: Search 
         </div>
       )}
 
-      <div className="mt-5">
-        <LevelSwitch level={level} />
-      </div>
+      <LevelSync level={level} />
 
-      <div className="mt-4">
+      <div className="mt-5">
         <Summary level={level} breakdown={data.breakdown} />
       </div>
 
@@ -134,7 +134,7 @@ export default async function Register({ searchParams }: { searchParams: Search 
         <div className="mt-16 text-center">
           <p className="text-[17px] font-semibold">No one matches</p>
           <p className="mt-1 text-[15px] text-ink-muted">Try another name, state or party.</p>
-          <Link href={level === "state" ? "/people?level=state" : "/people"} className="press mt-4 inline-block rounded-full bg-fill px-4 py-2 text-[14px] font-medium">
+          <Link href="/people" className="press mt-4 inline-block rounded-full bg-fill px-4 py-2 text-[14px] font-medium">
             Clear filters
           </Link>
         </div>

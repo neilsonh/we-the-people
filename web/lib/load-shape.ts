@@ -16,7 +16,56 @@ function srid(state: string) {
   return 5070;
 }
 
-export async function loadSeatShape(state: string, district: number | null): Promise<SeatShape | null> {
+type Seat = { table: string; among: string; other: string; same: string; args: (string | number | null)[] };
+
+function federalSeat(state: string, district: number | null): Seat {
+  return {
+    table: "district_shapes",
+    among: "d.congress = (select n from congress) and d.state = $1",
+    other: "($2::int is null or d.district <> $2)",
+    same: "d.district = $2",
+    args: [state, district],
+  };
+}
+
+function stateSeat(state: string, chamber: string, code: string): Seat {
+  return {
+    table: "state_district_shapes",
+    among: "d.state = $1 and d.chamber = $4",
+    other: "d.code <> $2",
+    same: "d.code = $2",
+    args: [state, code, chamber],
+  };
+}
+
+export function loadSeatShape(state: string, district: number | null) {
+  return loadShape(federalSeat(state, district), district !== null);
+}
+
+export async function loadStateSeatShape(personId: string) {
+  const { rows } = await database().query<{ state: string; chamber: string; code: string }>(
+    `select d.state, d.chamber, d.code from person_ids i join state_district_people d on d.person_id = i.value
+     where i.scheme = 'openstates' and i.person_id = $1`,
+    [personId],
+  );
+  const seat = rows[0];
+  if (!seat) return loadWholeStateShape(personId);
+  const shape = await loadShape(stateSeat(seat.state, seat.chamber, seat.code), true);
+  return shape?.seat ? shape : null;
+}
+
+async function loadWholeStateShape(personId: string) {
+  const { rows } = await database().query<{ state: string }>(
+    `select s.state from person_ids i join state_people s on s.id = i.value
+     where i.scheme = 'openstates' and i.person_id = $1 and s.in_office = 1
+       and s.chamber in ('upper', 'lower', 'legislature') and lower(s.district) in ('at-large', 'chairman')`,
+    [personId],
+  );
+  return rows[0] ? loadShape(federalSeat(rows[0].state, null), false) : null;
+}
+
+async function loadShape(seat: Seat, districts: boolean): Promise<SeatShape | null> {
+  const state = String(seat.args[0]);
   const proj = srid(state);
   const { rows } = await database().query<{
     xmin: number;
@@ -41,17 +90,16 @@ export async function loadSeatShape(state: string, district: number | null): Pro
           and ST_Intersects(ST_Transform(s.geom, $3::int), box.b)) as neighbors,
        (select ST_AsSVG(ST_Simplify(g, box.tol), 0, 0) from home) as state,
        (select array_agg(ST_AsSVG(ST_Simplify(ST_Transform(d.geom, $3::int), box.tol), 0, 0))
-        from district_shapes d where d.congress = (select n from congress) and d.state = $1
-          and ($2::int is null or d.district <> $2)) as districts,
+        from ${seat.table} d where ${seat.among} and ${seat.other}) as districts,
        (select ST_AsSVG(ST_Simplify(ST_Transform(d.geom, $3::int), box.tol / 2), 0, 0)
-        from district_shapes d where d.congress = (select n from congress) and d.state = $1 and d.district = $2) as seat,
+        from ${seat.table} d where ${seat.among} and ${seat.same}) as seat,
        sd.cx, sd.cy, sd.size
      from box left join lateral (
        select ST_X(ST_Centroid(e)) as cx, ST_Y(ST_Centroid(e)) as cy, greatest(ST_XMax(e) - ST_XMin(e), ST_YMax(e) - ST_YMin(e)) as size
-       from (select ST_Envelope(ST_Transform(d.geom, $3::int)) as e from district_shapes d
-             where d.congress = (select n from congress) and d.state = $1 and d.district = $2) seat_box
+       from (select ST_Envelope(ST_Transform(d.geom, $3::int)) as e from ${seat.table} d
+             where ${seat.among} and ${seat.same}) seat_box
      ) sd on true`,
-    [state, district, proj],
+    [seat.args[0], seat.args[1], proj, ...seat.args.slice(2)],
   );
   const r = rows[0];
   if (!r?.state) return null;
@@ -61,7 +109,7 @@ export async function loadSeatShape(state: string, district: number | null): Pro
     viewBox: `${r.xmin} ${-r.ymax} ${width} ${height}`,
     neighbors: (r.neighbors ?? []).filter(Boolean),
     state: r.state,
-    districts: district === null ? [] : (r.districts ?? []).filter(Boolean),
+    districts: districts ? (r.districts ?? []).filter(Boolean) : [],
     seat: r.seat,
     stroke: Math.max(width, height) / 400,
     ring:

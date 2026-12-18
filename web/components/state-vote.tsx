@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import Link from "next/link";
 import { Pill } from "@/components/kind-tag";
 import { PartyBar } from "@/components/party-bar";
@@ -20,6 +21,7 @@ export function StateVoteView({ vote: v }: { vote: StateVotePage }) {
   });
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
+      <LevelSync level="state" />
       <Link href={`/bills/${slugOf(v.bill.id)}`} className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">
         <span aria-hidden className="text-[20px] leading-none">‹</span> {v.bill.identifier}
       </Link>

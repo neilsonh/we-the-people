@@ -7,10 +7,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import type { SeatPerson } from "@/lib/load-people";
-import { ordinal, percent, STATE_NAMES } from "@/lib/people";
+import { ordinal, percent, STATE_NAMES, type Level } from "@/lib/people";
 
-type Layer = "house" | "senate";
-type Selected = { layer: Layer; key: string; state: string; district: number | null };
+type Layer = "house" | "senate" | "upper" | "lower";
+type Selected = { layer: Layer; chamber: string; key: string; state: string; district: number | null; code: string | null; name: string | null };
+
+const LAYERS: Record<Level, [Layer, Layer]> = { federal: ["house", "senate"], state: ["lower", "upper"] };
+const LABELS: Record<Layer, string> = { house: "House", senate: "Senate", lower: "House", upper: "Senate" };
+const SPLIT = "#8c6fc0";
+const VACANT = "#dedee3";
 
 const CONTIGUOUS: [[number, number], [number, number]] = [
   [-125, 24.3],
@@ -28,17 +33,19 @@ function palette() {
     dem: read("--color-dem"),
     rep: read("--color-rep"),
     ind: read("--color-ind"),
-    split: "#8c6fc0",
+    oth: read("--color-oth"),
+    split: SPLIT,
     empty: read("--color-fill") || "#d8d8dc",
   };
 }
 
 function fillColor(layer: Layer, c: ReturnType<typeof palette>): ExpressionSpecification {
-  if (layer === "house") return ["match", ["get", "party"], "R", c.rep, "D", c.dem, "I", c.ind, "#dedee3"];
+  if (layer === "house") return ["match", ["get", "party"], "R", c.rep, "D", c.dem, "I", c.ind, VACANT];
+  if (layer !== "senate") return ["match", ["get", "party"], "R", c.rep, "D", c.dem, "I", c.ind, "O", c.oth, "S", c.split, VACANT];
   return ["match", ["get", "party"], "RR", c.rep, "DD", c.dem, "DR", c.split, "#a9a9b0"];
 }
 
-function style(layer: Layer, origin: string): StyleSpecification {
+function style(level: Level, layer: Layer, origin: string): StyleSpecification {
   const c = palette();
   const source = (name: Layer) => ({
     type: "vector" as const,
@@ -49,10 +56,10 @@ function style(layer: Layer, origin: string): StyleSpecification {
   });
   return {
     version: 8,
-    sources: { house: source("house"), senate: source("senate") },
+    sources: Object.fromEntries([...new Set<Layer>([...LAYERS[level], "senate"])].map((name) => [name, source(name)])),
     layers: [
       { id: "background", type: "background", paint: { "background-color": c.bg } },
-      ...(["house", "senate"] as Layer[]).flatMap((name) => [
+      ...LAYERS[level].flatMap((name) => [
         {
           id: `${name}-fill`,
           type: "fill" as const,
@@ -101,6 +108,7 @@ function style(layer: Layer, origin: string): StyleSpecification {
 
 function seatTitle(selected: Selected) {
   const state = STATE_NAMES[selected.state] ?? selected.state;
+  if (selected.code !== null) return selected.name ?? state;
   if (selected.layer === "senate") return state;
   return selected.district === 0 ? `${state} at-large` : `${state} ${ordinal(selected.district ?? 0)} District`;
 }
@@ -110,8 +118,9 @@ function Sheet({ selected, onClose }: { selected: Selected; onClose: () => void 
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const query = new URLSearchParams({ layer: selected.layer, state: selected.state });
+    const query = new URLSearchParams({ layer: selected.chamber, state: selected.state });
     if (selected.district !== null) query.set("district", String(selected.district));
+    if (selected.code !== null) query.set("code", selected.code);
     const controller = new AbortController();
     fetch(`/api/seat?${query}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -124,7 +133,9 @@ function Sheet({ selected, onClose }: { selected: Selected; onClose: () => void 
     <div className="sheet glass pointer-events-auto w-full max-w-md rounded-[var(--radius-card)] border border-line p-4 shadow-[0_12px_40px_rgb(0_0_0/0.18)]">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[13px] font-medium text-ink-muted">{selected.layer === "senate" ? "Senators" : "Representative"}</p>
+          <p className="text-[13px] font-medium text-ink-muted">
+            {selected.code !== null ? (STATE_NAMES[selected.state] ?? selected.state) : selected.layer === "senate" ? "Senators" : "Representative"}
+          </p>
           <h2 className="font-display text-[20px] font-semibold tracking-tight">{seatTitle(selected)}</h2>
         </div>
         <button
@@ -148,7 +159,9 @@ function Sheet({ selected, onClose }: { selected: Selected; onClose: () => void 
               </div>
             </div>
           ))}
-        {people?.length === 0 && <p className="py-3 text-[15px] text-ink-muted">This seat is vacant.</p>}
+        {people?.length === 0 && (
+          <p className="py-3 text-[15px] text-ink-muted">{selected.code !== null ? "No one is listed for this district." : "This seat is vacant."}</p>
+        )}
         {people?.map((p) => (
           <Link key={p.personId} href={`/people/${p.personId}`} className="press flex items-center gap-3 rounded-[14px] bg-surface p-3">
             <PersonPhoto name={p.name} photos={p.photos} party={p.party} size={48} />
@@ -168,10 +181,10 @@ function Sheet({ selected, onClose }: { selected: Selected; onClose: () => void 
   );
 }
 
-export function DistrictMap() {
+export function DistrictMap({ level }: { level: Level }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
-  const [layer, setLayer] = useState<Layer>("house");
+  const [layer, setLayer] = useState<Layer>(LAYERS[level][0]);
   const [selected, setSelected] = useState<Selected | null>(null);
   const layerRef = useRef(layer);
   const selectedRef = useRef<Selected | null>(null);
@@ -190,7 +203,7 @@ export function DistrictMap() {
     maplibregl.prewarm();
     const m = new maplibregl.Map({
       container: box.current,
-      style: style(layerRef.current, window.location.origin),
+      style: style(level, layerRef.current, window.location.origin),
       bounds: CONTIGUOUS,
       fitBoundsOptions: { padding: 24 },
       renderWorldCopies: false,
@@ -207,15 +220,18 @@ export function DistrictMap() {
     const onClick = (event: maplibregl.MapMouseEvent & { features?: MapGeoJSONFeature[] }) => {
       const feature = event.features?.[0];
       if (!feature) return;
-      const props = feature.properties as { key: string; state: string; district?: number };
+      const props = feature.properties as { key: string; state: string; district?: number; code?: string; name?: string; chamber?: string };
       select({
         layer: layerRef.current,
+        chamber: props.chamber ?? layerRef.current,
         key: props.key,
         state: props.state,
         district: layerRef.current === "house" ? Number(props.district ?? 0) : null,
+        code: level === "state" ? String(props.code ?? "") : null,
+        name: props.name ?? null,
       });
     };
-    for (const name of ["house", "senate"] as Layer[]) {
+    for (const name of LAYERS[level]) {
       m.on("click", `${name}-fill`, onClick);
       m.on("mouseenter", `${name}-fill`, () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", `${name}-fill`, () => (m.getCanvas().style.cursor = ""));
@@ -223,7 +239,7 @@ export function DistrictMap() {
 
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
     const restyle = () => {
-      m.setStyle(style(layerRef.current, window.location.origin));
+      m.setStyle(style(level, layerRef.current, window.location.origin));
       m.once("styledata", () => select(selectedRef.current));
     };
     scheme.addEventListener("change", restyle);
@@ -232,7 +248,7 @@ export function DistrictMap() {
       m.remove();
       map.current = null;
     };
-  }, [select]);
+  }, [select, level]);
 
   const switchLayer = (next: Layer) => {
     layerRef.current = next;
@@ -240,13 +256,22 @@ export function DistrictMap() {
     select(null);
     const m = map.current;
     if (!m) return;
-    for (const name of ["house", "senate"] as Layer[]) {
+    for (const name of LAYERS[level]) {
       for (const part of ["fill", "line"]) m.setLayoutProperty(`${name}-${part}`, "visibility", name === next ? "visible" : "none");
     }
   };
 
   const legend =
-    layer === "house"
+    level === "state"
+      ? [
+          ["bg-rep", "Republican"],
+          ["bg-dem", "Democrat"],
+          ["bg-ind", "Independent"],
+          ["bg-oth", "Another party"],
+          ["bg-[#8c6fc0]", "Shared by both parties"],
+          ["bg-[#dedee3]", "No one listed"],
+        ]
+      : layer === "house"
       ? [
           ["bg-rep", "Republican"],
           ["bg-dem", "Democrat"],
@@ -261,11 +286,11 @@ export function DistrictMap() {
         ];
 
   return (
-    <div className="relative h-[100dvh] w-full md:h-[calc(100dvh-3.5rem)]">
+    <div className="relative h-full w-full md:h-[calc(100dvh-3.5rem)]">
       <div ref={box} className="h-full w-full" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-4 pt-[max(env(safe-area-inset-top),16px)] md:p-6">
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-2 p-4 md:p-6">
         <div className="glass pointer-events-auto flex self-start rounded-full border border-line p-1 shadow-[0_4px_20px_rgb(0_0_0/0.1)]" role="tablist" aria-label="Map layer">
-          {(["house", "senate"] as Layer[]).map((name) => (
+          {LAYERS[level].map((name) => (
             <button
               key={name}
               role="tab"
@@ -276,7 +301,7 @@ export function DistrictMap() {
                 layer === name ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-ink-muted"
               }`}
             >
-              {name === "house" ? "House" : "Senate"}
+              {LABELS[name]}
             </button>
           ))}
         </div>

@@ -21,6 +21,7 @@ collector/            pulls the data into Postgres
   state/              state governments, all 50 states, DC and Puerto Rico
     people/           state legislators and statewide officials
     bills/            state bills, sponsors, actions and votes
+    districts/        map outlines for every state senate and house district
   people/             one permanent ID per person across Congress and the states, and every ID other sites use for them
 packages/scraper/     the only code that makes web requests
 packages/house-disclosures/  reads House disclosure PDFs

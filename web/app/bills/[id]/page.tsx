@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -164,6 +165,7 @@ export default async function BillPage({ params }: { params: Params }) {
   const moreActions = bill.actions.slice(8);
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
+      <LevelSync level="federal" />
       {bill.sponsor && (
         <Link
           href={`/people/${bill.sponsor.personId}`}

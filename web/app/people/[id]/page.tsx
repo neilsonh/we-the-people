@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { ListChanged } from "@/components/list-changed";
 import { PersonPhoto } from "@/components/person-photo";
 import { SeatMap } from "@/components/seat-map";
 import { StatTile } from "@/components/stat-tile";
-import { loadSeatShape } from "@/lib/load-shape";
+import { loadSeatShape, loadStateSeatShape } from "@/lib/load-shape";
 import { committeeName, committeeRole } from "@/lib/committees";
 import { loadStateRecord } from "@/lib/load-state-bills";
 import { loadStateSeats, type StateSeatOn } from "@/lib/load-state-committees";
@@ -341,12 +342,12 @@ export default async function PersonPage({ params }: { params: Params }) {
     federal ? loadCommittees(federal.bioguideId) : [],
     state ? loadStateSeats(person.personId) : [],
     state ? loadStateRecord(person.personId) : { bills: 0, primary: 0, votes: 0 },
-    person.level === "federal" ? loadSeatShape(person.state, seatDistrict).catch(() => null) : null,
+    (person.level === "federal" ? loadSeatShape(person.state, seatDistrict) : loadStateSeatShape(person.personId)).catch(() => null),
   ]);
-  const back = person.level === "state" ? "/people?level=state" : "/people";
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
-      <Link href={back} className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">
+      <LevelSync level={person.level} />
+      <Link href="/people" className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink">
         <span aria-hidden className="text-[20px] leading-none">‹</span> People
       </Link>
 

@@ -1,3 +1,4 @@
+import { LevelSync } from "@/components/level";
 import Link from "next/link";
 import { Pill } from "@/components/kind-tag";
 import { PARTY_TEXT, PartyBar } from "@/components/party-bar";
@@ -192,6 +193,7 @@ export function StateBill({ bill }: { bill: StateBillPage }) {
   const documents = bill.files.filter((f) => f.kind !== "version");
   return (
     <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
+      <LevelSync level="state" />
       <Link
         href={`/bills?state=${bill.state}&session=${encodeURIComponent(bill.session)}`}
         className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink"
