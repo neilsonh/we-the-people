@@ -20,6 +20,7 @@ collector/            pulls the data into Postgres
     districts/        Census facts and map outlines for every House district and state
   state/              state governments, all 50 states, DC and Puerto Rico
     people/           state legislators and statewide officials
+    bills/            state bills, sponsors, actions and votes
   people/             one permanent ID per person across Congress and the states, and every ID other sites use for them
 packages/scraper/     the only code that makes web requests
 packages/house-disclosures/  reads House disclosure PDFs

@@ -3,6 +3,7 @@ import { ListChanged } from "@/components/list-changed";
 import { PartyBar, PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
 import { LevelSwitch, RegisterControls } from "@/components/register-controls";
+import { StateBillsLink } from "@/components/state-bills-link";
 import { loadRegister, type Breakdown } from "@/lib/load-people";
 import { officeLabel, STATE_NAMES, type Level, type Party, type Person } from "@/lib/people";
 
@@ -100,6 +101,12 @@ export default async function Register({ searchParams }: { searchParams: Search 
       {data.listChangedOn && (
         <div className="mt-1">
           <ListChanged state={filters.state} changedOn={data.listChangedOn} list="legislators" />
+        </div>
+      )}
+
+      {level === "state" && filters.state && (
+        <div className="mt-3">
+          <StateBillsLink state={filters.state} />
         </div>
       )}
 

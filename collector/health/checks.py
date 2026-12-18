@@ -62,6 +62,17 @@ CHECKS = (
         " FROM state_committees WHERE active = 1",
     ),
     (
+        "states with no bills",
+        0.0,
+        "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) END, 52 FROM state_bills",
+    ),
+    (
+        "state sessions waiting to be read",
+        0.2,
+        "SELECT COUNT(*) FILTER (WHERE loaded_updated_at IS DISTINCT FROM file_updated_at), GREATEST(COUNT(*), 1)"
+        " FROM state_sessions WHERE loaded_updated_at IS NOT NULL",
+    ),
+    (
         "states with no governor in office",
         0.04,
         "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) FILTER (WHERE title IN ('Governor', 'Mayor')) END, 52"

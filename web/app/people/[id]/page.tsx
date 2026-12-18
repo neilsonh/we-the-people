@@ -9,6 +9,7 @@ import { SeatMap } from "@/components/seat-map";
 import { StatTile } from "@/components/stat-tile";
 import { loadSeatShape } from "@/lib/load-shape";
 import { committeeName, committeeRole } from "@/lib/committees";
+import { loadStateRecord } from "@/lib/load-state-bills";
 import { loadStateSeats, type StateSeatOn } from "@/lib/load-state-committees";
 import { loadCommittees, type Committee } from "@/lib/load-member";
 import { loadPerson, type FederalDetail, type StateDetail } from "@/lib/load-people";
@@ -267,13 +268,38 @@ function StateCommittees({ seats, home }: { seats: StateSeatOn[]; home: string }
   );
 }
 
-function StateRecord({ state, home, seats }: { state: StateDetail; home: string; seats: StateSeatOn[] }) {
+function StateRecord({
+  state,
+  home,
+  seats,
+  record,
+  base,
+}: {
+  state: StateDetail;
+  home: string;
+  seats: StateSeatOn[];
+  record: { bills: number; primary: number; votes: number };
+  base: string;
+}) {
   const websites = state.links.filter((l) => l.kind === "website").slice(0, 1);
   const others = state.links.filter((l) => l.kind !== "website" && LINK_NAMES[l.kind]);
   const seen = new Set<string>();
   const links = [...websites, ...others].filter((l) => !seen.has(l.kind) && seen.add(l.kind));
   return (
     <>
+      {record.bills + record.votes > 0 && (
+        <Section title="In the legislature">
+          <div className="grid grid-cols-2 gap-3">
+            <StatTile
+              label="Bills and resolutions"
+              value={count(record.bills)}
+              detail={`${count(record.primary)} as lead sponsor`}
+              href={record.bills ? `${base}/bills` : undefined}
+            />
+            <StatTile label="Recorded votes" value={count(record.votes)} href={record.votes ? `${base}/votes` : undefined} />
+          </div>
+        </Section>
+      )}
       <StateCommittees seats={seats} home={home} />
       <Contact
         rows={[
@@ -311,9 +337,10 @@ export default async function PersonPage({ params }: { params: Params }) {
   if (!page) notFound();
   const { person, offices, federal, state } = page;
   const seatDistrict = person.chamber === "house" ? Number(person.district ?? 0) : null;
-  const [committees, stateSeats, shape] = await Promise.all([
+  const [committees, stateSeats, stateRecord, shape] = await Promise.all([
     federal ? loadCommittees(federal.bioguideId) : [],
     state ? loadStateSeats(person.personId) : [],
+    state ? loadStateRecord(person.personId) : { bills: 0, primary: 0, votes: 0 },
     person.level === "federal" ? loadSeatShape(person.state, seatDistrict).catch(() => null) : null,
   ]);
   const back = person.level === "state" ? "/people?level=state" : "/people";
@@ -352,7 +379,7 @@ export default async function PersonPage({ params }: { params: Params }) {
       )}
 
       {federal && <FederalRecord federal={federal} chamber={person.chamber} base={`/people/${person.personId}`} committees={committees} person={person} />}
-      {state && <StateRecord state={state} home={person.state} seats={stateSeats} />}
+      {state && <StateRecord state={state} home={person.state} seats={stateSeats} record={stateRecord} base={`/people/${person.personId}`} />}
     </main>
   );
 }

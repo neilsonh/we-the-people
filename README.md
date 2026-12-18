@@ -65,6 +65,7 @@ Everything shown comes straight from official records. Nothing is summarized or 
 | Source | What it gives us |
 |---|---|
 | [Open States](https://github.com/openstates/people) | Every sitting state legislator in all 50 states, DC and Puerto Rico, plus governors and other statewide officials: party, chamber, district, term dates, photo, email, capitol and district offices and phones, website, social accounts and their Ballotpedia, Wikipedia and Vote Smart pages; and every committee in each legislature with its members and their roles |
+| [Open States session files](https://open.pluralpolicy.com/data/session-csv/) | Every bill and resolution in each state legislature's sessions of the last two years: title, sponsors, every action taken, the state's own summary where it publishes one, links to the text, and every recorded vote with how each legislator voted |
 
 ## License
 

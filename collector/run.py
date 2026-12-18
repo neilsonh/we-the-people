@@ -13,6 +13,7 @@ import federal.members.jobs
 import federal.votes.jobs
 import federal.why.jobs
 import people.jobs
+import state.bills.jobs
 import state.people.jobs
 from core import backup
 from core.db import WEB_READER, connect, grant_reader, now
@@ -24,6 +25,7 @@ BILL_BUDGET = 4000
 WHY_MINUTES = 45
 HEARING_MINUTES = 30
 LOBBYING_MINUTES = 30
+STATE_BILL_MINUTES = 60
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
@@ -82,6 +84,8 @@ def main(argv=None):
     sub.add_parser("campaigns", help="campaign money from FEC bulk files: totals, PACs, PAC gifts to candidates")
     sub.add_parser("districts", help="Census facts for every House district and state (ACS 5-year profile)")
     sub.add_parser("states", help="every sitting state legislator in all 50 states, DC and Puerto Rico (Open States)")
+    sb = sub.add_parser("state-bills", help="state bills, sponsors, actions and votes (Open States session files)")
+    sb.add_argument("--minutes", type=int, default=240)
     sub.add_parser("people", help="give everyone one permanent ID across Congress and the states, from IDs they share")
     m = sub.add_parser(
         "merge-people", help="merge two permanent IDs found to be the same person; the old one keeps resolving"
@@ -114,6 +118,8 @@ def main(argv=None):
         return job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
     if args.cmd == "states":
         return job(conn, "states", lambda: state.people.jobs.states_job(conn))
+    if args.cmd == "state-bills":
+        return job(conn, "state-bills", lambda: state.bills.jobs.state_bills_job(conn, time.time() + args.minutes * 60))
     if args.cmd == "people":
         return job(conn, "people", lambda: people.jobs.people_job(conn))
     if args.cmd == "merge-people":
@@ -224,6 +230,11 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
     status |= job(conn, "district-shapes", lambda: federal.districts.jobs.shapes_job(conn))
     status |= job(conn, "states", lambda: state.people.jobs.states_job(conn))
+    status |= job(
+        conn,
+        "state-bills",
+        lambda: state.bills.jobs.state_bills_job(conn, min(deadline, time.time() + STATE_BILL_MINUTES * 60)),
+    )
     status |= job(conn, "people", lambda: people.jobs.people_job(conn))
     status |= job(conn, "why", lambda: federal.why.jobs.why_job(conn, min(deadline, time.time() + WHY_MINUTES * 60)))
     status |= job(conn, "backup", backup.run)

@@ -16,6 +16,10 @@ export function shortDate(date: string | null) {
   return date ? onDay(date, { month: "short", day: "numeric" }) : "";
 }
 
+export function longDate(date: string | null) {
+  return date ? onDay(date, { month: "short", day: "numeric", year: "numeric" }) : null;
+}
+
 export function weekday(date: string) {
   return onDay(date, { weekday: "long", month: "long", day: "numeric" });
 }

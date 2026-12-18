@@ -30,6 +30,8 @@ def status(conn):
         "state_people",
         "state_committees",
         "state_committee_members",
+        "state_bills",
+        "state_votes",
         "people",
         "person_ids",
     ):
