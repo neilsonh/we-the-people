@@ -23,6 +23,7 @@ TOPICS = (
     "federal/lobbying",
     "federal/campaigns",
     "federal/districts",
+    "federal/rules",
     "state/people",
     "state/bills",
     "state/districts",

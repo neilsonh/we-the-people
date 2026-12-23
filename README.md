@@ -60,6 +60,12 @@ Everything shown comes straight from official records. Nothing is summarized or 
 | [Census Data API](https://www.census.gov/data/developers/data-sets/acs-5year.html) | The American Community Survey 5-year profile for every House district and state: population, age, race and ethnicity, income, poverty, jobs, education, veterans, housing and health insurance (1,084 figures each), matched to each member's district or, for senators, their state |
 | [Census TIGERweb](https://tigerweb.geo.census.gov/tigerwebmain/TIGERweb_main.html) | The outline of every House district for the current Congress and, once drawn, the next one, and of every state senate and state house district, stored as map shapes |
 
+### Federal agencies and the President
+
+| Source | What it gives us |
+|---|---|
+| [Federal Register](https://www.federalregister.gov/developers/documentation/api/v1) | Every proposed rule, final rule and presidential document (executive orders, proclamations, memoranda) published since January 1, 2025: title, summary, the agencies behind it, publication, comment-deadline and effective dates, whether it is marked significant, docket numbers, the regulation number (RIN) that ties a proposed rule to its final rule, the parts of the Code of Federal Regulations it changes, and links to the full text and the comment page. Plus the list of every federal agency and its parent department |
+
 ### State governments
 
 | Source | What it gives us |

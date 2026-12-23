@@ -7,7 +7,7 @@ collector/            pulls the data into Postgres
   run.py              the commands; only calls each subject's jobs.py
   core/               shared plumbing (database, downloads, settings, backup); no subject code
   health/             data checks and the status report
-  federal/            Congress
+  federal/            Congress, federal agencies and the President
     members/          people, terms, committees
     votes/            roll calls and each member's vote
     bills/            bills, actions, cosponsors, amendments
@@ -18,6 +18,7 @@ collector/            pulls the data into Postgres
     lobbying/         lobbying reports, the bills they name, lobbyists' donations
     campaigns/        campaign money: totals, PACs, PAC gifts to candidates (FEC)
     districts/        Census facts and map outlines for every House district and state
+    rules/            agency rules: proposed and final rules and presidential documents (Federal Register)
   state/              state governments, all 50 states, DC and Puerto Rico
     people/           state legislators and statewide officials
     bills/            state bills, sponsors, actions and votes
