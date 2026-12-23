@@ -10,6 +10,7 @@ import federal.floor.jobs
 import federal.hearings.jobs
 import federal.lobbying.jobs
 import federal.members.jobs
+import federal.rules.jobs
 import federal.votes.jobs
 import federal.why.jobs
 import people.jobs
@@ -84,6 +85,10 @@ def main(argv=None):
     lb.add_argument("--minutes", type=int, default=30)
     sub.add_parser("campaigns", help="campaign money from FEC bulk files: totals, PACs, PAC gifts to candidates")
     sub.add_parser("districts", help="Census facts for every House district and state (ACS 5-year profile)")
+    fr = sub.add_parser(
+        "federal-rules", help="proposed rules, final rules and presidential documents (Federal Register)"
+    )
+    fr.add_argument("--backfill", action="store_true", help="load everything from 2025-01-01, not just recent days")
     sub.add_parser("states", help="every sitting state legislator in all 50 states, DC and Puerto Rico (Open States)")
     sb = sub.add_parser("state-bills", help="state bills, sponsors, actions and votes (Open States session files)")
     sb.add_argument("--minutes", type=int, default=240)
@@ -118,6 +123,8 @@ def main(argv=None):
         return job(conn, "campaigns", lambda: federal.campaigns.jobs.campaigns_job(conn))
     if args.cmd == "districts":
         return job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
+    if args.cmd == "federal-rules":
+        return job(conn, "federal-rules", lambda: federal.rules.jobs.federal_rules_job(conn, backfill=args.backfill))
     if args.cmd == "states":
         return job(conn, "states", lambda: state.people.jobs.states_job(conn))
     if args.cmd == "state-bills":
@@ -233,6 +240,7 @@ def daily(conn, minutes, bill_budget):
     status |= job(conn, "campaigns", lambda: federal.campaigns.jobs.campaigns_job(conn))
     status |= job(conn, "districts", lambda: federal.districts.jobs.districts_job(conn))
     status |= job(conn, "district-shapes", lambda: federal.districts.jobs.shapes_job(conn))
+    status |= job(conn, "federal-rules", lambda: federal.rules.jobs.federal_rules_job(conn))
     status |= job(conn, "states", lambda: state.people.jobs.states_job(conn))
     status |= job(
         conn,
