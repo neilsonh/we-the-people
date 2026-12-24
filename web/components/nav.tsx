@@ -6,11 +6,11 @@ import { Suspense } from "react";
 import { LevelSwitch, useLevel } from "@/components/level";
 import type { Level } from "@/lib/people";
 
-type Tab = { href: string; label: string; short?: string; active: (path: string) => boolean };
+type Tab = { href: string; label: string; active: (path: string) => boolean };
 
 const under = (root: string) => (path: string) => path.startsWith(root);
 const PEOPLE: Tab = { href: "/people", label: "People", active: under("/people") };
-const COMMITTEES: Tab = { href: "/committees", label: "Committees", active: under("/committees") };
+const RULES: Tab = { href: "/rules", label: "Rules", active: under("/rules") };
 const LEADERBOARDS: Tab = { href: "/leaderboards", label: "Leaderboards", active: under("/leaderboards") };
 const MAP: Tab = { href: "/map", label: "Map", active: under("/map") };
 
@@ -18,7 +18,7 @@ const TABS: Record<Level, Tab[]> = {
   federal: [
     { href: "/", label: "Now", active: (path) => path === "/" || path.startsWith("/bills") || path.startsWith("/lobbying") },
     PEOPLE,
-    COMMITTEES,
+    RULES,
     LEADERBOARDS,
     MAP,
   ],
@@ -26,8 +26,7 @@ const TABS: Record<Level, Tab[]> = {
     { href: "/", label: "Now", active: (path) => path === "/" },
     { href: "/bills", label: "Bills", active: under("/bills") },
     PEOPLE,
-    COMMITTEES,
-    { ...LEADERBOARDS, short: "Leaders" },
+    LEADERBOARDS,
     MAP,
   ],
 };
@@ -42,18 +41,11 @@ function Tabs({ path, level }: { path: string; level: Level }) {
             key={tab.href}
             href={tab.href}
             aria-current={on ? "page" : undefined}
-            className={`press whitespace-nowrap rounded-full py-1.5 text-[13px] font-medium md:px-5 md:text-[15px] ${TABS[level].length > 5 ? "px-[7px] min-[380px]:px-2.5" : "px-2 min-[380px]:px-2.5"} ${
+            className={`press whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] font-medium min-[380px]:px-2.5 md:px-5 md:text-[15px] ${
               on ? "bg-surface text-ink shadow-[0_1px_3px_rgb(0_0_0/0.12)]" : "text-ink-muted hover:text-ink"
             }`}
           >
-            {tab.short ? (
-              <>
-                <span className="md:hidden">{tab.short}</span>
-                <span className="hidden md:inline">{tab.label}</span>
-              </>
-            ) : (
-              tab.label
-            )}
+            {tab.label}
           </Link>
         );
       })}
