@@ -12,6 +12,8 @@ test("sections that exist at one level only send you to the other level's front 
   assert.equal(levelHome("/", "state"), "/");
   assert.equal(levelHome("/leaderboards", "state"), "/leaderboards");
   assert.equal(levelHome("/lobbying/firms/12", "state"), "/");
+  assert.equal(levelHome("/rules/2026-26074", "state"), "/");
+  assert.equal(levelHome("/rules", "federal"), "/rules");
   assert.equal(levelHome("/bills/1234", "federal"), "/");
   assert.equal(levelHome("/bills", "state"), "/bills");
 });
