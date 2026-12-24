@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fitSize } from "@/lib/fit";
 
 export function StatTile({
   label,
@@ -21,7 +22,7 @@ export function StatTile({
         {label}
         {href && <span aria-hidden className="text-[17px] leading-none text-ink-faint">›</span>}
       </p>
-      <p className="tabular mt-2 font-display text-[30px] font-semibold leading-none tracking-tight">
+      <p className="tabular mt-2 font-display text-[30px] font-semibold leading-none tracking-tight" style={value ? { fontSize: fitSize(value, 30) } : undefined}>
         {value ?? <span className="text-ink-faint">—</span>}
       </p>
       {meter && (
@@ -38,7 +39,7 @@ export function StatTile({
       {detail && <p className="tabular mt-auto pt-3 text-[13px] leading-snug text-ink-faint">{detail}</p>}
     </>
   );
-  const className = "card flex min-h-[132px] flex-col p-5";
+  const className = "card @container flex min-h-[132px] flex-col p-5";
   return href ? (
     <Link href={href} className={`${className} press transition-colors duration-150 hover:bg-raised`}>
       {body}
