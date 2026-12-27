@@ -1,13 +1,14 @@
 import { LevelSync } from "@/components/level";
 import Link from "next/link";
 import { Pill } from "@/components/kind-tag";
-import { PARTY_TEXT, PartyBar } from "@/components/party-bar";
+import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
-import { Section } from "@/components/subpage";
+import { BillLayout, Documents, Dropdown, Timeline, WhatItDoes } from "@/components/bill-layout";
 import { longDate, plural, shortDate } from "@/lib/format";
 import type { StateBillPage, StateBillRow, StatePersonRef, StateVote } from "@/lib/load-state-bills";
+import { splitSummary } from "@/lib/summary";
 import { seatLabel, STATE_NAMES, stateChamber, type Party } from "@/lib/people";
-import { isStateResolution, kindLabel, lawDate, signer, slugOf, stateOutcome, vetoStands, type StateDates } from "@/lib/state-bills";
+import { hasOneChamber, isStateResolution, kindLabel, lawDate, signer, slugOf, stateOutcome, vetoStands, type StateDates } from "@/lib/state-bills";
 
 const SUMMARY_NOTE = /summary|synopsis|digest|description|abstract/i;
 
@@ -50,13 +51,13 @@ export function StateBillItem({ bill: b, note }: { bill: StateBillRow; note?: st
   );
 }
 
-function Progress({ bill }: { bill: StateBillPage }) {
+function stepsOf(bill: StateBillPage) {
   const verb = isStateResolution(bill.kind) ? "Adopted by the" : "Passed the";
   const one = bill.chamber === "legislature" || bill.passedLegislature;
   const lower: [string, string | null] = [`${verb} ${stateChamber(bill.state, "lower")}`, bill.passedLower];
   const upper: [string, string | null] = [`${verb} ${stateChamber(bill.state, "upper")}`, bill.passedUpper];
   const chambers: [string, string | null][] = one
-    ? [[`${verb} ${stateChamber(bill.state, "legislature")}`, bill.passedLegislature]]
+    ? [[hasOneChamber(bill.state) ? `${verb} ${stateChamber(bill.state, "legislature")}` : verb.split(" ")[0], bill.passedLegislature]]
     : bill.chamber === "upper"
       ? [upper, lower]
       : [lower, upper];
@@ -64,22 +65,7 @@ function Progress({ bill }: { bill: StateBillPage }) {
   if (vetoStands(bill)) steps.push(["Vetoed", bill.vetoed]);
   else if (!isStateResolution(bill.kind) || lawDate(bill))
     steps.push([bill.becameLaw ? "Became law" : `Signed by the ${signer(bill.state)}`, lawDate(bill)]);
-  const last = steps.findLastIndex(([, date]) => date);
-  return (
-    <ol className="card grid gap-0 p-5" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
-      {steps.map(([label, date], i) => {
-        const done = Boolean(date);
-        return (
-          <li key={label} className="relative flex flex-col items-center text-center">
-            {i > 0 && <span className={`absolute right-1/2 top-[7px] h-[2px] w-full ${i <= last ? "bg-ink" : "bg-fill"}`} aria-hidden />}
-            <span className={`relative z-10 h-4 w-4 rounded-full border-2 ${done ? "border-ink bg-ink" : "border-ink-faint bg-surface"}`} />
-            <span className={`mt-2 text-[12px] font-semibold leading-tight md:text-[13px] ${done ? "text-ink" : "text-ink-faint"}`}>{label}</span>
-            <span className="tabular mt-0.5 text-[11px] text-ink-muted md:text-[12px]">{longDate(date) ?? "—"}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
+  return steps;
 }
 
 export function StatePersonRow({ person: p, state, right }: { person: StatePersonRef; state: string; right?: React.ReactNode }) {
@@ -163,192 +149,142 @@ function VoteCard({ vote: v, bill }: { vote: StateVote; bill: StateBillPage }) {
   );
 }
 
-function Actions({ actions, state }: { actions: StateBillPage["actions"]; state: string }) {
-  return (
-    <ol className="space-y-3">
-      {actions.map((a, i) => (
-        <li key={i} className="flex gap-4 text-[14px]">
-          <span className="tabular w-24 shrink-0 text-ink-muted">{longDate(a.date)}</span>
-          <span className="min-w-0 leading-snug">
-            {a.text}
-            {a.chamber && a.chamber !== "legislature" && <span className="text-ink-faint"> · {stateChamber(state, a.chamber)}</span>}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 export function StateBill({ bill }: { bill: StateBillPage }) {
   const place = STATE_NAMES[bill.state] ?? bill.state;
-  const primary = bill.sponsors.filter((s) => s.primary);
-  const others = bill.sponsors.filter((s) => !s.primary);
-  const byParty = bill.sponsors.reduce<Partial<Record<Party, number>>>((acc, s) => (s.party ? { ...acc, [s.party]: (acc[s.party] ?? 0) + 1 } : acc), {});
+  const marked = bill.sponsors.some((s) => s.primary);
+  const leads = marked ? bill.sponsors.filter((s) => s.primary) : bill.sponsors;
+  const others = marked ? bill.sponsors.filter((s) => !s.primary) : [];
+  const people = (list: typeof bill.sponsors) => (
+    <ul className="divide-y divide-line">
+      {list.map((s, i) => (
+        <li key={i}>
+          <StatePersonRow person={s} state={bill.state} />
+        </li>
+      ))}
+    </ul>
+  );
+  const byParty = others.reduce<Partial<Record<Party, number>>>((acc, s) => (s.party ? { ...acc, [s.party]: (acc[s.party] ?? 0) + 1 } : acc), {});
   const summary = bill.abstract && SUMMARY_NOTE.test(bill.abstractNote ?? "") && bill.abstract.toLowerCase() !== bill.title.toLowerCase() ? bill.abstract : null;
   const shownVotes = bill.votes.slice(0, 6);
   const moreVotes = bill.votes.slice(6);
-  const shownActions = bill.actions.slice(0, 8);
-  const moreActions = bill.actions.slice(8);
   const texts = bill.files.filter((f) => f.kind === "version");
+  const latestText = texts.reduce<(typeof texts)[number] | null>((best, f) => (best && (best.date ?? "") > (f.date ?? "") ? best : f), null);
   const documents = bill.files.filter((f) => f.kind !== "version");
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-32 pt-4 md:px-8 md:pb-20 md:pt-8">
+    <>
       <LevelSync level="state" />
-      <Link
-        href={`/bills?state=${bill.state}&session=${encodeURIComponent(bill.session)}`}
-        className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink"
-      >
-        <span aria-hidden className="text-[20px] leading-none">‹</span> {place} bills
-      </Link>
-      <header className="mt-5">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="tabular text-[13px] font-semibold uppercase tracking-wide text-ink-muted">
-            {place} · {bill.identifier}
-          </span>
-          <StateStage state={bill.state} kind={bill.kind} dates={bill} />
-        </div>
-        <h1 className="mt-2 font-display text-[26px] font-bold leading-tight tracking-tight md:text-[32px]">{bill.title}</h1>
-        <p className="mt-2 text-[15px] text-ink-muted">
-          {kindLabel(bill.kind)} · {bill.sessionName}
-        </p>
-      </header>
-
-      <div className="mt-6">
-        <Progress bill={bill} />
-      </div>
-
-      {summary && (
-        <Section title="What it does" aside="The legislature’s own summary">
-          <div className="card p-5">
-            {summary.length <= 900 ? (
-              <p className="whitespace-pre-line text-[15px] leading-relaxed">{summary}</p>
-            ) : (
-              <details className="group">
-                <summary className="cursor-pointer list-none">
-                  <p className="line-clamp-6 whitespace-pre-line text-[15px] leading-relaxed group-open:hidden">{summary}</p>
-                  <span className="press mt-3 inline-block text-[14px] font-semibold group-open:hidden">Show the full summary</span>
-                  <span className="press hidden text-[14px] font-semibold group-open:inline">Hide the full summary</span>
-                </summary>
-                <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed">{summary}</p>
-              </details>
-            )}
-          </div>
-        </Section>
-      )}
-
-      {bill.sponsors.length > 0 && (
-        <Section title={bill.sponsors.length === 1 ? "Sponsor" : "Sponsors"} aside={bill.sponsors.length > 1 ? plural(bill.sponsors.length, "sponsor") : undefined}>
-          {bill.sponsors.filter((s) => s.party).length > 2 && (
-            <div className="card mb-3 p-5">
-              <PartyBar counts={byParty} />
+      <BillLayout
+        back={
+          <Link
+            href={`/bills?state=${bill.state}&session=${encodeURIComponent(bill.session)}`}
+            className="press inline-flex items-center gap-1 text-[15px] font-medium text-ink-muted hover:text-ink"
+          >
+            <span aria-hidden className="text-[20px] leading-none">‹</span> {place} bills
+          </Link>
+        }
+        header={
+          <>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="tabular text-[13px] font-semibold uppercase tracking-wide text-ink-muted">
+                {place} · {bill.identifier}
+              </span>
+              <StateStage state={bill.state} kind={bill.kind} dates={bill} />
             </div>
-          )}
-          <div className="card overflow-hidden">
-            <ul className="divide-y divide-line">
-              {(primary.length ? primary : others.slice(0, 5)).map((s, i) => (
-                <li key={i}>
-                  <StatePersonRow person={s} state={bill.state} right={s.primary ? <Pill tone="strong">Lead sponsor</Pill> : null} />
-                </li>
-              ))}
-            </ul>
-            {primary.length > 0 && others.length > 0 && (
-              <details className="group border-t border-line">
-                <summary className="cursor-pointer list-none px-5 py-3.5 text-[14px] font-semibold transition-colors duration-150 hover:bg-raised">
-                  <span className="group-open:hidden">Show {plural(others.length, "cosponsor")}</span>
-                  <span className="hidden group-open:inline">Hide cosponsors</span>
-                </summary>
-                <ul className="divide-y divide-line border-t border-line">
-                  {others.map((s, i) => (
-                    <li key={i}>
-                      <StatePersonRow person={s} state={bill.state} />
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-        </Section>
-      )}
-
-      {bill.votes.length > 0 && (
-        <Section title="Votes" aside={`${bill.votes.length} recorded`}>
-          <ul className="grid gap-3 md:grid-cols-2">
-            {shownVotes.map((v) => (
-              <VoteCard key={v.id} vote={v} bill={bill} />
-            ))}
-          </ul>
-          {moreVotes.length > 0 && (
-            <details className="group mt-3">
-              <summary className="press cursor-pointer list-none text-[14px] font-semibold">
-                <span className="group-open:hidden">Show {plural(moreVotes.length, "earlier vote")}</span>
-                <span className="hidden group-open:inline">Hide earlier votes</span>
-              </summary>
-              <ul className="mt-3 grid gap-3 md:grid-cols-2">
-                {moreVotes.map((v) => (
+            <h1 className="mt-2 font-display text-[26px] font-bold leading-tight tracking-tight md:text-[32px]">{bill.title}</h1>
+            <p className="mt-2 text-[15px] text-ink-muted">
+              {kindLabel(bill.kind)} · {bill.sessionName}
+            </p>
+            {bill.subjects.length > 0 && <p className="mt-2 text-[13px] text-ink-faint">{bill.subjects.slice(0, 20).join(" · ")}</p>}
+          </>
+        }
+        steps={stepsOf(bill)}
+        matching={null}
+        does={{
+          content: (
+            <WhatItDoes
+              sentence={null}
+              summary={summary ? splitSummary(summary) : null}
+              source="The legislature’s own summary"
+              fullText={latestText?.url ?? null}
+            />
+          ),
+        }}
+        sponsor={{
+          aside: leads.length > 1 ? plural(leads.length, "sponsor") : undefined,
+          content: leads.length > 0 && (
+            <div className="space-y-3">
+              <div className="card overflow-hidden">{people(leads.slice(0, 5))}</div>
+              {leads.length > 5 && (
+                <Dropdown show={`Show ${plural(leads.length - 5, "more sponsor")}`} hide="Hide sponsors">
+                  {people(leads.slice(5))}
+                </Dropdown>
+              )}
+            </div>
+          ),
+        }}
+        cosponsors={{
+          missing: bill.sponsors.length > 0 ? "None" : undefined,
+          aside: (["R", "D", "I", "O"] as Party[])
+            .filter((p) => byParty[p])
+            .map((p) => `${byParty[p]} ${p}`)
+            .join(" · "),
+          content: others.length > 0 && (
+            <Dropdown show={`Show ${plural(others.length, "cosponsor")}`} hide="Hide cosponsors">
+              {people(others)}
+            </Dropdown>
+          ),
+        }}
+        votes={{
+          aside: bill.votes.length > 0 ? `${bill.votes.length} recorded` : undefined,
+          content: bill.votes.length > 0 && (
+            <>
+              <ul className="grid gap-3 md:grid-cols-2">
+                {shownVotes.map((v) => (
                   <VoteCard key={v.id} vote={v} bill={bill} />
                 ))}
               </ul>
-            </details>
-          )}
-        </Section>
-      )}
-
-      {bill.actions.length > 0 && (
-        <Section title="Timeline" aside={plural(bill.actions.length, "action")}>
-          <div className="card p-5">
-            <Actions actions={shownActions} state={bill.state} />
-            {moreActions.length > 0 && (
-              <details className="group mt-3">
-                <summary className="press cursor-pointer list-none text-[14px] font-semibold">
-                  <span className="group-open:hidden">Show {plural(moreActions.length, "earlier action")}</span>
-                  <span className="hidden group-open:inline">Hide earlier actions</span>
-                </summary>
-                <div className="mt-3">
-                  <Actions actions={moreActions} state={bill.state} />
-                </div>
-              </details>
+              {moreVotes.length > 0 && (
+                <details className="group mt-3">
+                  <summary className="press cursor-pointer list-none text-[14px] font-semibold">
+                    <span className="group-open:hidden">Show {plural(moreVotes.length, "earlier vote")}</span>
+                    <span className="hidden group-open:inline">Hide earlier votes</span>
+                  </summary>
+                  <ul className="mt-3 grid gap-3 md:grid-cols-2">
+                    {moreVotes.map((v) => (
+                      <VoteCard key={v.id} vote={v} bill={bill} />
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </>
+          ),
+        }}
+        timeline={{
+          aside: bill.actions.length > 0 ? plural(bill.actions.length, "action") : undefined,
+          content: bill.actions.length > 0 && (
+            <Timeline
+              actions={bill.actions.map((a) => ({ date: a.date, text: a.text, note: a.chamber && a.chamber !== "legislature" ? stateChamber(bill.state, a.chamber) : null }))}
+            />
+          ),
+        }}
+        documents={{
+          content: bill.files.length > 0 && (
+            <Documents
+              files={[...texts.map((f) => ({ ...f, label: `Text: ${f.note ?? "Bill text"}` })), ...documents.map((f) => ({ ...f, label: f.note ?? "Document" }))].slice(0, 30)}
+            />
+          ),
+        }}
+        footer={
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+            <SourceDate updated={bill.updated} />
+            {bill.url && (
+              <a href={bill.url} className="press shrink-0 rounded-full border border-ink px-4 py-2 text-[14px] font-medium hover:bg-surface">
+            View on the legislature’s site ↗
+              </a>
             )}
           </div>
-        </Section>
-      )}
-
-      {bill.files.length > 0 && (
-        <Section title="Documents">
-          <ul className="card divide-y divide-line overflow-hidden">
-            {[...texts.map((f) => ({ ...f, label: `Text: ${f.note ?? "Bill text"}` })), ...documents.map((f) => ({ ...f, label: f.note ?? "Document" }))]
-              .slice(0, 30)
-              .map((f, i) => (
-                <li key={i}>
-                  <a href={f.url} className="flex items-center justify-between gap-3 px-5 py-3 text-[14px] transition-colors duration-150 hover:bg-raised">
-                    <span className="min-w-0 truncate">{f.label}</span>
-                    <span className="tabular shrink-0 text-[12px] text-ink-muted">{longDate(f.date)} ↗</span>
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </Section>
-      )}
-
-      {bill.subjects.length > 0 && (
-        <Section title="Subjects">
-          <div className="flex flex-wrap gap-2">
-            {bill.subjects.slice(0, 20).map((s) => (
-              <span key={s} className="rounded-full bg-fill px-3 py-1 text-[13px] font-medium">
-                {s}
-              </span>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      <div className="mt-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-        <SourceDate updated={bill.updated} />
-        {bill.url && (
-          <a href={bill.url} className="press shrink-0 rounded-full border border-ink px-4 py-2 text-[14px] font-medium hover:bg-surface">
-            View on the legislature’s site ↗
-          </a>
-        )}
-      </div>
-    </main>
+        }
+      />
+    </>
   );
 }

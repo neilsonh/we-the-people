@@ -31,6 +31,8 @@ test("each chamber is called what the state calls it", () => {
   assert.equal(stateOutcome("NH", "bill", { ...NONE, passedUpper: "2026-02-05" }).label, "Passed the Senate");
   assert.equal(stateOutcome("NE", "bill", { ...NONE, passedLegislature: "2026-02-05" }).label, "Passed the Legislature");
   assert.equal(stateOutcome("DC", "bill", { ...NONE, passedLegislature: "2026-02-05" }).label, "Passed the Council");
+  assert.equal(stateOutcome("UT", "resolution", { ...NONE, passedLegislature: "2026-02-05" }).label, "Adopted");
+  assert.equal(stateOutcome("OH", "bill", { ...NONE, passedLegislature: "2026-02-05" }).label, "Passed");
   assert.equal(stateOutcome("NH", "bill", { ...NONE, passedLower: "2026-02-05", passedUpper: "2026-03-01" }).label, "Passed both chambers");
   assert.equal(stateOutcome("NH", "resolution", { ...NONE, passedLower: "2026-02-05" }).label, "Adopted by the House");
 });
