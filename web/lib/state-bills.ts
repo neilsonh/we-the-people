@@ -46,6 +46,10 @@ export function vetoStands(d: StateDates) {
   return Boolean(d.vetoed && (!law || d.vetoed > law));
 }
 
+export function hasOneChamber(state: string) {
+  return state === "NE" || state === "DC";
+}
+
 export function passedChambers(state: string, d: StateDates) {
   return (
     [
@@ -66,6 +70,7 @@ export function stateOutcome(state: string, kind: string | null, d: StateDates):
   const passed = passedChambers(state, d);
   const verb = isStateResolution(kind) ? "Adopted by" : "Passed";
   if (d.passedLower && d.passedUpper) return step(`${verb} both chambers`);
+  if (d.passedLegislature && !hasOneChamber(state)) return step(verb.split(" ")[0]);
   if (passed.length > 0) return step(`${verb} the ${passed[0]}`);
   return { label: "Introduced", final: false, moved: false };
 }
