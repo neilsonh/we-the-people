@@ -1268,5 +1268,21 @@
  },
  "9116439": {
   "review": "form pages are too faint to tell which value columns are marked"
+ },
+ "10067082": {
+  "assets": [
+   ["", "River Bank & Trust", "E", "Brokerage"],
+   ["", "Coinage account (-)", "C", "Brokerage ⇒ coinage account"],
+   ["", "commercial property /coffee county", "F", "Commercial Property"],
+   ["", "Commercial Property/ 231", "F", "Commercial Property"],
+   ["", "Hooper-Moore (SP), 95% Interest", "F", "Hopper-Moore, Inc"],
+   ["", "Hooper-Moore (SP), 95% Interest", "C", "Hopper-Moore, Inc"],
+   ["", "noonday assets", "H", "Investment Property"],
+   ["", "noonday assets", "G", "Investment Property"],
+   ["", "Residential Property", "G", "Investment Property"]
+  ],
+  "debts": [
+   ["JT", "RIVER BANK", "REAL ESTATE LOAN", "3/2018", "F"]
+  ]
  }
 }
