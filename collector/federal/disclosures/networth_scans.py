@@ -1,12 +1,10 @@
 import json
 import re
-import time
 from collections import defaultdict
 from pathlib import Path
 
-from core.fetch import fetch
 from core.settings import DATA, setting
-from federal.disclosures import networth, scans
+from federal.disclosures import networth, readers, scans
 
 CHECKED_FILE = Path(__file__).resolve().parent / "networth_checked.json"
 OWNERS = {"": "self", "SP": "spouse", "JT": "joint", "DC": "dependent"}
@@ -95,13 +93,16 @@ READ = {
 }
 
 
-def sync(conn, deadline, budget):
-    done, cost = defaultdict(int), 0.0
+def sync(conn, deadline, budget, recheck=False):
+    done = defaultdict(int)
     key, checked = setting("OPENROUTER_API_KEY"), json.loads(CHECKED_FILE.read_text())
+    if key:
+        readers.forget_old_keys(conn, key)
+    allowance = readers.Allowance(key, deadline, budget)
     todo = conn.execute(
-        "SELECT * FROM annual_filings WHERE status IN ('paper', 'review') AND source_url ILIKE ?"
-        " ORDER BY filing_date, filing_id",
-        (networth.HOUSE_PDFS,),
+        "SELECT * FROM annual_filings WHERE source_url ILIKE ? AND (status IN ('paper', 'review')"
+        " OR (? AND status = 'parsed' AND read_by = ?)) ORDER BY filing_date, filing_id",
+        (networth.HOUSE_PDFS, recheck, readers.READERS[0]),
     ).fetchall()
     for f in todo:
         entry = checked.get(f["filing_id"])
@@ -110,28 +111,59 @@ def sync(conn, deadline, budget):
         if entry is not None and "fix" not in entry:
             done[save_checked(conn, f, entry)] += 1
             continue
-        path = DATA / "raw" / "annual" / str(f["report_year"]) / f"{f['filing_id']}.scan.json"
-        reading = json.loads(path.read_text()) if path.exists() else None
-        if reading is None or None in reading["pages"]:
-            if not key or time.time() >= deadline or budget <= 0:
-                done["left"] += 1
-                continue
-            try:
-                reading, sent, spent = read_filing(conn, f, reading, path, key, budget)
-            except IOError as e:
-                scans.note_failure(conn, "annual_filings", f["filing_id"], e)
-                done["failed"] += 1
-                budget -= 1
-                continue
-            budget, cost = budget - sent, cost + spent
-            done["pages"] += sent
-            if None in reading["pages"]:
-                done["left"] += 1
-                continue
-        assets, debts, problems = from_reading(reading, f["report_type"], entry and entry["fix"])
-        save(conn, f, assets, debts, problems, reading["model"] if entry is None else "checked")
+        folder = DATA / "raw" / "annual" / str(f["report_year"])
+        needs_person = entry is not None or f["report_type"] == "amendment"
+        try:
+            answers, read_by = readers.gather(
+                folder,
+                f["filing_id"],
+                scans.Images(conn, networth.SOURCE, f, folder),
+                lambda image, model: read_page(conn, image, key, model),
+                settled,
+                allowance,
+                readers=1 if needs_person else readers.ALL,
+            )
+        except readers.OutOfTime:
+            done["left"] += 1
+            continue
+        except IOError as e:
+            scans.note_failure(conn, "annual_filings", f["filing_id"], e)
+            done["failed"] += 1
+            continue
+        pages, unsure = [a[0] for a in answers], []
+        if not needs_person:
+            pages, unsure = agree(answers)
+        assets, debts, problems = from_reading({"pages": pages}, f["report_type"], entry and entry["fix"])
+        problems += unsure
+        save(conn, f, assets, debts, problems, read_by if entry is None else "checked")
         done["review" if problems else "read" if entry is None else "checked"] += 1
-    return {**done, "cost": round(cost, 3)}
+    return {**done, "pages": allowance.sent, "cost": round(allowance.cost, 3)}
+
+
+def page_mark(page):
+    if page["kind"] == "assets":
+        return "assets", [
+            (r["owner"].strip(), readers.letters(r["asset"]), r["heading"], r["value"]) for r in page["rows"]
+        ]
+    if page["kind"] == "debts":
+        return "debts", [(r["owner"].strip(), readers.letters(r["creditor"]), r["amount"]) for r in page["rows"]]
+    return "attached" if page["kind"] in ("statement", "letter") else "other", []
+
+
+def settled(answers):
+    return readers.matching(answers, page_mark) is not None
+
+
+def agree(answers):
+    pages, unsure = [], []
+    for number, page in enumerate(answers, 1):
+        pair = readers.matching(page, page_mark)
+        if pair is None:
+            unsure.append(f"page {number}: not read the same way twice")
+        chosen = pair or page
+        hand = any(p.get("rows") and p.get("handwritten") for p in page)
+        pages.append(chosen[0] | ({"handwritten": hand} if chosen[0].get("rows") else {}))
+    return pages, unsure
 
 
 def save(conn, f, assets, debts, problems, read_by):
@@ -233,31 +265,12 @@ def from_reading(reading, report_type, fixes=None):
     return assets, debts, problems
 
 
-def read_filing(conn, f, reading, path, key, budget):
-    import pypdfium2
-
-    pdf_path = path.with_name(f"{f['filing_id']}.pdf")
-    if not pdf_path.exists():
-        pdf_path.parent.mkdir(parents=True, exist_ok=True)
-        pdf_path.write_bytes(fetch(conn, networth.SOURCE, f["source_url"], raw=True))
-    doc = pypdfium2.PdfDocument(pdf_path)
-    reading = reading or {"filing_id": f["filing_id"], "model": scans.MODEL, "pages": [None] * len(doc)}
-    sent, spent = 0, 0.0
-    for i, page in enumerate(reading["pages"]):
-        if page is None and sent < budget:
-            image = doc[i].render(scale=scans.LONG_SIDE / max(doc[i].get_size())).to_pil().convert("L")
-            reading["pages"][i] = read_page(conn, image, key)
-            sent, spent = sent + 1, spent + reading["pages"][i]["cost"]
-            path.write_text(json.dumps(reading))
-    return reading, sent, spent
-
-
-def read_page(conn, image, key):
+def read_page(conn, image, key, model):
     turns, cost = [], 0.0
     for _ in range(4):
         small = image.copy()
         small.thumbnail((1000, 1000))
-        answer, c = scans.ask(conn, SORT_PROMPT, small, SORT_SCHEMA, key)
+        answer, c = scans.ask(conn, SORT_PROMPT, small, SORT_SCHEMA, key, model)
         cost += c
         turns.append(answer["top"])
         if answer["top"] == "top":
@@ -266,7 +279,7 @@ def read_page(conn, image, key):
     page = {"kind": answer["kind"], "turns": turns}
     if page["kind"] in READ:
         prompt, schema = READ[page["kind"]]
-        answer, c = scans.ask(conn, prompt, image, schema, key)
+        answer, c = scans.ask(conn, prompt, image, schema, key, model)
         page |= answer
         cost += c
     return page | {"cost": cost}

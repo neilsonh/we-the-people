@@ -19,8 +19,16 @@ SHARED = (
     "lis",
 )
 SOURCES = (
-    ("bioguide", "SELECT bioguide_id, full_name FROM members", "SELECT bioguide_id, kind, value FROM member_links"),
-    ("openstates", "SELECT id, name FROM state_people", "SELECT id, kind, value FROM state_person_links"),
+    (
+        "bioguide",
+        "SELECT bioguide_id, full_name FROM members ORDER BY 1",
+        "SELECT bioguide_id, kind, value FROM member_links",
+    ),
+    (
+        "openstates",
+        "SELECT id, name FROM state_people ORDER BY in_office DESC, id",
+        "SELECT id, kind, value FROM state_person_links",
+    ),
 )
 
 
@@ -38,20 +46,48 @@ def records(conn):
     marks = ", ".join("?" * len(SHARED))
     found = {}
     for scheme, people, links in SOURCES:
-        for key, name in conn.execute(f"{people} ORDER BY 1").fetchall():
+        for key, name in conn.execute(people).fetchall():
             found[(scheme, key)] = (name, set())
         for key, kind, value in conn.execute(f"{links} WHERE kind IN ({marks})", SHARED).fetchall():
             found[(scheme, key)][1].add((kind, value))
     return found
 
 
+def seats(conn):
+    return {
+        ("openstates", r["id"]): r
+        for r in conn.execute(
+            "SELECT id, state, chamber, district, name, birth_date, in_office FROM state_people"
+        ).fetchall()
+    }
+
+
+def plain(text):
+    return " ".join((text or "").casefold().split())
+
+
+def reissued(new, held):
+    if new is None or not held or None in held:
+        return False
+    if sum(bool(record["in_office"]) for record in (new, *held)) > 1:
+        return False
+    return any(
+        plain(old["name"]) == plain(new["name"])
+        and new["chamber"] is not None
+        and new["district"] is not None
+        and all(old[k] == new[k] for k in ("state", "chamber", "district"))
+        and (not old["birth_date"] or not new["birth_date"] or old["birth_date"] == new["birth_date"])
+        for old in held
+    )
+
+
 def link_people(conn):
     stamp = now()
     owner = {(s, v): p for s, v, p in conn.execute("SELECT scheme, value, person_id FROM person_ids").fetchall()}
-    own_schemes = {}
-    for (scheme, _), person in owner.items():
+    own, seat = {}, seats(conn)
+    for (scheme, value), person in owner.items():
         if scheme in {s for s, _, _ in SOURCES}:
-            own_schemes.setdefault(person, set()).add(scheme)
+            own.setdefault((person, scheme), []).append(value)
     people, ids, conflicts, names = [], [], [], {}
 
     def claim(key, person):
@@ -62,19 +98,23 @@ def link_people(conn):
         person = owner.get((scheme, key))
         if person is None:
             matches = sorted({owner[i] for i in outside if i in owner})
+            held = own.get((matches[0], scheme), []) if len(matches) == 1 else []
+            problem = None
             if len(matches) > 1:
-                conflicts.append(
-                    (scheme, key, scheme, key, ", ".join(matches), "its IDs belong to more than one person")
-                )
-                continue
-            if matches and scheme in own_schemes.get(matches[0], set()):
-                conflicts.append((scheme, key, scheme, key, matches[0], f"that person already has another {scheme} ID"))
-                continue
-            person = matches[0] if matches else new_person_id()
-            if not matches:
+                problem = "its IDs belong to more than one person"
+            elif held and not reissued(seat.get((scheme, key)), [seat.get((scheme, v)) for v in held]):
+                problem = f"that person already has another {scheme} ID"
+            if problem:
+                conflicts.append((scheme, key, scheme, key, ", ".join(matches), problem))
+                if not (seat.get((scheme, key)) or {"in_office": 0})["in_office"]:
+                    continue
+            person = matches[0] if matches and not problem else new_person_id()
+            if problem or not matches:
                 people.append((person, name, stamp))
             claim((scheme, key), person)
-            own_schemes.setdefault(person, set()).add(scheme)
+            own.setdefault((person, scheme), []).append(key)
+            if problem:
+                continue
         names.setdefault(person, name)
         for i in sorted(outside):
             holder = owner.get(i)

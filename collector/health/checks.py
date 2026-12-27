@@ -14,6 +14,13 @@ CHECKS = (
         " GROUP BY bioguide_id, owner, asset, transaction_type, trade_date, amount_min) AS per_trade",
     ),
     (
+        "House paper reports have waited over a week to be read",
+        0,
+        "SELECT COUNT(*) FILTER (WHERE status = 'paper' AND filing_date < to_char(now() - interval '7 days', 'YYYY-MM-DD')),"
+        " COUNT(*) FROM (SELECT status, filing_date FROM ptr_filings WHERE chamber = 'house'"
+        " UNION ALL SELECT status, filing_date FROM annual_filings WHERE source_url ILIKE '%house.gov%') AS reports",
+    ),
+    (
         "House trade reports were not read in full",
         0.01,
         "SELECT SUM((status = 'failed' OR error ILIKE 'read %')::int), COUNT(*) FROM ptr_filings WHERE chamber = 'house'",

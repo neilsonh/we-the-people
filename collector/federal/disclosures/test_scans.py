@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 from core.db import connect
-from federal.disclosures import scans
+from federal.disclosures import readers, scans
 
 
 def row(**kw):
@@ -17,6 +17,9 @@ def row(**kw):
 class ScanTests(unittest.TestCase):
     def setUp(self):
         self.conn = connect(":memory:")
+        offline = mock.patch.object(scans, "fetch", side_effect=AssertionError("tried to use the network"))
+        offline.start()
+        self.addCleanup(offline.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.data = Path(tmp.name)
@@ -42,15 +45,38 @@ class ScanTests(unittest.TestCase):
             [(i, *p) for i, p in enumerate(pairs)],
         )
 
-    def reading(self, filing_id, rows, handwritten=False):
+    def reading(self, filing_id, rows, *others, handwritten=False, amendment=False):
         folder = self.data / "raw" / "ptr" / "2025"
         folder.mkdir(parents=True, exist_ok=True)
-        page = {"rows": rows, "handwritten": handwritten, "turns": ["top"], "cost": 0.001}
-        out = {"filing_id": filing_id, "model": scans.MODEL, "pages": [page]}
-        (folder / f"{filing_id}.scan.json").write_text(json.dumps(out))
+        for n, found in enumerate((rows, *(others or (rows,)))):
+            page = {"rows": found, "handwritten": handwritten, "amendment": amendment, "turns": ["top"], "cost": 0.001}
+            out = {"filing_id": filing_id, "model": readers.READERS[n], "pages": [page]}
+            (folder / f"{filing_id}.scan{n + 1 if n else ''}.json").write_text(json.dumps(out))
 
-    def sync(self):
-        return scans.sync(self.conn, time.time() + 60, 10)
+    def sync(self, **kw):
+        return scans.sync(self.conn, time.time() + 60, 10, **kw)
+
+    def with_key(self):
+        patch = mock.patch.object(scans, "setting", lambda name: "key")
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def reader(self, **answers):
+        asked = []
+
+        def read_page(conn, image, key, model):
+            asked.append(model)
+            answer = answers[["first", "second", "third"][readers.READERS.index(model)]]
+            if isinstance(answer, Exception):
+                raise answer
+            return {"rows": answer, "handwritten": True, "amendment": False, "turns": ["top"], "cost": 0.001}
+
+        for target, value in (("read_page", read_page), ("Images", lambda *a: mock.Mock(count=lambda: 1))):
+            patch = mock.patch.object(scans, target, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.with_key()
+        return asked
 
     def status(self, filing_id):
         sql = "SELECT status, trades, read_by, error FROM ptr_filings WHERE filing_id=?"
@@ -83,21 +109,114 @@ class ScanTests(unittest.TestCase):
         self.reading("8001", [row(), row(amount="?")])
         self.assertEqual(self.sync()["trades"], 1)
         status, n, read_by, error = self.status("8001")
-        self.assertEqual((status, n, read_by), ("parsed", 1, scans.MODEL))
+        self.assertEqual((status, n, read_by), ("parsed", 1, " + ".join(readers.READERS[:2])))
         self.assertIn("1 rows held back", error)
         t = self.conn.execute("SELECT * FROM stock_trades WHERE filing_id='8001'").fetchone()
         self.assertEqual((t["ticker"], t["asset_type"], t["bioguide_id"]), ("AAPL", "ST", "K1"))
 
-    def test_handwritten_filing_waits_for_a_person_and_checked_rows_win(self):
+    def test_two_readers_that_agree_release_a_handwritten_report(self):
         self.filing("8002")
-        self.reading("8002", [row()], handwritten=True)
+        asked = self.reader(first=[row(asset="AT&T Inc.")], second=[row(asset="AT AND T INC")])
+        self.assertEqual(self.sync()["read"], 1)
+        self.assertEqual(asked, list(readers.READERS[:2]))
+        self.assertEqual(self.status("8002")[:3], ("parsed", 1, " + ".join(readers.READERS[:2])))
+        self.assertEqual(self.sync()["pages"], 0)
+
+    def test_a_third_reader_breaks_a_tie(self):
+        self.filing("8002")
+        asked = self.reader(first=[row(date="01/23/25")], second=[row()], third=[row()])
+        self.sync()
+        self.assertEqual(asked, list(readers.READERS))
+        self.assertEqual(self.conn.execute("SELECT trade_date FROM stock_trades").fetchall()[0][0], "2025-01-22")
+
+    def test_a_handwritten_report_nobody_agrees_on_waits_and_is_not_read_again(self):
+        self.filing("8002")
+        asked = self.reader(first=[row(amount="B")], second=[row(amount="C")], third=[row(amount="D")])
+        self.assertEqual(self.sync()["review"], 1)
+        self.assertEqual(self.status("8002")[:2], ("review", None))
+        self.sync()
+        self.assertEqual(len(asked), 3)
+
+    def test_a_handwritten_report_with_an_unreadable_row_is_never_saved_in_part(self):
+        self.filing("8002")
+        self.reading("8002", [row(), row(date="?")], handwritten=True)
         self.sync()
         self.assertEqual(self.status("8002")[:2], ("review", None))
+
+    def test_a_typed_report_keeps_only_the_rows_two_readers_saw(self):
+        a, b, c = row(asset="Alpha"), row(asset="Beta"), row(asset="Gamma")
+        self.filing("8002")
+        self.reading("8002", [a, b, c], [a, b | {"amount": "D"}, c], [a, b | {"amount": "E"}, c | {"type": "S"}])
+        self.sync()
+        self.assertEqual(
+            [t[0] for t in self.conn.execute("SELECT asset FROM stock_trades ORDER BY seq")], ["Alpha", "Gamma"]
+        )
+        self.assertIn("1 rows held back", self.status("8002")[3])
+
+    def test_readers_that_differ_only_on_the_notified_date_leave_it_blank(self):
+        self.filing("8002")
+        self.reading("8002", [row(notified="02/04/25")], [row(notified="02/05/25")])
+        self.sync()
+        self.assertIsNone(self.conn.execute("SELECT notified_date FROM stock_trades").fetchone()[0])
+
+    def test_blank_lines_are_not_rows(self):
+        blank = {"owner": "", "asset": "", "type": "?", "date": "?", "notified": "12/01/26", "amount": "?"}
+        self.filing("8002")
+        self.reading("8002", [row(), blank], [row()])
+        self.sync()
+        self.assertEqual(self.status("8002")[1:], (1, " + ".join(readers.READERS[:2]), None))
+
+    def test_an_amendment_waits_for_a_person(self):
+        self.filing("8002")
+        self.reading("8002", [row()], amendment=True)
+        self.sync()
+        self.assertEqual(self.status("8002")[:2], ("review", None))
+
+    def test_the_same_report_filed_twice_counts_once(self):
+        rows = [row(), row(asset="Merck")]
+        for filing_id in ("8002", "8003"):
+            self.filing(filing_id)
+            self.reading(filing_id, rows)
+        self.sync()
+        self.sync()
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM stock_trades").fetchone()[0], 2)
+
+    def test_a_likely_repeat_with_other_spelling_waits_for_a_person(self):
+        self.filing("8002")
+        self.reading("8002", [row(asset="ATT Inc"), row(asset="Merck")])
+        self.filing("8003")
+        self.reading("8003", [row(asset="AT&T"), row(asset="Merck & Co")])
+        self.sync()
+        self.assertEqual(self.status("8002")[0], "parsed")
+        self.assertEqual(self.status("8003")[:2], ("review", None))
+        self.assertIn("may repeat report 8002", self.status("8003")[3])
+
+    def test_one_reading_on_the_site_is_checked_when_asked(self):
+        self.filing("8002", "parsed")
+        self.conn.execute("UPDATE ptr_filings SET read_by = ?", (readers.READERS[0],))
+        self.reading("8002", [row()], [row()])
+        self.sync()
+        self.assertEqual(self.status("8002")[2], readers.READERS[0])
+        self.sync(recheck=True)
+        self.assertEqual(self.status("8002")[2], " + ".join(readers.READERS[:2]))
+
+    def test_checked_rows_win(self):
+        self.filing("8002")
+        self.reading("8002", [row(date="?")], handwritten=True)
+        self.sync()
         self.checked.write_text(json.dumps({"8002": [row(date="01/23/25")], "8003": []}))
         self.filing("8003")
         self.sync()
         self.assertEqual(self.status("8002")[:3], ("parsed", 1, "checked"))
         self.assertEqual(self.status("8003")[:3], ("no_trades_found", 0, "checked"))
+
+    def test_a_new_key_clears_the_old_keys_pause(self):
+        self.conn.execute(
+            "INSERT INTO source_state (source, failures, paused_until) VALUES ('openrouter-old', 4, '2999')"
+        )
+        self.with_key()
+        self.sync()
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM source_state").fetchone()[0], 0)
 
     def test_without_a_key_unread_filings_stay_paper(self):
         self.filing("8004")
@@ -135,12 +254,12 @@ class ScanTests(unittest.TestCase):
         answers = [{"top": "left"}, {"top": "bottom"}, {"top": "top"}, {"rows": [row()], "handwritten": False}]
         sizes = []
 
-        def ask(conn, prompt, image, schema, key):
+        def ask(conn, prompt, image, schema, key, model):
             sizes.append(image.size)
             return answers.pop(0), 0.001
 
         with mock.patch.object(scans, "ask", ask):
-            page = scans.read_page(self.conn, Image.new("L", (80, 100)), "k")
+            page = scans.read_page(self.conn, Image.new("L", (80, 100)), "k", "m")
         self.assertEqual(page["turns"], ["left", "bottom", "top"])
         self.assertEqual(sizes[-1], (100, 80))
         self.assertAlmostEqual(page["cost"], 0.004)
@@ -155,7 +274,7 @@ class ScanTests(unittest.TestCase):
 
         replies = [self.answer('{"top": "to'), self.answer('{"top": "top"}')]
         with mock.patch.object(scans, "fetch", lambda *a, **k: replies.pop(0)):
-            answer, cost = scans.ask(self.conn, "p", Image.new("L", (10, 10)), scans.TOP_SCHEMA, "k")
+            answer, cost = scans.ask(self.conn, "p", Image.new("L", (10, 10)), scans.TOP_SCHEMA, "k", "m")
         self.assertEqual(answer, {"top": "top"})
         self.assertAlmostEqual(cost, 0.002)
 
@@ -164,19 +283,14 @@ class ScanTests(unittest.TestCase):
 
         with mock.patch.object(scans, "fetch", lambda *a, **k: self.answer('{"rows": [{"asset": "Ap')):
             with self.assertRaises(IOError):
-                scans.ask(self.conn, "p", Image.new("L", (10, 10)), scans.TOP_SCHEMA, "k")
+                scans.ask(self.conn, "p", Image.new("L", (10, 10)), scans.TOP_SCHEMA, "k", "m")
 
     def test_one_unreadable_filing_does_not_stop_the_others(self):
         self.filing("8005")
         self.filing("8006")
+        self.reader(first=IOError("openrouter: answer is not JSON"))
         self.reading("8006", [row()])
-        scans.setting = lambda name: "key"
-
-        def broken(conn, f, reading, path, key):
-            raise IOError("openrouter: answer is not JSON")
-
-        with mock.patch.object(scans, "read_filing", broken):
-            result = self.sync()
+        result = self.sync()
         self.assertEqual((result["failed"], result["read"]), (1, 1))
         self.assertEqual(self.status("8005")[0], "paper")
         self.assertIn("not JSON", self.status("8005")[3])

@@ -2,18 +2,15 @@ import base64
 import io
 import json
 import re
-import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
 from core.fetch import fetch
 from core.settings import DATA, setting
-from federal.disclosures import trades
+from federal.disclosures import readers, trades
 from federal.disclosures.endpoints import OPENROUTER_CHAT
 
-SOURCE = "openrouter"
-MODEL = "anthropic/claude-haiku-5.5"
 CHECKED_FILE = Path(__file__).resolve().parent / "scan_checked.json"
 DELAY = (0.2, 0.6)
 LONG_SIDE = 2060
@@ -35,7 +32,8 @@ AMOUNTS = {
 FIELDS = ("owner", "asset", "type", "date", "notified", "amount")
 ROWS_PROMPT = """This is one page of a US House Periodic Transaction Report. List every transaction row, top to bottom.
 Skip the printed "Example: Mega Corp" row, section or account heading rows that have no date, and statements such as \
-"nothing to report" or "please see the attached". If there are no transactions, return an empty list.
+"nothing to report" or "please see the attached". Skip lines left blank, even if a date is printed in the notified \
+column. If there are no transactions, return an empty list.
 - owner: SP, DC or JT exactly as in the left column, or "" if blank.
 - asset: the full asset name as printed, joining wrapped lines. Ditto marks repeat the name above.
 - type: which type column is marked: P (purchase), S (sale), SP (partial sale), E (exchange).
@@ -47,7 +45,8 @@ G $1,000,001-$5,000,000; H $5,000,001-$25,000,000; I $25,000,001-$50,000,000; J 
 K spouse/dependent over $1,000,000.
 Follow each row carefully across to its marks. If a field cannot be read, use "?". Never guess.
 handwritten: true if any asset name or date in the transaction rows is written by hand. Ignore stamps, signatures, \
-check marks, page numbers and the name box."""
+check marks, page numbers and the name box.
+amendment: true if the Amendment box is marked or a date is filled in for the report being amended."""
 TOP_PROMPT = (
     "This is a scanned form that may be sideways. Toward which edge of the image do the tops of the printed letters"
     " point? Answer top if the text reads normally."
@@ -60,19 +59,27 @@ def obj(**props):
 
 
 ROW_SCHEMA = obj(**{f: {"type": "string"} for f in FIELDS})
-ROWS_SCHEMA = obj(rows={"type": "array", "items": ROW_SCHEMA}, handwritten={"type": "boolean"})
+ROWS_SCHEMA = obj(
+    rows={"type": "array", "items": ROW_SCHEMA}, handwritten={"type": "boolean"}, amendment={"type": "boolean"}
+)
 TOP_SCHEMA = obj(top={"type": "string", "enum": ["top", "right", "bottom", "left"]})
 
 
 ATTEMPTS = 3
 
 
-def sync(conn, deadline, budget):
+def sync(conn, deadline, budget, recheck=False):
     done = defaultdict(int)
     key, checked = setting("OPENROUTER_API_KEY"), json.loads(CHECKED_FILE.read_text())
-    names, cost = ticker_names(conn), 0.0
+    if key:
+        readers.forget_old_keys(conn, key)
+    names, allowance = ticker_names(conn), readers.Allowance(key, deadline, budget)
     todo = conn.execute(
-        "SELECT * FROM ptr_filings WHERE status IN ('paper', 'review') AND chamber = 'house' ORDER BY filing_date DESC"
+        "SELECT * FROM ptr_filings WHERE chamber = 'house' AND (status = 'paper'"
+        " OR (status = 'review' AND (read_by IS NULL OR read_by NOT LIKE '%+%'))"
+        " OR (status = 'review' AND filing_id = ANY(?))"
+        " OR (? AND status IN ('parsed', 'no_trades_found') AND read_by = ?)) ORDER BY filing_date, filing_id",
+        (list(checked), recheck, readers.READERS[0]),
     ).fetchall()
     for f in todo:
         if f["filing_id"] in checked:
@@ -80,41 +87,38 @@ def sync(conn, deadline, budget):
             save(conn, f, rows, held, "checked", names)
             done["checked"] += 1
             continue
-        if f["status"] == "review":
-            continue
-        if time.time() >= deadline or budget <= 0:
-            done["left"] += 1
-            continue
-        path = DATA / "raw" / "ptr" / str(f["year"]) / f"{f['filing_id']}.scan.json"
-        reading = json.loads(path.read_text()) if path.exists() else None
-        if reading is None or None in reading["pages"]:
-            if not key:
-                done["no_key"] += 1
-                continue
-            try:
-                reading, sent, spent = read_filing(conn, f, reading, path, key)
-            except IOError as e:
-                note_failure(conn, "ptr_filings", f["filing_id"], e)
-                done["failed"] += 1
-                budget -= 1
-                continue
-            budget, cost = budget - sent, cost + spent
-            done["pages"] += sent
-        if any(p["handwritten"] for p in reading["pages"]):
-            conn.execute(
-                "UPDATE ptr_filings SET status='review', read_by=?, error='handwritten: compare with the page, then"
-                " add to scan_checked.json' WHERE filing_id=?",
-                (reading["model"], f["filing_id"]),
+        folder = DATA / "raw" / "ptr" / str(f["year"])
+        try:
+            answers, read_by = readers.gather(
+                folder,
+                f["filing_id"],
+                Images(conn, "disclosures-clerk.house.gov", f, folder),
+                lambda image, model: read_page(conn, image, key, model),
+                settled,
+                allowance,
             )
-            conn.commit()
+        except readers.OutOfTime:
+            done["left" if key else "no_key"] += 1
+            continue
+        except IOError as e:
+            note_failure(conn, "ptr_filings", f["filing_id"], e)
+            done["failed"] += 1
+            continue
+        rows, held, problem = decide(answers, f["filing_date"])
+        copy, exact = (None, False) if problem else already_reported(conn, f, rows)
+        if copy and (len(rows) == 1 or not exact):
+            problem = f"may repeat report {copy}"
+        if problem:
+            hold(conn, f, problem, read_by)
             done["review"] += 1
             continue
-        rows, held = check_rows([r for p in reading["pages"] for r in p["rows"]], f["filing_date"])
-        save(conn, f, rows, held, reading["model"], names)
+        if copy:
+            rows = []
+        save(conn, f, rows, held, read_by, names, f"same trades as report {copy}" if copy else None)
         done["read"] += 1
         done["trades"] += len(rows)
         done["rows_held"] += held
-    return {**done, "cost": round(cost, 3)}
+    return {**done, "pages": allowance.sent, "cost": round(allowance.cost, 3)}
 
 
 def note_failure(conn, table, filing_id, error):
@@ -122,46 +126,121 @@ def note_failure(conn, table, filing_id, error):
     conn.commit()
 
 
-def read_filing(conn, f, reading, path, key):
-    import pypdfium2
-
-    pdf_path = path.with_name(f"{f['filing_id']}.pdf")
-    if not pdf_path.exists():
-        pdf_path.parent.mkdir(parents=True, exist_ok=True)
-        pdf_path.write_bytes(fetch(conn, "disclosures-clerk.house.gov", f["source_url"], raw=True))
-    doc = pypdfium2.PdfDocument(pdf_path)
-    reading = reading or {"filing_id": f["filing_id"], "model": MODEL, "pages": [None] * len(doc)}
-    sent, spent = 0, 0.0
-    for i, page in enumerate(reading["pages"]):
-        if page is None:
-            image = doc[i].render(scale=LONG_SIDE / max(doc[i].get_size())).to_pil().convert("L")
-            reading["pages"][i] = read_page(conn, image, key)
-            sent, spent = sent + 1, spent + reading["pages"][i]["cost"]
-            path.write_text(json.dumps(reading))
-    return reading, sent, spent
+def hold(conn, f, problem, read_by):
+    conn.execute("DELETE FROM stock_trades WHERE filing_id=?", (f["filing_id"],))
+    conn.execute(
+        "UPDATE ptr_filings SET status='review', trades=NULL, read_by=?, error=? WHERE filing_id=?",
+        (read_by, f"{problem}: compare with the page, then add to scan_checked.json", f["filing_id"]),
+    )
+    conn.commit()
 
 
-def read_page(conn, image, key):
+def blank(row):
+    return not row["asset"].strip() and all(row[k].strip() in ("", "?") for k in ("type", "date", "amount"))
+
+
+def filled(page):
+    return [r for r in page["rows"] if not blank(r)]
+
+
+def row_mark(row):
+    return row["owner"].strip(), row["type"], day(row["date"]), row["amount"], readers.letters(row["asset"])
+
+
+def page_mark(page):
+    return [row_mark(r) for r in filled(page)]
+
+
+def settled(answers):
+    return readers.matching(answers, page_mark) is not None
+
+
+def decide(answers, filing_date):
+    rows, unsure = [], 0
+    for page in answers:
+        pair = readers.matching(page, page_mark)
+        if pair:
+            both = zip(filled(pair[0]), filled(pair[1]), strict=True)
+            rows += [a if day(a["notified"]) == day(b["notified"]) else a | {"notified": "?"} for a, b in both]
+        else:
+            kept, missing = readers.seen_twice([filled(p) for p in page], row_mark)
+            rows, unsure = rows + kept, unsure + missing
+    good, held = check_rows(rows, filing_date)
+    held += unsure
+    pages = [p for page in answers for p in page]
+    if any(p.get("amendment") for p in pages):
+        return good, held, "amendment on paper"
+    if held and any(p.get("handwritten") for p in pages):
+        return good, held, "handwritten and not read the same way twice"
+    if held and not good:
+        return good, held, "not read the same way twice"
+    return good, held, None
+
+
+def already_reported(conn, f, rows):
+    if not rows or not f["bioguide_id"]:
+        return None, False
+    numbers = lambda t: (t["transaction_type"], t["trade_date"], t["amount_min"])
+    named = lambda t: (t["owner"], readers.letters(t["asset"]), *numbers(t))
+    reports = defaultdict(list)
+    for t in conn.execute(
+        "SELECT t.* FROM stock_trades t JOIN ptr_filings f USING (filing_id)"
+        " WHERE t.bioguide_id = ? AND t.filing_id <> ? AND (f.filing_date, f.filing_id) < (?, ?)",
+        (f["bioguide_id"], f["filing_id"], f["filing_date"], f["filing_id"]),
+    ):
+        reports[t["filing_id"]].append(t)
+    for mark, exact in ((named, True), (numbers, False)):
+        new = Counter(map(mark, rows))
+        for filing_id, old in sorted(reports.items()):
+            if new <= Counter(map(mark, old)):
+                return filing_id, exact
+    return None, False
+
+
+class Images:
+    def __init__(self, conn, source, f, folder):
+        self.conn, self.source, self.f, self.folder, self.doc = conn, source, f, folder, None
+
+    def open(self):
+        import pypdfium2
+
+        if self.doc is None:
+            path = self.folder / f"{self.f['filing_id']}.pdf"
+            if not path.exists():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(fetch(self.conn, self.source, self.f["source_url"], raw=True))
+            self.doc = pypdfium2.PdfDocument(path)
+        return self.doc
+
+    def count(self):
+        return len(self.open())
+
+    def page(self, i):
+        page = self.open()[i]
+        return page.render(scale=LONG_SIDE / max(page.get_size())).to_pil().convert("L")
+
+
+def read_page(conn, image, key, model):
     turns, cost = [], 0.0
     for _ in range(4):
         small = image.copy()
         small.thumbnail((1000, 1000))
-        answer, c = ask(conn, TOP_PROMPT, small, TOP_SCHEMA, key)
+        answer, c = ask(conn, TOP_PROMPT, small, TOP_SCHEMA, key, model)
         cost += c
         turns.append(answer["top"])
         if answer["top"] == "top":
             break
         image = image.rotate(TURN[answer["top"]], expand=True)
-    answer, c = ask(conn, ROWS_PROMPT, image, ROWS_SCHEMA, key)
-    return {"rows": answer["rows"], "handwritten": answer["handwritten"], "turns": turns, "cost": cost + c}
+    answer, c = ask(conn, ROWS_PROMPT, image, ROWS_SCHEMA, key, model)
+    return answer | {"turns": turns, "cost": cost + c}
 
 
-def ask(conn, prompt, image, schema, key):
+def ask(conn, prompt, image, schema, key, model):
     png = io.BytesIO()
     image.save(png, "PNG")
     url = "data:image/png;base64," + base64.b64encode(png.getvalue()).decode()
     body = {
-        "model": MODEL,
+        "model": model,
         "max_tokens": 16000,
         "usage": {"include": True},
         "provider": {"data_collection": "deny", "require_parameters": True},
@@ -176,7 +255,7 @@ def ask(conn, prompt, image, schema, key):
     auth = {"Authorization": f"Bearer {key}"}
     spent, problem = 0.0, None
     for _ in range(ATTEMPTS):
-        text = fetch(conn, SOURCE, OPENROUTER_CHAT, body=json.dumps(body), headers=auth, delay=DELAY)
+        text = fetch(conn, readers.source(key), OPENROUTER_CHAT, body=json.dumps(body), headers=auth, delay=DELAY)
         try:
             reply = json.loads(text)
         except ValueError:
@@ -236,10 +315,11 @@ def check_rows(rows, filing_date):
     return good, held
 
 
-def save(conn, f, rows, held, read_by, names):
+def save(conn, f, rows, held, read_by, names, note=None):
     for r in rows:
         r["asset_type"], r["ticker"] = identify(r["asset"], names)
-    note = f"{held} rows held back: unreadable or impossible date, type or amount" if held else None
+    if held:
+        note = f"{held} rows held back: unreadable, impossible or not read the same way twice"
     trades.save_trades(conn, f["filing_id"], rows, note)
     conn.execute("UPDATE ptr_filings SET read_by=? WHERE filing_id=?", (read_by, f["filing_id"]))
     conn.commit()

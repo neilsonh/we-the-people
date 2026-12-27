@@ -193,13 +193,13 @@ export async function loadStateVote(billId: string, id: string): Promise<StateVo
 
 export async function loadStateRecord(personId: string) {
   const { rows } = await database().query<{ bills: number; primary: number; votes: number }>(
-    `select (select count(*) from state_bill_sponsors x where x.person_id = i.value)::int as bills,
-            (select count(*) from state_bill_sponsors x where x.person_id = i.value and x.is_primary = 1)::int as primary,
-            (select count(*) from state_vote_people x where x.person_id = i.value)::int as votes
-     from person_ids i where i.scheme = 'openstates' and i.person_id = $1`,
+    `with ids as (select value from person_ids where scheme = 'openstates' and person_id = $1)
+     select (select count(*) from state_bill_sponsors x where x.person_id in (select value from ids))::int as bills,
+            (select count(*) from state_bill_sponsors x where x.person_id in (select value from ids) and x.is_primary = 1)::int as primary,
+            (select count(*) from state_vote_people x where x.person_id in (select value from ids))::int as votes`,
     [personId],
   );
-  return rows[0] ?? { bills: 0, primary: 0, votes: 0 };
+  return rows[0];
 }
 
 export type SponsoredRow = StateBillRow & { primary: boolean; sessionName: string };
