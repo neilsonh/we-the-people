@@ -4,10 +4,11 @@ from people import identity, jobs
 from testing import Case
 
 
-def state_person(conn, key, name, links=(), state="OK", in_office=1):
+def state_person(conn, key, name, links=(), state="OK", in_office=1, district=None, born=None):
     conn.execute(
-        "INSERT INTO state_people (id, state, chamber, name, in_office, seen_at) VALUES (?, ?, 'lower', ?, ?, 'now')",
-        (key, state, name, in_office),
+        "INSERT INTO state_people (id, state, chamber, name, in_office, seen_at, district, birth_date)"
+        " VALUES (?, ?, 'lower', ?, ?, 'now', ?, ?)",
+        (key, state, name, in_office, district, born),
     )
     for kind, value in links:
         conn.execute("INSERT INTO state_person_links (id, kind, value) VALUES (?, ?, ?)", (key, kind, value))
@@ -73,7 +74,8 @@ class PeopleTests(Case):
         state_person(conn, "ocd-person/x", "Mixed Up", [("ballotpedia", "Ann Able"), ("votesmart", "88")])
         result = jobs.people_job(conn)
         self.assertEqual(result["conflicts"], 1)
-        self.assertIsNone(person_of(conn, "openstates", "ocd-person/x"))
+        mixed = person_of(conn, "openstates", "ocd-person/x")
+        self.assertNotIn(mixed, (None, person_of(conn, "bioguide", "A1"), person_of(conn, "bioguide", "B1")))
         reason = conn.execute("SELECT reason FROM person_id_conflicts").fetchone()[0]
         self.assertIn("more than one person", reason)
 
@@ -84,6 +86,47 @@ class PeopleTests(Case):
         result = jobs.people_job(conn)
         self.assertEqual(result["conflicts"], 1)
         self.assertIsNone(person_of(conn, "openstates", "ocd-person/b"))
+
+    def reissue(self, **new):
+        conn = self.seeded()
+        link = [("ballotpedia", "Ann Able (Oklahoma)")]
+        state_person(conn, "ocd-person/old", "Ann Able", link, district="7", born="1970-01-01")
+        jobs.people_job(conn)
+        ann = person_of(conn, "openstates", "ocd-person/old")
+        conn.execute("UPDATE state_people SET in_office = 0 WHERE id = 'ocd-person/old'")
+        state_person(conn, "ocd-person/new", **({"name": "Ann Able", "links": link, "district": "7"} | new))
+        return conn, ann, jobs.people_job(conn)
+
+    def test_a_new_source_id_for_the_same_seat_stays_the_same_person(self):
+        conn, ann, result = self.reissue()
+        self.assertEqual((result["conflicts"], result["new_people"]), (0, 0))
+        self.assertEqual(person_of(conn, "openstates", "ocd-person/new"), ann)
+        self.assertEqual(person_of(conn, "openstates", "ocd-person/old"), ann)
+        self.assertEqual(jobs.people_job(conn)["conflicts"], 0)
+
+    def test_a_new_source_id_that_differs_in_any_way_is_flagged_but_keeps_a_page(self):
+        for change in (
+            {"name": "Anne Able"},
+            {"district": "8"},
+            {"district": None},
+            {"state": "TX"},
+            {"born": "1999-09-09"},
+        ):
+            with self.subTest(change):
+                conn, ann, result = self.reissue(**change)
+                self.assertEqual(result["conflicts"], 1)
+                self.assertNotIn(person_of(conn, "openstates", "ocd-person/new"), (None, ann))
+                self.assertEqual(jobs.people_job(conn)["conflicts"], 1)
+
+    def test_a_new_source_id_with_no_shared_id_is_a_new_person(self):
+        conn, ann, result = self.reissue(links=())
+        self.assertNotEqual(person_of(conn, "openstates", "ocd-person/new"), ann)
+
+    def test_two_records_both_in_office_are_never_joined(self):
+        conn, ann, _ = self.reissue()
+        state_person(conn, "ocd-person/third", "Ann Able", [("ballotpedia", "Ann Able (Oklahoma)")], district="7")
+        self.assertEqual(jobs.people_job(conn)["conflicts"], 1)
+        self.assertNotIn(person_of(conn, "openstates", "ocd-person/third"), (None, ann))
 
     def test_an_id_already_held_by_someone_else_stays_with_them(self):
         conn = self.seeded()

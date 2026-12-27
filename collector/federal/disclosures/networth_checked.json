@@ -1262,5 +1262,11 @@
   "fix": [
    {"page": 3, "asset": "See Attached Schedule", "skip": true}
   ]
+ },
+ "9116438": {
+  "partial": "adds pension income only"
+ },
+ "9116439": {
+  "review": "form pages are too faint to tell which value columns are marked"
  }
 }

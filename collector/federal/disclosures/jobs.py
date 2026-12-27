@@ -122,8 +122,8 @@ def senate_backup(conn, deadline, budget):
         return {"failed": f"{type(e).__name__}: {e}"}
 
 
-def scans_job(conn, deadline, budget):
-    result = scans.sync(conn, deadline, budget)
+def scans_job(conn, deadline, budget, recheck=False):
+    result = scans.sync(conn, deadline, budget, recheck)
     amendments.update(conn)
     return result
 
@@ -140,5 +140,5 @@ def senate_efd_job(conn, deadline, budget, trades_too=False):
     return senate_efd.sync(conn, deadline, ptrs=trades_too, annual_years=report_years(), budget=budget)
 
 
-def networth_scans_job(conn, deadline, budget):
-    return networth_scans.sync(conn, deadline, budget)
+def networth_scans_job(conn, deadline, budget, recheck=False):
+    return networth_scans.sync(conn, deadline, budget, recheck)

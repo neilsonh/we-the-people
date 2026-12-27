@@ -57,7 +57,7 @@ Once a record is stored, the database is the record. A nightly job that download
 - The database is Postgres in Docker (`compose.yaml`, port 5435). Only the database runs in Docker.
 - The website reads through the read-only `congress_web` login (`run.py web-login` sets it up); only the collector writes.
 - Every member of Congress is keyed by their Bioguide ID, every state official by their Open States ID, and every person by our own permanent ID in `people` (`person_ids` maps each outside ID to it).
-- People are linked only by an ID they share (Ballotpedia, Wikipedia, Vote Smart, Wikidata and the like), never by name. IDs that disagree are listed in `person_id_conflicts` for a person to decide, and are never merged automatically; `run.py merge-people` merges two IDs, and the old one keeps resolving through `person_merges`.
+- People are linked only by an ID they share (Ballotpedia, Wikipedia, Vote Smart, Wikidata and the like), never by name. IDs that disagree are listed in `person_id_conflicts` for a person to decide, and are never merged automatically, except when a source reissues an ID: the records share an outside ID, only the new one is in office, and name, state, chamber and district all match; `run.py merge-people` merges two IDs, and the old one keeps resolving through `person_merges`.
 - Files (downloads, logs, PDFs, backups) live in `~/.we-the-people`, never in the repo.
 - The collector runs on the Mac, never in CI. CI only runs tests and format checks.
 - No secrets in git. Keys go in `collector/.env`, the database password in the root `.env`.

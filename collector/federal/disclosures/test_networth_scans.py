@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 from core.db import connect
-from federal.disclosures import networth
+from federal.disclosures import networth, readers, scans
 from federal.disclosures import networth_scans as ns
 
 
@@ -28,6 +28,9 @@ COVER = {"kind": "cover", "turns": ["top"], "cost": 0.0005}
 class NetWorthScanTests(unittest.TestCase):
     def setUp(self):
         self.conn = connect(":memory:")
+        offline = mock.patch.object(scans, "fetch", side_effect=AssertionError("tried to use the network"))
+        offline.start()
+        self.addCleanup(offline.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.data = Path(tmp.name)
@@ -36,6 +39,7 @@ class NetWorthScanTests(unittest.TestCase):
             patch.start()
             self.addCleanup(patch.stop)
         self.check({})
+        self.others = ()
 
     def check(self, entries):
         (self.data / "c.json").write_text(json.dumps(entries))
@@ -50,8 +54,12 @@ class NetWorthScanTests(unittest.TestCase):
         if pages:
             folder = self.data / "raw" / "annual" / str(year)
             folder.mkdir(parents=True, exist_ok=True)
-            reading = {"filing_id": filing_id, "model": "m", "pages": list(pages)}
-            (folder / f"{filing_id}.scan.json").write_text(json.dumps(reading))
+            for n in range(2):
+                self.reading(filing_id, n, *(self.others if n and self.others else pages), year=year)
+
+    def reading(self, filing_id, n, *pages, year=2025):
+        path = self.data / "raw" / "annual" / str(year) / f"{filing_id}.scan{n + 1 if n else ''}.json"
+        path.write_text(json.dumps({"filing_id": filing_id, "model": "m", "pages": list(pages)}))
 
     def sync(self):
         return ns.sync(self.conn, time.time() + 60, 10)
@@ -59,14 +67,14 @@ class NetWorthScanTests(unittest.TestCase):
     def test_senate_paper_reports_are_left_alone(self):
         self.filing("s1", url="https://efdsearch.senate.gov/search/view/paper/s1/")
         ns.setting = lambda name: "key"
-        with mock.patch.object(ns, "read_filing", side_effect=AssertionError("tried to read a Senate scan")):
+        with mock.patch.object(readers, "gather", side_effect=AssertionError("tried to read a Senate scan")):
             self.assertNotIn("failed", self.sync())
         self.assertEqual(self.status("s1")[0], "paper")
 
     def test_unreadable_scan_is_noted_and_skipped(self):
         self.filing("9001")
         ns.setting = lambda name: "key"
-        with mock.patch.object(ns, "read_filing", side_effect=IOError("openrouter: answer is not JSON")):
+        with mock.patch.object(readers, "gather", side_effect=IOError("openrouter: answer is not JSON")):
             self.assertEqual(self.sync()["failed"], 1)
         self.assertEqual(self.status("9001")[0], "paper")
         self.assertIn("not JSON", self.status("9001")[2])
@@ -91,7 +99,7 @@ class NetWorthScanTests(unittest.TestCase):
         rows = [asset("Trust", "", "SP", heading=True), asset("Fund (VFINX)", "D"), asset("Pension", "U", "JT")]
         self.filing("1", COVER, page("assets", *rows), page("debts", debt("Bank", "A")))
         self.assertEqual(self.sync()["read"], 1)
-        self.assertEqual(self.status("1"), ("parsed", "m", None))
+        self.assertEqual(self.status("1"), ("parsed", "m + m", None))
         self.assertEqual(self.worth(), [(2025, "1", 2, 1, 39999)])
         saved = self.conn.execute("SELECT owner, asset, ticker, account, value_text FROM annual_assets ORDER BY seq")
         self.assertEqual(
@@ -113,6 +121,21 @@ class NetWorthScanTests(unittest.TestCase):
         self.assertEqual(self.sync()["review"], 6)
         self.assertEqual(self.worth(), [])
         self.assertEqual(self.status("unread")[2], "page 1: can't read 'Farm'")
+
+    def test_readers_that_disagree_on_a_value_hold_the_report_until_a_third_settles_it(self):
+        self.others = (page("assets", asset("Fund", "G")),)
+        self.filing("1", page("assets", asset("Fund", "D")))
+        self.assertEqual(self.sync()["left"], 1)
+        self.reading("1", 2, page("assets", asset("FUND.", "G")))
+        self.assertEqual(self.sync()["read"], 1)
+        self.assertEqual(self.worth(), [(2025, "1", 1, 250001, 500000)])
+
+    def test_three_different_readings_wait_for_a_person(self):
+        self.others = (page("assets", asset("Fund", "G")),)
+        self.filing("1", page("assets", asset("Fund", "D")))
+        self.reading("1", 2, page("assets", asset("Fund", "H")))
+        self.assertEqual(self.sync()["review"], 1)
+        self.assertEqual(self.worth(), [])
 
     def test_fixes_release_a_reading(self):
         self.filing("1", page("assets", asset("Fund", "D"), asset("Farm", "?"), asset("N/A", ""), handwritten=True))
@@ -159,7 +182,7 @@ class NetWorthScanTests(unittest.TestCase):
 
     def test_long_reports_take_several_runs(self):
         self.filing("1", COVER, None)
-        self.assertEqual(self.sync(), {"left": 1, "cost": 0.0})
+        self.assertEqual(self.sync(), {"left": 1, "pages": 0, "cost": 0.0})
         self.assertEqual(self.status("1")[0], "paper")
 
     def test_checked_file_is_valid(self):

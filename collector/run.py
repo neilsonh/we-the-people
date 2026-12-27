@@ -63,9 +63,11 @@ def main(argv=None):
     sc = sub.add_parser("scans", help="read House trade reports filed on paper (OpenRouter, paid)")
     sc.add_argument("--minutes", type=int, default=120)
     sc.add_argument("--budget", type=int, default=SCAN_BUDGET, help="pages to send to the model")
+    sc.add_argument("--recheck", action="store_true", help="also reread reports only one model has read")
     ns = sub.add_parser("networth-scans", help="read House annual reports filed on paper (OpenRouter, paid)")
     ns.add_argument("--minutes", type=int, default=120)
     ns.add_argument("--budget", type=int, default=SCAN_BUDGET, help="pages to send to the model")
+    ns.add_argument("--recheck", action="store_true", help="also reread reports only one model has read")
     v = sub.add_parser("votes")
     v.add_argument("--minutes", type=int, default=120)
     v.add_argument(
@@ -174,11 +176,13 @@ def main(argv=None):
         )
     if args.cmd == "scans":
         deadline = time.time() + args.minutes * 60
-        return job(conn, "scans", lambda: federal.disclosures.jobs.scans_job(conn, deadline, args.budget))
+        return job(conn, "scans", lambda: federal.disclosures.jobs.scans_job(conn, deadline, args.budget, args.recheck))
     if args.cmd == "networth-scans":
         deadline = time.time() + args.minutes * 60
         return job(
-            conn, "networth-scans", lambda: federal.disclosures.jobs.networth_scans_job(conn, deadline, args.budget)
+            conn,
+            "networth-scans",
+            lambda: federal.disclosures.jobs.networth_scans_job(conn, deadline, args.budget, args.recheck),
         )
     if args.cmd == "votes":
         deadline = time.time() + args.minutes * 60
