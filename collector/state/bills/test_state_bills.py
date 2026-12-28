@@ -11,7 +11,7 @@ from unittest import mock
 
 os.environ.setdefault("WE_THE_PEOPLE_DATA", tempfile.mkdtemp())
 
-from state.bills import jobs
+from state.bills import jobs, utah
 from testing import Case
 
 TODAY = date(2026, 12, 17)
@@ -397,6 +397,112 @@ class StateBillsJobTests(Case):
         with mock.patch.object(jobs, "setting", lambda name: None):
             with self.assertRaises(IOError):
                 jobs.state_bills_job(self.seeded(), time.time() + 60, TODAY)
+
+
+UTAH_PAGE = "https://le.utah.gov/~2026/bills/static/HB0101.html"
+UTAH_FILE = "https://le.utah.gov/data/2026GS/HB0101.json"
+
+
+def utah_bill(**changed):
+    return json.dumps(
+        {
+            "sessionID": "2026GS",
+            "billNumber": "HB0101",
+            "billNumberLong": "HB0101S01",
+            "generalProvisions": "This bill addresses background checks.",
+            "highlightedProvisions": "This bill:<hr><ltbullet>defines terms;<hr><ltbullet>requires:<hr><ltbullet1>a form &amp; fee; and<hr><ltbullet>makes changes.",
+        }
+        | changed
+    )
+
+
+class UtahDescriptionTests(unittest.TestCase):
+    def test_the_bills_own_description_is_kept_word_for_word_with_its_list(self):
+        self.assertEqual(
+            utah.description(utah_bill(), "2026GS", "HB0101"),
+            {
+                "general": "This bill addresses background checks.",
+                "highlights": "This bill:\n- defines terms;\n- requires:\n  - a form & fee; and\n- makes changes.",
+                "version": "HB0101S01",
+            },
+        )
+
+    def test_regular_and_special_sessions_have_their_own_addresses(self):
+        self.assertEqual(utah.address(UTAH_PAGE), ("2026GS", "HB0101", UTAH_FILE))
+        self.assertEqual(utah.address("https://le.utah.gov/~2025S1/bills/static/HB1001.html")[0], "2025S1")
+
+    def test_anything_unexpected_is_refused_rather_than_guessed(self):
+        for text in (
+            utah_bill(billNumber="HB0102"),
+            utah_bill(sessionID="2025GS"),
+            utah_bill(highlightedProvisions="<table>odd"),
+            json.dumps({"sessionID": "2026GS", "billNumber": "HB0101"}),
+            "[]",
+        ):
+            with self.assertRaises(utah.Unreadable):
+                utah.description(text, "2026GS", "HB0101")
+        with self.assertRaises(utah.Unreadable):
+            utah.address("https://le.utah.gov/other.html")
+
+
+class DescriptionsJobTests(Case):
+    def with_bills(self, *numbers):
+        conn = self.seeded()
+        for n in numbers:
+            conn.execute(
+                "INSERT INTO state_bills (id, state, session, identifier, title, latest_action_date, url)"
+                " VALUES (?, 'UT', '2026', ?, 'A bill', '2026-02-01', ?)",
+                (f"ocd-bill/{n}", f"HB {n}", f"https://le.utah.gov/~2026/bills/static/HB0{n}.html"),
+            )
+        conn.commit()
+        return conn
+
+    def run_job(self, conn, answer, deadline=None):
+        calls = []
+
+        def fake(conn, source, url, **kwargs):
+            calls.append(url)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        with mock.patch.object(jobs, "fetch", fake), mock.patch.object(jobs.time, "sleep"):
+            try:
+                return jobs.descriptions_job(conn, deadline or time.time() + 60), calls
+            except IOError as e:
+                return e, calls
+
+    def test_a_bill_is_read_once_and_again_only_after_it_moves(self):
+        conn = self.with_bills(101)
+        result, calls = self.run_job(conn, utah_bill())
+        self.assertEqual((result, calls), ({"read": 1, "without_a_description": 0, "waiting": 0}, [UTAH_FILE]))
+        self.assertEqual(self.run_job(conn, utah_bill())[1], [])
+        conn.execute("INSERT INTO state_bill_actions (bill_id, seq, text) VALUES ('ocd-bill/101', 0, 'Substituted')")
+        self.assertEqual(self.run_job(conn, utah_bill(generalProvisions="Now it differs."))[1], [UTAH_FILE])
+        self.assertEqual(one(conn, "SELECT general FROM state_bill_descriptions")["general"], "Now it differs.")
+
+    def test_text_that_can_no_longer_be_read_replaces_the_old_description(self):
+        conn = self.with_bills(101)
+        self.run_job(conn, utah_bill())
+        conn.execute("UPDATE state_bills SET latest_action_date = '2026-02-02'")
+        for answer in (utah_bill(generalProvisions="<table>"), None):
+            conn.execute("UPDATE state_bill_descriptions SET seen = ''")
+            result, _ = self.run_job(conn, answer)
+            row = one(conn, "SELECT general, highlights, problem FROM state_bill_descriptions")
+            self.assertEqual((result["without_a_description"], row["general"], row["highlights"]), (1, None, None))
+            self.assertTrue(row["problem"])
+
+    def test_an_outage_keeps_what_is_stored_and_stops_after_a_few_tries(self):
+        conn = self.with_bills(*range(101, 110))
+        for answer in (IOError("HTTP 500"), "<html>down for maintenance</html>"):
+            result, calls = self.run_job(conn, answer)
+            self.assertIsInstance(result, IOError)
+            self.assertEqual(len(calls), jobs.UTAH_FAILURES)
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM state_bill_descriptions").fetchone()[0], 0)
+
+    def test_out_of_time_leaves_the_rest_waiting(self):
+        result, calls = self.run_job(self.with_bills(101, 102), utah_bill(), deadline=time.time() - 1)
+        self.assertEqual((calls, result["waiting"]), ([], 2))
 
 
 if __name__ == "__main__":

@@ -71,3 +71,11 @@ CREATE TABLE IF NOT EXISTS state_vote_people (
     PRIMARY KEY (vote_no, seq)
 );
 CREATE INDEX IF NOT EXISTS state_vote_people_person ON state_vote_people(person_id) WHERE person_id IS NOT NULL;
+CREATE TABLE IF NOT EXISTS state_bill_descriptions (
+    bill_id TEXT PRIMARY KEY,
+    state TEXT NOT NULL,
+    general TEXT, highlights TEXT,
+    version TEXT, url TEXT, problem TEXT,
+    seen TEXT NOT NULL,
+    checked_at TEXT NOT NULL
+);

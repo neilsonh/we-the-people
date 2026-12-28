@@ -94,3 +94,21 @@ export function optionLabel(option: string) {
 export function tookPart(option: string) {
   return option === "yes" || option === "no";
 }
+
+export type Provision = { text: string; depth: number | null };
+
+export function provisions(highlights: string | null): Provision[] {
+  return (highlights ?? "")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => {
+      const bullet = /^( *)- (.*)$/.exec(line);
+      return bullet ? { text: bullet[2], depth: bullet[1].length / 2 } : { text: line, depth: null };
+    });
+}
+
+export function describedText(version: string | null, urls: string[]) {
+  if (!version) return null;
+  const amended = urls.filter((url) => url.includes(`/AV_${version}_`)).sort();
+  return urls.find((url) => url.includes("/enrolled/")) ?? amended.at(-1) ?? urls.find((url) => url.endsWith(`/${version}.pdf`)) ?? null;
+}
