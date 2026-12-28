@@ -3,12 +3,12 @@ import Link from "next/link";
 import { Pill } from "@/components/kind-tag";
 import { PARTY_TEXT } from "@/components/party-bar";
 import { PersonPhoto } from "@/components/person-photo";
-import { BillLayout, Documents, Dropdown, Timeline, WhatItDoes } from "@/components/bill-layout";
+import { BillLayout, Documents, Dropdown, More, Timeline, WhatItDoes } from "@/components/bill-layout";
 import { longDate, plural, shortDate } from "@/lib/format";
 import type { StateBillPage, StateBillRow, StatePersonRef, StateVote } from "@/lib/load-state-bills";
 import { splitSummary } from "@/lib/summary";
 import { seatLabel, STATE_NAMES, stateChamber, type Party } from "@/lib/people";
-import { hasOneChamber, isStateResolution, kindLabel, lawDate, signer, slugOf, stateOutcome, vetoStands, type StateDates } from "@/lib/state-bills";
+import { describedText, hasOneChamber, isStateResolution, kindLabel, lawDate, provisions, signer, slugOf, stateOutcome, vetoStands, type Provision, type StateDates } from "@/lib/state-bills";
 
 const SUMMARY_NOTE = /summary|synopsis|digest|description|abstract/i;
 
@@ -149,6 +149,36 @@ function VoteCard({ vote: v, bill }: { vote: StateVote; bill: StateBillPage }) {
   );
 }
 
+const PROVISIONS_SHOWN = 8;
+
+function Provisions({ items }: { items: Provision[] }) {
+  return (
+    <ul className="space-y-2">
+      {items.map((p, i) => (
+        <li key={i} className="flex gap-2.5" style={{ paddingLeft: (p.depth ?? 0) * 20 }}>
+          {p.depth !== null && <span aria-hidden className="mt-[9px] h-[5px] w-[5px] shrink-0 rounded-full bg-ink-faint" />}
+          <span className="min-w-0">{p.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Description({ general, items }: { general: string | null; items: Provision[] }) {
+  const cut = items.length > PROVISIONS_SHOWN + 2 ? PROVISIONS_SHOWN : items.length;
+  return (
+    <div className="space-y-3 text-[15px] leading-relaxed">
+      {general && <p className="whitespace-pre-line">{general}</p>}
+      {items.length > 0 && <Provisions items={items.slice(0, cut)} />}
+      {cut < items.length && (
+        <More label={`Show ${items.length - cut} more`}>
+          <Provisions items={items.slice(cut)} />
+        </More>
+      )}
+    </div>
+  );
+}
+
 export function StateBill({ bill }: { bill: StateBillPage }) {
   const place = STATE_NAMES[bill.state] ?? bill.state;
   const marked = bill.sponsors.some((s) => s.primary);
@@ -165,6 +195,8 @@ export function StateBill({ bill }: { bill: StateBillPage }) {
   );
   const byParty = others.reduce<Partial<Record<Party, number>>>((acc, s) => (s.party ? { ...acc, [s.party]: (acc[s.party] ?? 0) + 1 } : acc), {});
   const summary = bill.abstract && SUMMARY_NOTE.test(bill.abstractNote ?? "") && bill.abstract.toLowerCase() !== bill.title.toLowerCase() ? bill.abstract : null;
+  const items = provisions(bill.highlights);
+  const described = Boolean(bill.general || items.length);
   const shownVotes = bill.votes.slice(0, 6);
   const moreVotes = bill.votes.slice(6);
   const texts = bill.files.filter((f) => f.kind === "version");
@@ -204,9 +236,11 @@ export function StateBill({ bill }: { bill: StateBillPage }) {
             <WhatItDoes
               sentence={null}
               summary={summary ? splitSummary(summary) : null}
-              source="The legislature’s own summary"
-              fullText={latestText?.url ?? null}
-            />
+              source={described ? "From the bill’s own text" : "The legislature’s own summary"}
+              fullText={describedText(bill.version, texts.map((f) => f.url)) ?? latestText?.url ?? null}
+            >
+              {described ? <Description general={bill.general} items={items} /> : null}
+            </WhatItDoes>
           ),
         }}
         sponsor={{

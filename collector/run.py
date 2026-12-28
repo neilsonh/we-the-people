@@ -28,6 +28,7 @@ WHY_MINUTES = 45
 HEARING_MINUTES = 30
 LOBBYING_MINUTES = 30
 STATE_BILL_MINUTES = 60
+DESCRIPTION_MINUTES = 30
 PRICE_BUDGET = 600
 ANNUAL_BUDGET = 150
 SCAN_BUDGET = 150
@@ -94,6 +95,10 @@ def main(argv=None):
     sub.add_parser("states", help="every sitting state legislator in all 50 states, DC and Puerto Rico (Open States)")
     sb = sub.add_parser("state-bills", help="state bills, sponsors, actions and votes (Open States session files)")
     sb.add_argument("--minutes", type=int, default=240)
+    de = sub.add_parser(
+        "state-descriptions", help="what each Utah bill does, in the bill's own words (Utah Legislature)"
+    )
+    de.add_argument("--minutes", type=int, default=480)
     sub.add_parser("state-districts", help="state senate and house district outlines (Census TIGERweb)")
     sub.add_parser("people", help="give everyone one permanent ID across Congress and the states, from IDs they share")
     m = sub.add_parser(
@@ -131,6 +136,12 @@ def main(argv=None):
         return job(conn, "states", lambda: state.people.jobs.states_job(conn))
     if args.cmd == "state-bills":
         return job(conn, "state-bills", lambda: state.bills.jobs.state_bills_job(conn, time.time() + args.minutes * 60))
+    if args.cmd == "state-descriptions":
+        return job(
+            conn,
+            "state-descriptions",
+            lambda: state.bills.jobs.descriptions_job(conn, time.time() + args.minutes * 60),
+        )
     if args.cmd == "state-districts":
         return job(conn, "state-districts", lambda: state.districts.jobs.state_districts_job(conn))
     if args.cmd == "people":
@@ -250,6 +261,11 @@ def daily(conn, minutes, bill_budget):
         conn,
         "state-bills",
         lambda: state.bills.jobs.state_bills_job(conn, min(deadline, time.time() + STATE_BILL_MINUTES * 60)),
+    )
+    status |= job(
+        conn,
+        "state-descriptions",
+        lambda: state.bills.jobs.descriptions_job(conn, min(deadline, time.time() + DESCRIPTION_MINUTES * 60)),
     )
     status |= job(conn, "state-districts", lambda: state.districts.jobs.state_districts_job(conn))
     status |= job(conn, "people", lambda: people.jobs.people_job(conn))

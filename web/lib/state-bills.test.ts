@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isStateResolution, kindLabel, lawDate, optionLabel, slugOf, stateBillId, stateOutcome, stateVoteId, tookPart, vetoStands } from "./state-bills.ts";
+import { describedText, isStateResolution, kindLabel, lawDate, optionLabel, provisions, slugOf, stateBillId, stateOutcome, stateVoteId, tookPart, vetoStands } from "./state-bills.ts";
 
 const NONE = { passedLower: null, passedUpper: null, passedLegislature: null, signed: null, vetoed: null, becameLaw: null };
 
@@ -59,4 +59,25 @@ test("vote options read plainly and unknown ones are shown as the state wrote th
   assert.equal(optionLabel("paired"), "paired");
   assert.equal(tookPart("no"), true);
   assert.equal(tookPart("excused"), false);
+});
+
+test("a bill's highlighted provisions keep their order and nesting", () => {
+  assert.deepEqual(provisions("This bill:\n- requires:\n  - a form - and fee; and\n- makes changes."), [
+    { text: "This bill:", depth: null },
+    { text: "requires:", depth: 0 },
+    { text: "a form - and fee; and", depth: 1 },
+    { text: "makes changes.", depth: 0 },
+  ]);
+  assert.deepEqual(provisions(null), []);
+});
+
+test("the full text link opens the version the description came from", () => {
+  const at = (name: string) => `https://le.utah.gov/Session/2026/bills/${name}.pdf`;
+  const files = [at("introduced/HB0399S02"), at("introduced/CP HB0399 To HB0399S01"), at("introduced/HB0399S01"), at("introduced/HB0399")];
+  assert.equal(describedText("HB0399S01", files), at("introduced/HB0399S01"));
+  const amended = [at("amended/AV_HB0399S01_2026-02-13_11-06-23"), at("amended/AV_HB0399S01_2026-02-20_09-00-00"), at("amended/AV_HB0399_2026-02-25_09-00-00")];
+  assert.equal(describedText("HB0399S01", [...files, ...amended]), amended[1]);
+  assert.equal(describedText("HB0399S01", [...files, ...amended, at("enrolled/HB0399")]), at("enrolled/HB0399"));
+  assert.equal(describedText("HB0399S03", files), null);
+  assert.equal(describedText(null, files), null);
 });

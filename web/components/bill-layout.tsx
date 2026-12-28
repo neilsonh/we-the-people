@@ -152,11 +152,13 @@ export function WhatItDoes({
   summary,
   source,
   fullText,
+  children,
 }: {
   sentence: string | null;
   summary: { lead: string[]; rest: string[] } | null;
   source: string | null;
   fullText: string | null;
+  children?: React.ReactNode;
 }) {
   return (
     <div className="card divide-y divide-line">
@@ -169,9 +171,11 @@ export function WhatItDoes({
       <div className="p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h3 className={LABEL}>Summary</h3>
-          {summary && source && <span className="text-[13px] text-ink-faint">{source}</span>}
+          {(summary || children) && source && <span className="text-[13px] text-ink-faint">{source}</span>}
         </div>
-        {summary ? (
+        {children ? (
+          <div className="mt-2">{children}</div>
+        ) : summary ? (
           <div className="mt-2 space-y-3 text-[15px] leading-relaxed">
             {summary.lead.map((p, i) => (
               <Long key={i} text={p} limit={900} className="" />

@@ -80,6 +80,11 @@ CHECKS = (
         " FROM state_sessions WHERE loaded_updated_at IS NOT NULL",
     ),
     (
+        "Utah bills with no description",
+        0.05,
+        "SELECT SUM((general IS NULL AND highlights IS NULL)::int), COUNT(*) FROM state_bill_descriptions WHERE state = 'UT'",
+    ),
+    (
         "states with no governor in office",
         0.04,
         "SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE 52 - COUNT(DISTINCT state) FILTER (WHERE title IN ('Governor', 'Mayor')) END, 52"

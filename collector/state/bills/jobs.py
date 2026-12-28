@@ -2,15 +2,18 @@ import time
 import zipfile
 from datetime import date, timedelta
 
-from core.db import upsert
+from core.db import now, upsert
 from core.fetch import Blocked, fetch
 from core.settings import setting
 from state.bills import endpoints as ep
-from state.bills import openstates
+from state.bills import openstates, utah
 from state.people.openstates import JURISDICTIONS
 
 API, FILES = "v3.openstates.org", "data.openstates.org"
 API_DELAY = (6.5, 8.0)
+UTAH = "le.utah.gov"
+UTAH_WAIT = 10.2
+UTAH_FAILURES = 5
 RECENT_DAYS = 730
 BY_BILL = ("state_bill_sponsors", "state_bill_actions", "state_bill_versions")
 
@@ -103,6 +106,57 @@ def state_bills_job(conn, deadline, today=None):
         conn.execute("REFRESH MATERIALIZED VIEW state_scorecard")
         conn.commit()
     result = {"sessions_loaded": loaded, "sessions_waiting": len(waiting(conn, today)), "bills": bills, "votes": votes}
+    if failed:
+        raise IOError(f"{len(failed)} could not be read, the rest were saved ({result}): " + "; ".join(failed))
+    return result
+
+
+UNDESCRIBED = """
+    SELECT current.* FROM (
+        SELECT b.id, b.identifier, b.url, b.latest_action_date,
+            concat_ws(':', b.latest_action_date,
+                (SELECT COUNT(*) FROM state_bill_actions a WHERE a.bill_id = b.id),
+                (SELECT COUNT(*) FROM state_bill_versions v WHERE v.bill_id = b.id)) AS stamp
+        FROM state_bills b WHERE b.state = 'UT') AS current
+    LEFT JOIN state_bill_descriptions d ON d.bill_id = current.id
+    WHERE d.seen IS DISTINCT FROM current.stamp
+    ORDER BY current.latest_action_date DESC NULLS LAST, current.id
+"""
+
+
+def describe(conn, bill):
+    empty = {"general": None, "highlights": None, "version": None}
+    url = None
+    try:
+        session, number, url = utah.address(bill["url"])
+        time.sleep(UTAH_WAIT)
+        text = fetch(conn, UTAH, url, delay=(0, 0), missing_ok=True)
+        if text is None:
+            raise utah.Unreadable("no data file")
+        found, problem = utah.description(text, session, number), None
+    except utah.Unreadable as e:
+        found, problem = empty, str(e)
+    row = {"bill_id": bill["id"], "state": "UT", **found, "url": url, "problem": problem}
+    upsert(conn, "state_bill_descriptions", [row | {"seen": bill["stamp"], "checked_at": now()}], ["bill_id"])
+    conn.commit()
+    return problem
+
+
+def descriptions_job(conn, deadline):
+    queue = conn.execute(UNDESCRIBED).fetchall()
+    read, problems, failed = 0, 0, []
+    for bill in queue:
+        if time.time() > deadline or len(failed) >= UTAH_FAILURES:
+            break
+        try:
+            problems += describe(conn, bill) is not None
+            read += 1
+        except Blocked:
+            raise
+        except (IOError, ValueError) as e:
+            conn.rollback()
+            failed.append(f"{bill['identifier']}: {str(e)[:120]}")
+    result = {"read": read, "without_a_description": problems, "waiting": len(queue) - read}
     if failed:
         raise IOError(f"{len(failed)} could not be read, the rest were saved ({result}): " + "; ".join(failed))
     return result

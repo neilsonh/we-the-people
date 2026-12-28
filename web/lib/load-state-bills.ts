@@ -119,6 +119,9 @@ export type StateBillPage = StateDates & {
   subjects: string[];
   abstract: string | null;
   abstractNote: string | null;
+  general: string | null;
+  highlights: string | null;
+  version: string | null;
   introduced: string | null;
   url: string | null;
   sponsors: (StatePersonRef & { primary: boolean })[];
@@ -132,8 +135,9 @@ export async function loadStateBill(id: string): Promise<StateBillPage | null> {
   const [about, sponsors, actions, votes, files] = await Promise.all([
     db.query(
       `select b.id, b.state, b.session, coalesce(n.name, b.session) as "sessionName", left(n.loaded_updated_at, 10) as updated, b.identifier, ${TITLE},
-              b.kind, b.chamber, b.subjects, b.abstract, b.abstract_note as "abstractNote", b.first_action_date as introduced, b.url, ${DATES}
-       from state_bills b left join state_sessions n on n.state = b.state and n.identifier = b.session where b.id = $1`,
+              b.kind, b.chamber, b.subjects, b.abstract, b.abstract_note as "abstractNote", d.general, d.highlights, d.version, b.first_action_date as introduced, b.url, ${DATES}
+       from state_bills b left join state_sessions n on n.state = b.state and n.identifier = b.session
+       left join state_bill_descriptions d on d.bill_id = b.id where b.id = $1`,
       [id],
     ),
     db.query<RefRow & { primary: boolean }>(
