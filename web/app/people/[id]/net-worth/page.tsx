@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { shortDate } from "@/lib/format";
 import { StatTile } from "@/components/stat-tile";
 import { Empty, member, Section, Subpage } from "@/components/subpage";
-import { assetType, loadNetWorth, OWNERS, type Holding, type WorthYear } from "@/lib/load-member";
+import { assetType, loadNetWorth, OWNERS, type Debt, type Holding, type WorthYear } from "@/lib/load-member";
 import { compactMoney, count } from "@/lib/people";
 
 export const dynamic = "force-dynamic";
@@ -100,6 +100,31 @@ function Holdings({ rows }: { rows: Holding[] }) {
   );
 }
 
+function Debts({ rows }: { rows: Debt[] }) {
+  return (
+    <ul className="card divide-y divide-line overflow-hidden">
+      {rows.map((d, i) => (
+        <li key={i} className="flex items-center gap-3 px-4 py-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[14px] font-medium">{d.creditor}</p>
+            <p className="mt-0.5 text-[12px] text-ink-muted">
+              {d.type ?? "Debt"} · {OWNERS[d.owner] ?? d.owner}
+            </p>
+          </div>
+          <span className="tabular shrink-0 text-[14px]">{range(d.min, d.max, d.text)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function total(rows: { min: number | null; max: number | null }[]) {
+  const min = rows.reduce((sum, r) => sum + (r.min ?? 0), 0);
+  const max = rows.reduce((sum, r) => sum + (r.max ?? r.min ?? 0), 0);
+  const openEnded = rows.some((r) => r.min !== null && r.max === null);
+  return `${range(min, max)}${openEnded && max > min ? "+" : ""}`;
+}
+
 export default async function NetWorth({ params }: { params: Params }) {
   const { person, bioguideId } = await member((await params).id);
   const data = await loadNetWorth(bioguideId);
@@ -152,19 +177,28 @@ export default async function NetWorth({ params }: { params: Params }) {
 
       {data.debts.length > 0 && (
         <Section title="Debts">
-          <ul className="card divide-y divide-line overflow-hidden">
-            {data.debts.map((d, i) => (
-              <li key={i} className="flex items-center gap-3 px-4 py-3">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14px] font-medium">{d.creditor}</p>
-                  <p className="mt-0.5 text-[12px] text-ink-muted">
-                    {d.type ?? "Debt"} · {OWNERS[d.owner] ?? d.owner}
-                  </p>
-                </div>
-                <span className="tabular shrink-0 text-[14px]">{range(d.min, d.max, d.text)}</span>
-              </li>
-            ))}
-          </ul>
+          <Debts rows={data.debts} />
+        </Section>
+      )}
+
+      {(data.childAssets.length > 0 || data.childDebts.length > 0) && (
+        <Section title="Children" aside="Not counted in net worth">
+          <div className="grid grid-cols-2 gap-3">
+            <StatTile
+              label="Children’s assets"
+              value={data.childAssets.length ? total(data.childAssets) : "None"}
+              detail={`${count(data.childAssets.length)} listed${data.childAssets.length > 25 ? ", top 25 below" : ""}`}
+            />
+            <StatTile
+              label="Children’s debts"
+              value={data.childDebts.length ? total(data.childDebts) : "None"}
+              detail={`${count(data.childDebts.length)} listed`}
+            />
+          </div>
+          <div className="mt-3 space-y-3">
+            {data.childAssets.length > 0 && <Holdings rows={data.childAssets.slice(0, 25)} />}
+            {data.childDebts.length > 0 && <Debts rows={data.childDebts} />}
+          </div>
         </Section>
       )}
 

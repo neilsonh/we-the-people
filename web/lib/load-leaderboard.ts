@@ -142,7 +142,7 @@ export const BOARDS = {
     group: "money",
     label: "Net worth",
     title: "Highest net worth",
-    note: "From each member’s latest annual disclosure. Forms ask for ranges, not exact amounts, so this ranks by the low end of the range. It can leave out things the forms don’t require, such as a home they live in.",
+    note: "From each member’s latest annual disclosure. Forms ask for ranges, not exact amounts, so this ranks by the low end of the range. A spouse’s assets and debts count, but children’s don’t. It can leave out things the forms don’t require, such as a home they live in.",
     sub: "net-worth",
     sql: `select distinct on (bioguide_id) bioguide_id, net_low::float as score, net_high::float as a, report_year::float as b, open_ended::float as c, null::text as d
           from member_net_worth order by bioguide_id, report_year desc, filing_date desc`,

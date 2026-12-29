@@ -31,11 +31,11 @@ CREATE VIEW annual_net_worth AS
 WITH a AS (
     SELECT filing_id, COUNT(*) AS assets, SUM(value_min) AS lo, SUM(COALESCE(value_max, value_min)) AS hi,
            SUM((value_min IS NOT NULL AND value_max IS NULL)::int) AS open_ended, SUM((value_min IS NULL)::int) AS no_value
-    FROM annual_assets GROUP BY filing_id
+    FROM annual_assets WHERE owner IS DISTINCT FROM 'dependent' GROUP BY filing_id
 ), d AS (
     SELECT filing_id, COUNT(*) AS debts, SUM(amount_min) AS lo, SUM(COALESCE(amount_max, amount_min)) AS hi,
            SUM((amount_max IS NULL)::int) AS open_ended
-    FROM annual_debts GROUP BY filing_id
+    FROM annual_debts WHERE owner IS DISTINCT FROM 'dependent' GROUP BY filing_id
 )
 SELECT f.filing_id, f.bioguide_id, f.report_year, f.filing_date, f.source_url,
        COALESCE(a.assets, 0) AS assets, COALESCE(d.debts, 0) AS debts,

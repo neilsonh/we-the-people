@@ -105,6 +105,18 @@ class NetWorthTests(unittest.TestCase):
         self.assertEqual(r["net_high"], 55_000_001 - 100_001)
         self.assertEqual((r["open_ended"], r["no_value"], r["debts_open_ended"]), (1, 1, 0))
 
+    def test_children_are_left_out_of_net_worth(self):
+        self.add("10000001", "5/12/2026", report([holding(1_001, 15_000), holding(100_001, 250_000)]))
+        self.conn.execute("UPDATE annual_assets SET owner = 'dependent' WHERE value_min = 100001")
+        self.conn.execute(
+            "INSERT INTO annual_debts (filing_id, seq, owner, creditor, amount_min, amount_max)"
+            " VALUES ('10000001', 90, 'dependent', 'Bank', 10001, 15000), ('10000001', 91, 'spouse', 'Bank', 100, 200)"
+        )
+        r = self.conn.execute("SELECT * FROM member_net_worth").fetchone()
+        self.assertEqual((r["net_low"], r["net_high"]), (1_001 - 200, 15_000 - 100))
+        self.assertEqual((r["assets"], r["debts"]), (1, 1))
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM annual_assets").fetchone()[0], 2)
+
     def test_untrusted_totals_are_held_back(self):
         self.add("10000001", "5/12/2026", report([holding(1_001, 15_000)], expected_rows=2))
         self.add("10000002", "5/13/2026", report([holding(None, None, "$1,0?1")]))
