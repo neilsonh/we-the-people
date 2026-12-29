@@ -174,7 +174,7 @@ export async function loadNetWorth(bioguideId: string) {
     [bioguideId],
   );
   const newest = years.rows.at(-1);
-  if (!newest) return { years: [], assets: [], debts: [], byType: [] };
+  if (!newest) return { years: [], assets: [], debts: [], childAssets: [], childDebts: [], byType: [] };
   const [assets, debts, byType] = await Promise.all([
     db.query<Holding>(
       `select asset as name, coalesce(asset_type, '') as type, coalesce(owner, '') as owner, value_min as min, value_max as max,
@@ -190,11 +190,19 @@ export async function loadNetWorth(bioguideId: string) {
     db.query<{ type: string; holdings: number; min: number; max: number }>(
       `select coalesce(asset_type, '') as type, count(*)::int as holdings,
               coalesce(sum(value_min), 0)::float as min, coalesce(sum(coalesce(value_max, value_min)), 0)::float as max
-       from annual_assets where filing_id = $1 group by 1 order by 4 desc, 3 desc`,
+       from annual_assets where filing_id = $1 and owner is distinct from 'dependent' group by 1 order by 4 desc, 3 desc`,
       [newest.filingId],
     ),
   ]);
-  return { years: years.rows.map((y) => ({ year: y.year, low: y.low, mid: y.mid, high: y.high, filed: y.filed, url: y.url })), assets: assets.rows, debts: debts.rows, byType: byType.rows };
+  const childs = (row: { owner: string }) => row.owner === "dependent";
+  return {
+    years: years.rows.map((y) => ({ year: y.year, low: y.low, mid: y.mid, high: y.high, filed: y.filed, url: y.url })),
+    assets: assets.rows.filter((a) => !childs(a)),
+    debts: debts.rows.filter((d) => !childs(d)),
+    childAssets: assets.rows.filter(childs),
+    childDebts: debts.rows.filter(childs),
+    byType: byType.rows,
+  };
 }
 
 export type BillRow = {
